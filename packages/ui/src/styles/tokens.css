@@ -1,0 +1,133 @@
+/* ─── Design Tokens ─── */
+:root {
+  /* Colors — Midnight */
+  --gah-color-midnight-950: #060912;
+  --gah-color-midnight-900: #0b1020;
+  --gah-color-midnight-800: #121a32;
+  --gah-color-midnight-700: #1a2444;
+  --gah-color-midnight-600: #243056;
+
+  /* Colors — Ivory */
+  --gah-color-ivory-50: #fdfcfa;
+  --gah-color-ivory-100: #faf8f4;
+  --gah-color-ivory-200: #f3efe8;
+  --gah-color-ivory-300: #e8e2d8;
+  --gah-color-ivory-400: #d4ccc0;
+
+  /* Colors — Gold */
+  --gah-color-gold-100: #f5edd8;
+  --gah-color-gold-200: #e8d5a3;
+  --gah-color-gold-300: #d4bc7b;
+  --gah-color-gold-400: #c9a962;
+  --gah-color-gold-500: #b8924a;
+  --gah-color-gold-600: #96753a;
+
+  /* Colors — Mist */
+  --gah-color-mist-100: #e4e8ec;
+  --gah-color-mist-200: #c8d0d8;
+  --gah-color-mist-300: #a8b4c0;
+  --gah-color-mist-400: #8898a8;
+  --gah-color-mist-500: #6b7d8f;
+
+  /* Colors — Sage */
+  --gah-color-sage-200: #c5d4c0;
+  --gah-color-sage-300: #a8b5a0;
+  --gah-color-sage-400: #8b9a8b;
+  --gah-color-sage-500: #6e7d6e;
+
+  /* Colors — Wine */
+  --gah-color-wine-400: #6b3a52;
+  --gah-color-wine-500: #4a2c40;
+  --gah-color-wine-600: #3a2233;
+
+  /* Semantic */
+  --gah-color-success: #3d7a5f;
+  --gah-color-success-soft: #e8f3ed;
+  --gah-color-error: #9b4d4d;
+  --gah-color-error-soft: #f9eded;
+  --gah-color-warning: #b8924a;
+  --gah-color-warning-soft: #f5edd8;
+
+  /* Semantic aliases */
+  --gah-color-bg: var(--gah-color-ivory-100);
+  --gah-color-bg-elevated: var(--gah-color-ivory-50);
+  --gah-color-bg-inverse: var(--gah-color-midnight-900);
+  --gah-color-text: var(--gah-color-midnight-900);
+  --gah-color-text-muted: var(--gah-color-mist-500);
+  --gah-color-text-inverse: var(--gah-color-ivory-100);
+  --gah-color-accent: var(--gah-color-gold-400);
+  --gah-color-accent-hover: var(--gah-color-gold-500);
+  --gah-color-border: var(--gah-color-ivory-300);
+  --gah-color-border-subtle: rgba(26, 36, 68, 0.08);
+
+  /* Typography */
+  --gah-font-display: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
+  --gah-font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --gah-font-accent: "Cormorant Garamond", "Georgia", serif;
+
+  --gah-text-display-xl: 3rem;
+  --gah-text-display-lg: 2.5rem;
+  --gah-text-h1: 2rem;
+  --gah-text-h2: 1.5rem;
+  --gah-text-h3: 1.25rem;
+  --gah-text-body-lg: 1.125rem;
+  --gah-text-body-md: 1rem;
+  --gah-text-body-sm: 0.875rem;
+  --gah-text-caption: 0.75rem;
+  --gah-text-overline: 0.6875rem;
+
+  /* Spacing — 8pt grid */
+  --gah-space-0: 0;
+  --gah-space-1: 8px;
+  --gah-space-2: 16px;
+  --gah-space-3: 24px;
+  --gah-space-4: 32px;
+  --gah-space-5: 40px;
+  --gah-space-6: 48px;
+  --gah-space-7: 56px;
+  --gah-space-8: 64px;
+  --gah-space-10: 80px;
+  --gah-space-12: 96px;
+  --gah-space-16: 128px;
+  --gah-space-20: 160px;
+
+  /* Radius */
+  --gah-radius-sm: 4px;
+  --gah-radius-md: 8px;
+  --gah-radius-lg: 16px;
+  --gah-radius-xl: 24px;
+  --gah-radius-full: 9999px;
+
+  /* Motion */
+  --gah-duration-instant: 100ms;
+  --gah-duration-fast: 200ms;
+  --gah-duration-normal: 400ms;
+  --gah-duration-slow: 700ms;
+  --gah-duration-cinematic: 1000ms;
+  --gah-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --gah-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --gah-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --gah-ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --gah-ease-gentle: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* Shadows — cinematic depth */
+  --gah-shadow-sm: 0 1px 2px rgba(11, 16, 32, 0.04);
+  --gah-shadow-md: 0 4px 16px rgba(11, 16, 32, 0.06);
+  --gah-shadow-lg: 0 8px 32px rgba(11, 16, 32, 0.08);
+  --gah-shadow-glow: 0 0 40px rgba(201, 169, 98, 0.15);
+  --gah-shadow-cinematic: 0 24px 64px rgba(11, 16, 32, 0.12);
+
+  /* Layout */
+  --gah-nav-height: 64px;
+  --gah-bottom-cta-height: 80px;
+  --gah-max-width: 1200px;
+  --gah-safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gah-text-display-xl: 4.5rem;
+    --gah-text-display-lg: 3rem;
+    --gah-nav-height: 72px;
+  }
+}

@@ -1,0 +1,96 @@
+/* ─── Layout Utilities ─── */
+.gah-page {
+  min-height: 100dvh;
+  background-color: var(--gah-color-bg);
+  color: var(--gah-color-text);
+  font-family: var(--gah-font-body);
+}
+
+.gah-page--dark {
+  background-color: var(--gah-color-bg-inverse);
+  color: var(--gah-color-text-inverse);
+}
+
+.gah-container {
+  width: 100%;
+  max-width: var(--gah-max-width);
+  margin: 0 auto;
+  padding: 0 var(--gah-space-2);
+}
+
+@media (min-width: 768px) {
+  .gah-container {
+    padding: 0 var(--gah-space-4);
+  }
+}
+
+.gah-section {
+  padding: var(--gah-space-6) 0;
+}
+
+@media (min-width: 768px) {
+  .gah-section {
+    padding: var(--gah-space-10) 0;
+  }
+}
+
+.gah-hero {
+  position: relative;
+  padding: var(--gah-space-8) 0 var(--gah-space-6);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .gah-hero {
+    padding: var(--gah-space-12) 0 var(--gah-space-8);
+  }
+}
+
+.gah-hero--cinematic {
+  background: linear-gradient(
+    180deg,
+    var(--gah-color-midnight-900) 0%,
+    var(--gah-color-midnight-800) 50%,
+    var(--gah-color-midnight-900) 100%
+  );
+  color: var(--gah-color-text-inverse);
+}
+
+.gah-hero--cinematic::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120%;
+  height: 60%;
+  background: radial-gradient(ellipse, rgba(201, 169, 98, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.gah-hero__content {
+  position: relative;
+  z-index: 1;
+}
+
+.gah-divider {
+  height: 1px;
+  background: var(--gah-color-border-subtle);
+  border: none;
+  margin: var(--gah-space-4) 0;
+}
+
+.gah-divider--gold {
+  background: linear-gradient(90deg, transparent, var(--gah-color-gold-400), transparent);
+  height: 1px;
+  opacity: 0.4;
+}
+
+/* Bottom padding when tab bar or bottom CTA is present */
+.gah-page--has-tab-bar {
+  padding-bottom: calc(var(--gah-nav-height) + var(--gah-safe-bottom));
+}
+
+.gah-page--has-bottom-cta {
+  padding-bottom: calc(var(--gah-bottom-cta-height) + var(--gah-safe-bottom));
+}

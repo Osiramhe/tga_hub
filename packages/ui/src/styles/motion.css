@@ -1,0 +1,117 @@
+/* ─── Motion System ─── */
+@keyframes gah-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes gah-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--gah-space-2));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gah-fade-up-cinematic {
+  from {
+    opacity: 0;
+    transform: translateY(var(--gah-space-4));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gah-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes gah-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes gah-pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes gah-success-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.gah-animate-fade-in {
+  animation: gah-fade-in var(--gah-duration-normal) var(--gah-ease-enter) both;
+}
+
+.gah-animate-fade-up {
+  animation: gah-fade-up var(--gah-duration-normal) var(--gah-ease-enter) both;
+}
+
+.gah-animate-fade-up-cinematic {
+  animation: gah-fade-up-cinematic var(--gah-duration-slow) var(--gah-ease-cinematic) both;
+}
+
+.gah-animate-scale-in {
+  animation: gah-scale-in var(--gah-duration-normal) var(--gah-ease-enter) both;
+}
+
+.gah-animate-delay-1 {
+  animation-delay: 100ms;
+}
+
+.gah-animate-delay-2 {
+  animation-delay: 200ms;
+}
+
+.gah-animate-delay-3 {
+  animation-delay: 300ms;
+}
+
+.gah-animate-delay-4 {
+  animation-delay: 400ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

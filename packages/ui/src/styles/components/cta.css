@@ -1,0 +1,121 @@
+/* ─── CTAs — Bottom Mobile & Sticky Hero ─── */
+.gah-bottom-cta {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  padding: var(--gah-space-2);
+  padding-bottom: calc(var(--gah-space-2) + var(--gah-safe-bottom));
+  background: linear-gradient(to top, var(--gah-color-ivory-100) 60%, transparent);
+  pointer-events: none;
+}
+
+.gah-bottom-cta__inner {
+  max-width: var(--gah-max-width);
+  margin: 0 auto;
+  pointer-events: auto;
+}
+
+.gah-bottom-cta--with-tab-bar {
+  bottom: var(--gah-nav-height);
+  padding-bottom: var(--gah-space-2);
+}
+
+@media (min-width: 768px) {
+  .gah-bottom-cta {
+    display: none;
+  }
+}
+
+/* Sticky hero CTA — floats within hero section */
+.gah-hero-cta {
+  position: sticky;
+  bottom: var(--gah-space-3);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gah-space-2);
+  padding: var(--gah-space-3) var(--gah-space-2);
+  margin-top: var(--gah-space-4);
+}
+
+.gah-hero-cta__actions {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: var(--gah-space-1);
+}
+
+@media (min-width: 768px) {
+  .gah-hero-cta {
+    flex-direction: row;
+    justify-content: center;
+    bottom: var(--gah-space-4);
+  }
+
+  .gah-hero-cta__actions {
+    flex-direction: row;
+    width: auto;
+  }
+}
+
+.gah-hero-cta__hint {
+  font-family: var(--gah-font-body);
+  font-size: var(--gah-text-caption);
+  color: var(--gah-color-mist-400);
+  text-align: center;
+}
+
+.gah-hero-cta--dark .gah-hero-cta__hint {
+  color: var(--gah-color-mist-300);
+}
+
+/* Inline sticky bar for hero top */
+.gah-sticky-hero-bar {
+  position: sticky;
+  top: var(--gah-nav-height);
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gah-space-2);
+  padding: var(--gah-space-2);
+  margin: 0 calc(-1 * var(--gah-space-2));
+  background: rgba(250, 248, 244, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gah-color-border-subtle);
+  animation: gah-fade-in var(--gah-duration-normal) var(--gah-ease-enter) both;
+}
+
+.gah-sticky-hero-bar--dark {
+  background: rgba(11, 16, 32, 0.9);
+  border-bottom-color: rgba(201, 169, 98, 0.1);
+}
+
+.gah-sticky-hero-bar__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.gah-sticky-hero-bar__title {
+  font-family: var(--gah-font-body);
+  font-size: var(--gah-text-body-sm);
+  font-weight: 600;
+  color: var(--gah-color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gah-sticky-hero-bar--dark .gah-sticky-hero-bar__title {
+  color: var(--gah-color-ivory-100);
+}
+
+.gah-sticky-hero-bar__subtitle {
+  font-family: var(--gah-font-body);
+  font-size: var(--gah-text-caption);
+  color: var(--gah-color-mist-400);
+}

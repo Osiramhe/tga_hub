@@ -1,0 +1,52 @@
+{
+  "name": "general-assembly-hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "General Assembly Hub — monorepo for web, API, and shared packages",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "lint:fix": "turbo run lint:fix",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,css,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,css,yml,yaml}\"",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "clean": "turbo run clean && rimraf node_modules",
+    "prepare": "husky",
+    "db:generate": "pnpm --filter @gah/api db:generate",
+    "db:migrate": "pnpm --filter @gah/api db:migrate",
+    "db:migrate:deploy": "pnpm --filter @gah/api db:migrate:deploy",
+    "db:seed": "pnpm --filter @gah/api db:seed",
+    "db:studio": "pnpm --filter @gah/api db:studio",
+    "docker:dev": "docker compose -f docker/docker-compose.yml -f docker/docker-compose.dev.yml up -d",
+    "docker:dev:down": "docker compose -f docker/docker-compose.yml -f docker/docker-compose.dev.yml down",
+    "docker:staging": "docker compose -f docker/docker-compose.yml -f docker/docker-compose.staging.yml up -d",
+    "docker:prod": "docker compose -f docker/docker-compose.yml -f docker/docker-compose.prod.yml up -d"
+  },
+  "devDependencies": {
+    "@gah/config": "workspace:*",
+    "eslint": "^9.22.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.4.3",
+    "prettier": "^3.5.3",
+    "prettier-plugin-tailwindcss": "^0.6.11",
+    "rimraf": "^6.0.1",
+    "turbo": "^2.5.0",
+    "typescript": "^5.8.2"
+  },
+  "packageManager": "pnpm@10.6.5",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "prettier": "@gah/config/prettier",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@prisma/client",
+      "@prisma/engines",
+      "prisma",
+      "esbuild"
+    ]
+  }
+}

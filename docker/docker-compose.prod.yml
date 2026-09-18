@@ -1,0 +1,49 @@
+# Production overlay — full stack with hardened defaults
+services:
+  mysql:
+    environment:
+      MYSQL_DATABASE: gah_production
+    # Do not expose MySQL publicly in production
+    ports: []
+
+  redis:
+    ports: []
+
+  api:
+    build:
+      context: ..
+      dockerfile: docker/api.Dockerfile
+      target: runner
+    restart: always
+    env_file:
+      - ../apps/api/.env.production.example
+    environment:
+      APP_ENV: production
+      DATABASE_URL: mysql://gah:${MYSQL_PASSWORD}@mysql:3306/gah_production
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "4000:4000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - gah-network
+
+  web:
+    build:
+      context: ..
+      dockerfile: docker/web.Dockerfile
+      target: runner
+    restart: always
+    env_file:
+      - ../apps/web/.env.production.example
+    environment:
+      APP_ENV: production
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+    networks:
+      - gah-network

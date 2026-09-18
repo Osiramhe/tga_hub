@@ -1,0 +1,50 @@
+{
+  "name": "@gah/config",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared ESLint, Prettier, TypeScript, and environment validation configs",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "typecheck": "tsc --noEmit",
+    "clean": "rimraf dist"
+  },
+  "exports": {
+    "./eslint/base": "./eslint/base.js",
+    "./eslint/next": "./eslint/next.js",
+    "./eslint/nest": "./eslint/nest.js",
+    "./eslint/react-library": "./eslint/react-library.js",
+    "./prettier": "./prettier.config.js",
+    "./typescript/base": "./typescript/base.json",
+    "./typescript/next": "./typescript/next.json",
+    "./typescript/nest": "./typescript/nest.json",
+    "./typescript/react-library": "./typescript/react-library.json",
+    "./env/web": {
+      "types": "./env/web.ts",
+      "import": "./env/web.ts",
+      "default": "./env/web.ts"
+    },
+    "./env/api": {
+      "types": "./dist/env/api.d.ts",
+      "import": "./dist/env/api.js",
+      "require": "./dist/env/api.js",
+      "default": "./dist/env/api.js"
+    }
+  },
+  "dependencies": {
+    "@eslint/js": "^9.22.0",
+    "eslint-config-prettier": "^10.1.1",
+    "eslint-plugin-react": "^7.37.4",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^16.0.0",
+    "typescript-eslint": "^8.26.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "eslint": "^9.22.0",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.8.2"
+  }
+}

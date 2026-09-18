@@ -1,0 +1,100 @@
+/* ─── Empty & Success States ─── */
+.gah-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--gah-space-6) var(--gah-space-3);
+  animation: gah-fade-up var(--gah-duration-normal) var(--gah-ease-enter) both;
+}
+
+.gah-state__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--gah-space-3);
+  border-radius: var(--gah-radius-full);
+}
+
+.gah-state__title {
+  font-family: var(--gah-font-display);
+  font-size: var(--gah-text-h2);
+  font-weight: 600;
+  color: var(--gah-color-text);
+  margin-bottom: var(--gah-space-1);
+}
+
+.gah-state__description {
+  font-family: var(--gah-font-body);
+  font-size: var(--gah-text-body-md);
+  color: var(--gah-color-text-muted);
+  max-width: 360px;
+  line-height: 1.6;
+  margin-bottom: var(--gah-space-3);
+}
+
+.gah-state__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gah-space-1);
+  width: 100%;
+  max-width: 280px;
+}
+
+@media (min-width: 768px) {
+  .gah-state__actions {
+    flex-direction: row;
+    max-width: none;
+    width: auto;
+  }
+}
+
+/* Empty state */
+.gah-state--empty .gah-state__icon {
+  background-color: var(--gah-color-ivory-200);
+  color: var(--gah-color-mist-400);
+}
+
+/* Success state */
+.gah-state--success .gah-state__icon {
+  background-color: var(--gah-color-success-soft);
+  color: var(--gah-color-success);
+  animation: gah-success-ring var(--gah-duration-normal) var(--gah-ease-enter) both;
+}
+
+.gah-state--success .gah-state__title {
+  color: var(--gah-color-success);
+}
+
+.gah-state--success .gah-state__ring {
+  position: relative;
+}
+
+.gah-state--success .gah-state__ring::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: var(--gah-radius-full);
+  border: 2px solid var(--gah-color-success);
+  opacity: 0.2;
+  animation: gah-pulse-soft var(--gah-duration-cinematic) var(--gah-ease-standard) infinite;
+}
+
+/* Decorative glow for cinematic empty states */
+.gah-state--cinematic {
+  position: relative;
+}
+
+.gah-state--cinematic::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(201, 169, 98, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}

@@ -1,0 +1,19 @@
+@import "@gah/ui/styles.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--gah-color-bg);
+  color: var(--gah-color-text);
+  font-family: var(--gah-font-body);
+}

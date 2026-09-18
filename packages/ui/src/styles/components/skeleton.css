@@ -1,0 +1,74 @@
+/* ─── Skeleton Loaders ─── */
+.gah-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--gah-color-ivory-200) 0%,
+    var(--gah-color-ivory-300) 40%,
+    var(--gah-color-ivory-200) 80%
+  );
+  background-size: 200% 100%;
+  animation: gah-shimmer var(--gah-duration-cinematic) var(--gah-ease-standard) infinite;
+  border-radius: var(--gah-radius-md);
+}
+
+.gah-skeleton--dark {
+  background: linear-gradient(
+    90deg,
+    var(--gah-color-midnight-800) 0%,
+    var(--gah-color-midnight-700) 40%,
+    var(--gah-color-midnight-800) 80%
+  );
+  background-size: 200% 100%;
+}
+
+.gah-skeleton--text {
+  height: 1em;
+  border-radius: var(--gah-radius-sm);
+}
+
+.gah-skeleton--circle {
+  border-radius: var(--gah-radius-full);
+}
+
+.gah-skeleton--rect {
+  border-radius: var(--gah-radius-lg);
+}
+
+.gah-skeleton-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gah-space-1);
+}
+
+.gah-skeleton-card {
+  padding: var(--gah-space-3);
+  border-radius: var(--gah-radius-lg);
+  border: 1px solid var(--gah-color-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gah-space-2);
+}
+
+.gah-skeleton-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--gah-space-2);
+}
+
+.gah-skeleton-card__avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.gah-skeleton-card__lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gah-space-1);
+}
+
+.gah-skeleton-card__media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}

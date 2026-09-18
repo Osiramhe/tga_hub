@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+/// Foundation seed entity — replace with domain models as features are built
+model SeedStatus {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  seededAt  DateTime @default(now())
+  version   String   @default("0.1.0")
+  notes     String?
+
+  @@map("seed_status")
+}

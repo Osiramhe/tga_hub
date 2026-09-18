@@ -1,0 +1,191 @@
+/* ─── Navigation ─── */
+.gah-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--gah-nav-height);
+  background: rgba(250, 248, 244, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gah-color-border-subtle);
+  transition: box-shadow var(--gah-duration-fast) var(--gah-ease-standard);
+}
+
+.gah-nav--scrolled {
+  box-shadow: var(--gah-shadow-sm);
+}
+
+.gah-nav--dark {
+  background: rgba(11, 16, 32, 0.88);
+  border-bottom-color: rgba(201, 169, 98, 0.1);
+}
+
+.gah-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  max-width: var(--gah-max-width);
+  margin: 0 auto;
+  padding: 0 var(--gah-space-2);
+}
+
+@media (min-width: 768px) {
+  .gah-nav__inner {
+    padding: 0 var(--gah-space-4);
+  }
+}
+
+.gah-nav__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--gah-space-1);
+  text-decoration: none;
+  color: var(--gah-color-text);
+}
+
+.gah-nav--dark .gah-nav__brand {
+  color: var(--gah-color-text-inverse);
+}
+
+.gah-nav__logo {
+  font-family: var(--gah-font-display);
+  font-size: var(--gah-text-h3);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.gah-nav__mark {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--gah-radius-full);
+  background: linear-gradient(135deg, var(--gah-color-gold-400), var(--gah-color-gold-600));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--gah-font-display);
+  font-size: var(--gah-text-body-sm);
+  font-weight: 700;
+  color: var(--gah-color-midnight-900);
+}
+
+.gah-nav__links {
+  display: none;
+  align-items: center;
+  gap: var(--gah-space-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 768px) {
+  .gah-nav__links {
+    display: flex;
+  }
+}
+
+.gah-nav__link {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--gah-space-1) var(--gah-space-2);
+  font-family: var(--gah-font-body);
+  font-size: var(--gah-text-body-sm);
+  font-weight: 500;
+  color: var(--gah-color-mist-500);
+  text-decoration: none;
+  border-radius: var(--gah-radius-md);
+  transition:
+    color var(--gah-duration-fast) var(--gah-ease-standard),
+    background-color var(--gah-duration-fast) var(--gah-ease-standard);
+}
+
+.gah-nav__link:hover {
+  color: var(--gah-color-text);
+  background-color: var(--gah-color-ivory-200);
+}
+
+.gah-nav--dark .gah-nav__link {
+  color: var(--gah-color-mist-300);
+}
+
+.gah-nav--dark .gah-nav__link:hover {
+  color: var(--gah-color-ivory-100);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.gah-nav__link--active {
+  color: var(--gah-color-text);
+  background-color: var(--gah-color-ivory-200);
+}
+
+.gah-nav--dark .gah-nav__link--active {
+  color: var(--gah-color-gold-300);
+  background-color: rgba(201, 169, 98, 0.1);
+}
+
+.gah-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--gah-space-1);
+}
+
+/* Mobile bottom tab bar */
+.gah-tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: stretch;
+  height: calc(var(--gah-nav-height) + var(--gah-safe-bottom));
+  padding-bottom: var(--gah-safe-bottom);
+  background: rgba(250, 248, 244, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--gah-color-border-subtle);
+}
+
+@media (min-width: 768px) {
+  .gah-tab-bar {
+    display: none;
+  }
+}
+
+.gah-tab-bar__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: var(--gah-space-1) 0;
+  font-family: var(--gah-font-body);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gah-color-mist-400);
+  text-decoration: none;
+  transition: color var(--gah-duration-fast) var(--gah-ease-standard);
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.gah-tab-bar__item:hover,
+.gah-tab-bar__item--active {
+  color: var(--gah-color-midnight-900);
+}
+
+.gah-tab-bar__item--active .gah-tab-bar__icon {
+  color: var(--gah-color-gold-500);
+}
+
+.gah-tab-bar__icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

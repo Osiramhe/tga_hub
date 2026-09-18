@@ -1,0 +1,123 @@
+/* ─── Buttons ─── */
+.gah-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gah-space-1);
+  border: none;
+  border-radius: var(--gah-radius-md);
+  font-family: var(--gah-font-body);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--gah-duration-fast) var(--gah-ease-standard),
+    color var(--gah-duration-fast) var(--gah-ease-standard),
+    box-shadow var(--gah-duration-fast) var(--gah-ease-standard),
+    transform var(--gah-duration-instant) var(--gah-ease-standard),
+    border-color var(--gah-duration-fast) var(--gah-ease-standard);
+}
+
+.gah-btn:focus-visible {
+  outline: 2px solid var(--gah-color-gold-400);
+  outline-offset: 2px;
+}
+
+.gah-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.gah-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Variants */
+.gah-btn--gold {
+  background: linear-gradient(135deg, var(--gah-color-gold-400), var(--gah-color-gold-500));
+  color: var(--gah-color-midnight-900);
+  box-shadow: var(--gah-shadow-sm), var(--gah-shadow-glow);
+}
+
+.gah-btn--gold:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--gah-color-gold-300), var(--gah-color-gold-400));
+  box-shadow: var(--gah-shadow-md), var(--gah-shadow-glow);
+}
+
+.gah-btn--primary {
+  background-color: var(--gah-color-midnight-900);
+  color: var(--gah-color-ivory-100);
+}
+
+.gah-btn--primary:hover:not(:disabled) {
+  background-color: var(--gah-color-midnight-800);
+}
+
+.gah-btn--secondary {
+  background-color: transparent;
+  color: var(--gah-color-midnight-900);
+  border: 1px solid var(--gah-color-border);
+}
+
+.gah-btn--secondary:hover:not(:disabled) {
+  background-color: var(--gah-color-ivory-200);
+  border-color: var(--gah-color-mist-300);
+}
+
+.gah-btn--ghost {
+  background-color: transparent;
+  color: var(--gah-color-mist-500);
+}
+
+.gah-btn--ghost:hover:not(:disabled) {
+  color: var(--gah-color-midnight-900);
+  background-color: var(--gah-color-ivory-200);
+}
+
+.gah-btn--inverse {
+  background-color: var(--gah-color-ivory-100);
+  color: var(--gah-color-midnight-900);
+}
+
+.gah-btn--inverse:hover:not(:disabled) {
+  background-color: var(--gah-color-ivory-50);
+}
+
+/* Sizes */
+.gah-btn--sm {
+  padding: var(--gah-space-1) var(--gah-space-2);
+  font-size: var(--gah-text-body-sm);
+  min-height: 36px;
+}
+
+.gah-btn--md {
+  padding: 12px var(--gah-space-3);
+  font-size: var(--gah-text-body-md);
+  min-height: 48px;
+}
+
+.gah-btn--lg {
+  padding: var(--gah-space-2) var(--gah-space-4);
+  font-size: var(--gah-text-body-lg);
+  min-height: 56px;
+  border-radius: var(--gah-radius-lg);
+}
+
+.gah-btn--full {
+  width: 100%;
+}
+
+.gah-btn__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.gah-btn__icon--trailing {
+  margin-left: var(--gah-space-1);
+}
+
+.gah-btn__icon--leading {
+  margin-right: var(--gah-space-1);
+}

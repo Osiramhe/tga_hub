@@ -1,0 +1,50 @@
+# Staging overlay — runs full stack in containers
+services:
+  mysql:
+    environment:
+      MYSQL_DATABASE: gah_staging
+    ports:
+      - "3307:3306"
+
+  redis:
+    ports:
+      - "6380:6379"
+
+  api:
+    build:
+      context: ..
+      dockerfile: docker/api.Dockerfile
+      target: runner
+    restart: unless-stopped
+    env_file:
+      - ../apps/api/.env.staging.example
+    environment:
+      APP_ENV: staging
+      DATABASE_URL: mysql://gah:${MYSQL_PASSWORD:-gah_staging_password}@mysql:3306/gah_staging
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "4001:4000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - gah-network
+
+  web:
+    build:
+      context: ..
+      dockerfile: docker/web.Dockerfile
+      target: runner
+    restart: unless-stopped
+    env_file:
+      - ../apps/web/.env.staging.example
+    environment:
+      APP_ENV: staging
+    ports:
+      - "3001:3000"
+    depends_on:
+      - api
+    networks:
+      - gah-network

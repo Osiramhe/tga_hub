@@ -1,0 +1,11 @@
+# Development overlay — infrastructure only; apps run locally via pnpm dev
+services:
+  mysql:
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: gah_dev
+
+  redis:
+    ports:
+      - "6379:6379"
