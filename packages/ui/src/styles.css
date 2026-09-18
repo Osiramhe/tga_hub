@@ -8,3 +8,7 @@
 @import "./styles/components/cta.css";
 @import "./styles/components/skeleton.css";
 @import "./styles/components/states.css";
+@import "./styles/components/accordion.css";
+@import "./styles/components/countdown.css";
+@import "./styles/components/timeline.css";
+@import "./styles/components/guest-card.css";

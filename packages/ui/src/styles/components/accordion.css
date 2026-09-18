@@ -1,0 +1,73 @@
+/* ─── Accordion (FAQ) ─── */
+.gah-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gah-space-1);
+}
+
+.gah-accordion__item {
+  border: 1px solid var(--gah-color-border-subtle);
+  border-radius: var(--gah-radius-lg);
+  background: var(--gah-color-bg-elevated);
+  overflow: hidden;
+  transition: box-shadow var(--gah-duration-fast) var(--gah-ease-gentle);
+}
+
+.gah-accordion__item--open {
+  box-shadow: var(--gah-shadow-sm);
+}
+
+.gah-accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gah-space-2);
+  width: 100%;
+  padding: var(--gah-space-2) var(--gah-space-3);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--gah-font-body);
+  font-size: var(--gah-text-body-md);
+  font-weight: 600;
+  color: var(--gah-color-text);
+  transition: color var(--gah-duration-fast) var(--gah-ease-standard);
+}
+
+.gah-accordion__trigger:hover {
+  color: var(--gah-color-gold-500);
+}
+
+.gah-accordion__trigger:focus-visible {
+  outline: 2px solid var(--gah-color-gold-400);
+  outline-offset: -2px;
+}
+
+.gah-accordion__icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gah-color-gold-500);
+  transition: transform var(--gah-duration-fast) var(--gah-ease-enter);
+}
+
+.gah-accordion__item--open .gah-accordion__icon {
+  transform: rotate(180deg);
+}
+
+.gah-accordion__panel {
+  overflow: hidden;
+  transition: max-height var(--gah-duration-normal) var(--gah-ease-enter);
+}
+
+.gah-accordion__content {
+  padding: 0 var(--gah-space-3) var(--gah-space-3);
+  font-family: var(--gah-font-body);
+  font-size: var(--gah-text-body-md);
+  line-height: 1.65;
+  color: var(--gah-color-text-muted);
+}

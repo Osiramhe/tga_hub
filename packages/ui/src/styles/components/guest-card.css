@@ -1,0 +1,141 @@
+/* ─── Guest Cards ─── */
+.gah-guest-grid {
+  display: grid;
+  gap: var(--gah-space-3);
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.gah-guest-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--gah-radius-lg);
+  overflow: hidden;
+  background: var(--gah-color-bg-elevated);
+  border: 1px solid var(--gah-color-border-subtle);
+  transition:
+    transform var(--gah-duration-fast) var(--gah-ease-gentle),
+    box-shadow var(--gah-duration-fast) var(--gah-ease-gentle);
+}
+
+.gah-guest-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--gah-shadow-lg);
+}
+
+.gah-guest-card--featured {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  background: linear-gradient(135deg, var(--gah-color-midnight-900), var(--gah-color-midnight-800));
+  border-color: rgba(201, 169, 98, 0.2);
+}
+
+@media (max-width: 767px) {
+  .gah-guest-card--featured {
+    flex-direction: column;
+  }
+}
+
+.gah-guest-card__media {
+  position: relative;
+  aspect-ratio: 1;
+  background: linear-gradient(160deg, var(--gah-color-midnight-700), var(--gah-color-midnight-900));
+  overflow: hidden;
+}
+
+.gah-guest-card--featured .gah-guest-card__media {
+  flex: 0 0 280px;
+  aspect-ratio: auto;
+  min-height: 280px;
+}
+
+@media (max-width: 767px) {
+  .gah-guest-card--featured .gah-guest-card__media {
+    flex: none;
+    aspect-ratio: 16 / 10;
+    min-height: auto;
+  }
+}
+
+.gah-guest-card__initials {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--gah-font-display);
+  font-size: var(--gah-text-display-lg);
+  font-weight: 600;
+  color: var(--gah-color-gold-300);
+  opacity: 0.6;
+}
+
+.gah-guest-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gah-guest-card__body {
+  padding: var(--gah-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gah-space-1);
+  flex: 1;
+}
+
+.gah-guest-card--featured .gah-guest-card__body {
+  justify-content: center;
+}
+
+.gah-guest-card__badge {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 4px var(--gah-space-1);
+  border-radius: var(--gah-radius-full);
+  background: rgba(201, 169, 98, 0.15);
+  font-family: var(--gah-font-body);
+  font-size: var(--gah-text-overline);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gah-color-gold-400);
+}
+
+.gah-guest-card--featured .gah-guest-card__badge {
+  color: var(--gah-color-gold-300);
+}
+
+.gah-guest-card__name {
+  font-family: var(--gah-font-display);
+  font-size: var(--gah-text-h2);
+  font-weight: 600;
+  color: var(--gah-color-text);
+}
+
+.gah-guest-card--featured .gah-guest-card__name {
+  font-size: var(--gah-text-h1);
+  color: var(--gah-color-ivory-100);
+}
+
+.gah-guest-card__title {
+  font-family: var(--gah-font-body);
+  font-size: var(--gah-text-body-sm);
+  font-weight: 500;
+  color: var(--gah-color-gold-500);
+}
+
+.gah-guest-card--featured .gah-guest-card__title {
+  color: var(--gah-color-gold-300);
+}
+
+.gah-guest-card__bio {
+  font-family: var(--gah-font-body);
+  font-size: var(--gah-text-body-sm);
+  line-height: 1.6;
+  color: var(--gah-color-text-muted);
+}
+
+.gah-guest-card--featured .gah-guest-card__bio {
+  color: var(--gah-color-mist-300);
+  max-width: 520px;
+}

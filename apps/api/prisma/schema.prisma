@@ -7,13 +7,86 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-/// Foundation seed entity — replace with domain models as features are built
 model SeedStatus {
-  id        String   @id @default(cuid())
-  key       String   @unique
-  seededAt  DateTime @default(now())
-  version   String   @default("0.1.0")
-  notes     String?
+  id       String   @id @default(cuid())
+  key      String   @unique
+  seededAt DateTime @default(now())
+  version  String   @default("0.1.0")
+  notes    String?
 
   @@map("seed_status")
+}
+
+model Event {
+  id                  String          @id @default(cuid())
+  slug                String          @unique
+  theme               String
+  title               String
+  subtitle            String?
+  startsAt            DateTime
+  endsAt              DateTime?
+  venueName           String
+  venueAddress        String
+  venueCity           String
+  venueCountry        String          @default("Nigeria")
+  latitude            Float?
+  longitude           Float?
+  mapEmbedUrl         String?         @db.Text
+  directionsUrl       String?         @db.Text
+  featuredGuestName   String
+  featuredGuestTitle  String?
+  featuredGuestBio    String?         @db.Text
+  featuredGuestImage  String?
+  registerUrl         String?
+  heroImageUrl        String?
+  isPublished         Boolean         @default(true)
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+  programmeItems      ProgrammeItem[]
+  guests              Guest[]
+  faqs                Faq[]
+
+  @@map("events")
+}
+
+model ProgrammeItem {
+  id          String   @id @default(cuid())
+  eventId     String
+  event       Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  startTime   DateTime
+  endTime     DateTime?
+  title       String
+  description String?  @db.Text
+  speaker     String?
+  sortOrder   Int      @default(0)
+
+  @@index([eventId, sortOrder])
+  @@map("programme_items")
+}
+
+model Guest {
+  id         String  @id @default(cuid())
+  eventId    String
+  event      Event   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  name       String
+  title      String?
+  bio        String? @db.Text
+  imageUrl   String?
+  isFeatured Boolean @default(false)
+  sortOrder  Int     @default(0)
+
+  @@index([eventId, sortOrder])
+  @@map("guests")
+}
+
+model Faq {
+  id        String @id @default(cuid())
+  eventId   String
+  event     Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  question  String
+  answer    String @db.Text
+  sortOrder Int    @default(0)
+
+  @@index([eventId, sortOrder])
+  @@map("faqs")
 }

@@ -3,6 +3,7 @@ import { ConfigModule } from "@nestjs/config";
 
 import { HealthModule } from "./health/health.module";
 import { PrismaModule } from "./prisma/prisma.module";
+import { PublicModule } from "./public/public.module";
 import { RedisModule } from "./redis/redis.module";
 
 @Module({
@@ -14,6 +15,7 @@ import { RedisModule } from "./redis/redis.module";
     PrismaModule,
     RedisModule,
     HealthModule,
+    PublicModule,
   ],
 })
 export class AppModule {}

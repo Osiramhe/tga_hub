@@ -1,0 +1,62 @@
+/* ─── Countdown ─── */
+.gah-countdown {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gah-space-2);
+}
+
+.gah-countdown__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 72px;
+  padding: var(--gah-space-2) var(--gah-space-1);
+  border-radius: var(--gah-radius-lg);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(201, 169, 98, 0.2);
+  backdrop-filter: blur(8px);
+}
+
+.gah-countdown--light .gah-countdown__unit {
+  background: var(--gah-color-ivory-50);
+  border-color: var(--gah-color-border-subtle);
+}
+
+.gah-countdown__value {
+  font-family: var(--gah-font-display);
+  font-size: var(--gah-text-h1);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--gah-color-gold-300);
+  font-variant-numeric: tabular-nums;
+}
+
+.gah-countdown--light .gah-countdown__value {
+  color: var(--gah-color-midnight-900);
+}
+
+.gah-countdown__label {
+  margin-top: var(--gah-space-1);
+  font-family: var(--gah-font-body);
+  font-size: var(--gah-text-overline);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gah-color-mist-300);
+}
+
+.gah-countdown--light .gah-countdown__label {
+  color: var(--gah-color-mist-500);
+}
+
+@media (min-width: 768px) {
+  .gah-countdown__unit {
+    min-width: 96px;
+    padding: var(--gah-space-3) var(--gah-space-2);
+  }
+
+  .gah-countdown__value {
+    font-size: var(--gah-text-display-lg);
+  }
+}

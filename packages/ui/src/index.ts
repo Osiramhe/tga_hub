@@ -60,6 +60,10 @@ export {
   IconInbox,
   IconArrowRight,
 } from "./components/icons";
+export { Accordion, type AccordionProps, type AccordionItem } from "./components/accordion";
+export { Countdown, type CountdownProps } from "./components/countdown";
+export { Timeline, type TimelineProps, type TimelineItem } from "./components/timeline";
+export { GuestCard, GuestGrid, type GuestCardProps } from "./components/guest-card";
 
 /* Utils */
 export { cn } from "./utils/cn";
