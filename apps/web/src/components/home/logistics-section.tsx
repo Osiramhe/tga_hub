@@ -1,5 +1,7 @@
-import { ButtonLink, Container, Section, Text } from "@gah/ui";
+import { Container, Section, Text } from "@gah/ui";
 import type { HomepageEventDto } from "@gah/types";
+
+import { LogisticsDirections } from "./logistics-directions";
 
 interface LogisticsSectionProps {
   venue: HomepageEventDto["venue"];
@@ -40,15 +42,7 @@ export function LogisticsSection({ venue }: LogisticsSectionProps) {
               </Text>
             </div>
 
-            <ButtonLink
-              href={directionsHref}
-              variant="gold"
-              size="lg"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Get Directions
-            </ButtonLink>
+            <LogisticsDirections href={directionsHref} />
           </div>
 
           <div className="gah-home-logistics__map">

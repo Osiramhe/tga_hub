@@ -1,0 +1,49 @@
+/** Campaign attribution parameters (first-touch) */
+export interface CampaignAttribution {
+  sessionId: string;
+  utmSource: string | null;
+  utmMedium: string | null;
+  utmCampaign: string | null;
+  utmContent: string | null;
+  utmTerm: string | null;
+  campaignId: string | null;
+  qrId: string | null;
+  capturedAt: string;
+  expiresAt: string;
+}
+
+export const ATTRIBUTION_EVENT_TYPES = [
+  "visit",
+  "register_click",
+  "watch_click",
+  "directions",
+  "whatsapp_share",
+  "native_share",
+  "copy_link",
+  "notification_subscription",
+] as const;
+
+export type AttributionEventType = (typeof ATTRIBUTION_EVENT_TYPES)[number];
+
+export interface CaptureAttributionInput {
+  utmSource?: string | null;
+  utmMedium?: string | null;
+  utmCampaign?: string | null;
+  utmContent?: string | null;
+  utmTerm?: string | null;
+  campaignId?: string | null;
+  qrId?: string | null;
+  landingPath?: string | null;
+  userAgent?: string | null;
+}
+
+export interface TrackAttributionEventInput {
+  eventType: AttributionEventType;
+  pagePath?: string | null;
+  metadata?: Record<string, unknown> | null;
+}
+
+export interface AttributionSessionResponse {
+  success: boolean;
+  data: CampaignAttribution;
+}

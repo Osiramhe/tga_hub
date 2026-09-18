@@ -14,12 +14,12 @@
     "test": "jest",
     "clean": "rimraf dist",
     "postinstall": "prisma generate",
-    "db:generate": "prisma generate",
-    "db:migrate": "prisma migrate dev",
-    "db:migrate:deploy": "prisma migrate deploy",
-    "db:seed": "tsx prisma/seed.ts",
-    "db:studio": "prisma studio",
-    "db:reset": "prisma migrate reset --force"
+    "db:generate": "node scripts/run-with-env.mjs prisma generate",
+    "db:migrate": "node scripts/run-with-env.mjs prisma migrate dev",
+    "db:migrate:deploy": "node scripts/run-with-env.mjs prisma migrate deploy",
+    "db:seed": "node scripts/run-with-env.mjs tsx prisma/seed.ts",
+    "db:studio": "node scripts/run-with-env.mjs prisma studio",
+    "db:reset": "node scripts/run-with-env.mjs prisma migrate reset --force"
   },
   "dependencies": {
     "@gah/config": "workspace:*",
@@ -42,6 +42,7 @@
     "@types/express": "^5.0.0",
     "@types/jest": "^29.5.14",
     "@types/node": "^22.13.10",
+    "dotenv": "^16.4.7",
     "eslint": "^9.22.0",
     "jest": "^29.7.0",
     "prisma": "^6.5.0",

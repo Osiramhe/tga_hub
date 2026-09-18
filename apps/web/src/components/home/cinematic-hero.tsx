@@ -1,6 +1,7 @@
-import { ButtonLink, Container, HeroCTA, IconArrowRight, Text } from "@gah/ui";
+import { Container, HeroCTA, IconArrowRight, Text } from "@gah/ui";
 import type { HomepageEventDto } from "@gah/types";
 
+import { CtaLink } from "@/components/attribution";
 import { formatEventDateRange, formatVenueLine } from "@/lib/format";
 
 interface CinematicHeroProps {
@@ -18,6 +19,7 @@ function guestInitials(name: string): string {
 
 export function CinematicHero({ event }: CinematicHeroProps) {
   const registerHref = event.registerUrl ?? "#register";
+  const watchHref = "#programme";
 
   return (
     <section className="gah-home-hero" aria-labelledby="hero-title">
@@ -90,9 +92,19 @@ export function CinematicHero({ event }: CinematicHeroProps) {
             dark
             hint="Limited seats · Early registration recommended"
             actions={
-              <ButtonLink href={registerHref} size="lg" icon={<IconArrowRight />}>
-                Register Now
-              </ButtonLink>
+              <>
+                <CtaLink
+                  href={registerHref}
+                  size="lg"
+                  icon={<IconArrowRight />}
+                  trackAs="register_click"
+                >
+                  Register Now
+                </CtaLink>
+                <CtaLink href={watchHref} variant="inverse" size="lg" trackAs="watch_click">
+                  Watch Overview
+                </CtaLink>
+              </>
             }
           />
         </Container>

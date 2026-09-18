@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-import { BottomMobileCTA, ButtonLink, IconArrowRight, Navigation, StickyHeroBar } from "@gah/ui";
+import { BottomMobileCTA, IconArrowRight, Navigation, StickyHeroBar } from "@gah/ui";
+
+import { CtaLink } from "@/components/attribution";
 
 interface SiteChromeProps {
   eventTitle: string;
@@ -34,9 +36,9 @@ export function SiteChrome({ eventTitle, registerUrl }: SiteChromeProps) {
           { label: "FAQ", href: "#faq", active: false },
         ]}
         actions={
-          <ButtonLink href={registerUrl} variant="gold" size="sm">
+          <CtaLink href={registerUrl} variant="gold" size="sm" trackAs="register_click">
             Register
-          </ButtonLink>
+          </CtaLink>
         }
       />
 
@@ -45,17 +47,23 @@ export function SiteChrome({ eventTitle, registerUrl }: SiteChromeProps) {
           title={eventTitle}
           subtitle="Registration open"
           action={
-            <ButtonLink href={registerUrl} size="sm" variant="gold">
+            <CtaLink href={registerUrl} size="sm" variant="gold" trackAs="register_click">
               Register
-            </ButtonLink>
+            </CtaLink>
           }
         />
       )}
 
       <BottomMobileCTA>
-        <ButtonLink href={registerUrl} fullWidth size="lg" icon={<IconArrowRight />}>
+        <CtaLink
+          href={registerUrl}
+          fullWidth
+          size="lg"
+          icon={<IconArrowRight />}
+          trackAs="register_click"
+        >
           Register Now
-        </ButtonLink>
+        </CtaLink>
       </BottomMobileCTA>
     </>
   );
