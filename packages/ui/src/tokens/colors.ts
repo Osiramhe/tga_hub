@@ -1,61 +1,79 @@
 /**
- * General Assembly Hub — Color Palette
- * Elegant · Premium · Spiritual · Cinematic
+ * General Assembly Hub — 2026 Campaign Palette
+ * Premium · Cinematic · Editorial
  */
 export const colors = {
-  /** Deep cosmic night — primary backgrounds */
-  midnight: {
-    950: "#060912",
-    900: "#0B1020",
-    800: "#121A32",
-    700: "#1A2444",
-    600: "#243056",
+  /** Primary dark — obsidian & burgundy editorial backgrounds */
+  obsidian: "#090807",
+  burgundy: {
+    950: "#090807",
+    900: "#240D0D",
+    800: "#3A1515",
+    700: "#4A1A1A",
   },
-  /** Warm ivory — light surfaces */
+  /** Campaign accent red — primary CTAs */
+  campaign: {
+    red: "#A51F25",
+    redHover: "#8B1A1F",
+    redSoft: "rgba(165, 31, 37, 0.12)",
+  },
+  /** Warm ivory — light surfaces & inverse text on dark */
   ivory: {
-    50: "#FDFCFA",
-    100: "#FAF8F4",
-    200: "#F3EFE8",
-    300: "#E8E2D8",
-    400: "#D4CCC0",
+    warm: "#F4EBDD",
+    50: "#F4EBDD",
+    100: "#F4EBDD",
+    200: "#E8DFD0",
+    300: "#D9CFC0",
+    400: "#C4B8A8",
   },
-  /** Sacred gold — premium accents & CTAs */
+  /** Gold accents — restrained, never dominant */
   gold: {
+    antique: "#C9A24A",
+    bright: "#E5C76B",
+    muted: "#8F7537",
     100: "#F5EDD8",
     200: "#E8D5A3",
-    300: "#D4BC7B",
-    400: "#C9A962",
-    500: "#B8924A",
-    600: "#96753A",
+    300: "#E5C76B",
+    400: "#C9A24A",
+    500: "#8F7537",
+    600: "#6B5A28",
   },
-  /** Ethereal mist — secondary text & borders */
+  /** Neutral mist — secondary text & borders on light */
   mist: {
-    100: "#E4E8EC",
-    200: "#C8D0D8",
-    300: "#A8B4C0",
-    400: "#8898A8",
-    500: "#6B7D8F",
+    100: "#E4E0DA",
+    200: "#C8C2BA",
+    300: "#A8A098",
+    400: "#887F78",
+    500: "#6B635C",
   },
-  /** Sage spirit — calm secondary accents */
+  /** Legacy midnight alias — maps to obsidian/burgundy scale */
+  midnight: {
+    950: "#090807",
+    900: "#240D0D",
+    800: "#3A1515",
+    700: "#4A1A1A",
+    600: "#5C2222",
+  },
+  /** Legacy sage — muted secondary accent */
   sage: {
     200: "#C5D4C0",
     300: "#A8B5A0",
     400: "#8B9A8B",
     500: "#6E7D6E",
   },
-  /** Deep wine — rare emphasis moments */
+  /** Legacy wine — deep emphasis */
   wine: {
-    400: "#6B3A52",
-    500: "#4A2C40",
-    600: "#3A2233",
+    400: "#A51F25",
+    500: "#8B1A1F",
+    600: "#240D0D",
   },
   /** Semantic */
   semantic: {
     success: "#3D7A5F",
     successSoft: "#E8F3ED",
-    error: "#9B4D4D",
+    error: "#A51F25",
     errorSoft: "#F9EDED",
-    warning: "#B8924A",
+    warning: "#C9A24A",
     warningSoft: "#F5EDD8",
   },
 } as const;

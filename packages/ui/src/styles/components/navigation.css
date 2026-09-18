@@ -16,8 +16,9 @@
 }
 
 .gah-nav--dark {
-  background: rgba(11, 16, 32, 0.88);
-  border-bottom-color: rgba(201, 169, 98, 0.1);
+  background: rgba(9, 8, 7, 0.92);
+  border-bottom-color: rgba(201, 162, 74, 0.12);
+  color: var(--gah-color-ivory-warm);
 }
 
 .gah-nav__inner {

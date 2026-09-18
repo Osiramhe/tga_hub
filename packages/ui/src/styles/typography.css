@@ -1,4 +1,61 @@
 /* ─── Typography System ─── */
+.gah-text-campaign-xl {
+  font-family: var(--gah-font-campaign);
+  font-size: var(--gah-text-campaign-xl);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.gah-text-gold-gradient {
+  background: linear-gradient(
+    90deg,
+    var(--gah-color-gold-300) 0%,
+    var(--gah-color-gold-bright) 50%,
+    var(--gah-color-gold-antique) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gah-text-label-caps {
+  font-family: var(--gah-font-body);
+  font-size: var(--gah-text-overline);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.gah-text-campaign-lg {
+  font-family: var(--gah-font-campaign);
+  font-size: var(--gah-text-campaign-lg);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.gah-text-campaign-md {
+  font-family: var(--gah-font-campaign);
+  font-size: var(--gah-text-campaign-md);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.gah-text-scripture {
+  font-family: var(--gah-font-display);
+  font-size: var(--gah-text-body-lg);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+}
+
 .gah-text-display-xl {
   font-family: var(--gah-font-display);
   font-size: var(--gah-text-display-xl);

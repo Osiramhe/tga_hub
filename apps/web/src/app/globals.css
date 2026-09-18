@@ -1,3 +1,4 @@
+@import "./../styles/stitch-theme.css";
 @import "@gah/ui/styles.css";
 
 *,
@@ -13,7 +14,5 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--gah-color-bg);
-  color: var(--gah-color-text);
-  font-family: var(--gah-font-body);
+  overscroll-behavior: none;
 }

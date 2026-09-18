@@ -1,0 +1,33 @@
+import type { ReactNode } from "react";
+
+import { AnalyticsBridge } from "@/components/campaign/analytics-bridge";
+import { AttributionShell } from "@/components/attribution";
+import { campaignConfig2026 } from "@/config/campaign-2026";
+import { getCampaignAttribution } from "@/lib/attribution";
+import { getEventStateContext } from "@/lib/campaign/event-state";
+
+import { StitchFooter, StitchMain, StitchMobileDock, StitchShell, type NavPath } from "./shell";
+
+interface CampaignPageProps {
+  children: ReactNode;
+  activePath: NavPath;
+}
+
+export async function CampaignPage({ children, activePath }: CampaignPageProps) {
+  const config = campaignConfig2026;
+  const stateContext = getEventStateContext(config);
+  const attribution = await getCampaignAttribution();
+
+  return (
+    <AttributionShell initialAttribution={attribution}>
+      <AnalyticsBridge />
+      <a href="#main-content" className="ga-skip-link">
+        Skip to main content
+      </a>
+      <StitchShell config={config} stateContext={stateContext} activePath={activePath} />
+      <StitchMain>{children}</StitchMain>
+      <StitchFooter />
+      <StitchMobileDock config={config} stateContext={stateContext} />
+    </AttributionShell>
+  );
+}

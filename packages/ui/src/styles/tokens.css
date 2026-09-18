@@ -1,78 +1,108 @@
-/* ─── Design Tokens ─── */
+/* ─── Design Tokens — Imperial Conquering Editorial (Stitch) ─── */
 :root {
-  /* Colors — Midnight */
-  --gah-color-midnight-950: #060912;
-  --gah-color-midnight-900: #0b1020;
-  --gah-color-midnight-800: #121a32;
-  --gah-color-midnight-700: #1a2444;
-  --gah-color-midnight-600: #243056;
+  /* Obsidian surfaces */
+  --gah-color-obsidian: #0b0b0c;
+  --gah-color-surface-lowest: #0e0e10;
+  --gah-color-surface-low: #141416;
+  --gah-color-surface: #1b1b1d;
+  --gah-color-surface-high: #1d1d21;
+  --gah-color-surface-highest: #2a2a2c;
+  --gah-color-stroke: #2b2b32;
 
-  /* Colors — Ivory */
-  --gah-color-ivory-50: #fdfcfa;
-  --gah-color-ivory-100: #faf8f4;
-  --gah-color-ivory-200: #f3efe8;
-  --gah-color-ivory-300: #e8e2d8;
-  --gah-color-ivory-400: #d4ccc0;
+  /* Legacy burgundy — mapped to surface scale */
+  --gah-color-burgundy-950: var(--gah-color-obsidian);
+  --gah-color-burgundy-900: var(--gah-color-surface-low);
+  --gah-color-burgundy-800: var(--gah-color-surface);
+  --gah-color-burgundy-700: var(--gah-color-surface-high);
+  --gah-color-midnight-950: var(--gah-color-obsidian);
+  --gah-color-midnight-900: var(--gah-color-surface-low);
+  --gah-color-midnight-800: var(--gah-color-surface);
+  --gah-color-midnight-700: var(--gah-color-surface-high);
+  --gah-color-midnight-600: var(--gah-color-surface-highest);
 
-  /* Colors — Gold */
-  --gah-color-gold-100: #f5edd8;
-  --gah-color-gold-200: #e8d5a3;
-  --gah-color-gold-300: #d4bc7b;
-  --gah-color-gold-400: #c9a962;
-  --gah-color-gold-500: #b8924a;
-  --gah-color-gold-600: #96753a;
+  /* Imperial gold */
+  --gah-color-gold-antique: #d4af37;
+  --gah-color-gold-bright: #f2d06b;
+  --gah-color-gold-muted: #997b2a;
+  --gah-color-gold-100: #ffe088;
+  --gah-color-gold-200: #f2d06b;
+  --gah-color-gold-300: #e9c349;
+  --gah-color-gold-400: #d4af37;
+  --gah-color-gold-500: #997b2a;
+  --gah-color-gold-600: #735c00;
 
-  /* Colors — Mist */
-  --gah-color-mist-100: #e4e8ec;
-  --gah-color-mist-200: #c8d0d8;
-  --gah-color-mist-300: #a8b4c0;
-  --gah-color-mist-400: #8898a8;
-  --gah-color-mist-500: #6b7d8f;
+  /* Ceremonial crimson */
+  --gah-color-campaign-red: #9e1a22;
+  --gah-color-campaign-red-hover: #c92a34;
+  --gah-color-campaign-red-soft: rgba(158, 26, 34, 0.15);
+  --gah-color-campaign-red-container: #900c19;
 
-  /* Colors — Sage */
-  --gah-color-sage-200: #c5d4c0;
-  --gah-color-sage-300: #a8b5a0;
-  --gah-color-sage-400: #8b9a8b;
-  --gah-color-sage-500: #6e7d6e;
+  /* Ivory & neutrals */
+  --gah-color-ivory-warm: #f8f8f6;
+  --gah-color-ivory-50: #f8f8f6;
+  --gah-color-ivory-100: #e5e1e4;
+  --gah-color-ivory-200: #d0c5af;
+  --gah-color-ivory-300: #a3a3a8;
+  --gah-color-ivory-400: #63636b;
 
-  /* Colors — Wine */
-  --gah-color-wine-400: #6b3a52;
-  --gah-color-wine-500: #4a2c40;
-  --gah-color-wine-600: #3a2233;
+  /* Mist */
+  --gah-color-mist-100: #e5e1e4;
+  --gah-color-mist-200: #d0c5af;
+  --gah-color-mist-300: #a3a3a8;
+  --gah-color-mist-400: #99907c;
+  --gah-color-mist-500: #63636b;
+
+  /* Live / telemetry */
+  --gah-color-live: #10b981;
+  --gah-color-live-soft: rgba(16, 185, 129, 0.15);
+  --gah-color-broadcast: #ef4444;
+
+  /* Sage & wine (legacy) */
+  --gah-color-sage-400: #58e7aa;
+  --gah-color-wine-400: var(--gah-color-campaign-red);
+  --gah-color-wine-500: var(--gah-color-campaign-red-hover);
+  --gah-color-wine-600: #4a0e13;
 
   /* Semantic */
-  --gah-color-success: #3d7a5f;
-  --gah-color-success-soft: #e8f3ed;
-  --gah-color-error: #9b4d4d;
-  --gah-color-error-soft: #f9eded;
-  --gah-color-warning: #b8924a;
-  --gah-color-warning-soft: #f5edd8;
+  --gah-color-success: #10b981;
+  --gah-color-success-soft: rgba(16, 185, 129, 0.12);
+  --gah-color-error: #ef4444;
+  --gah-color-error-soft: rgba(239, 68, 68, 0.12);
+  --gah-color-warning: #d4af37;
+  --gah-color-warning-soft: rgba(212, 175, 55, 0.08);
 
-  /* Semantic aliases */
-  --gah-color-bg: var(--gah-color-ivory-100);
-  --gah-color-bg-elevated: var(--gah-color-ivory-50);
-  --gah-color-bg-inverse: var(--gah-color-midnight-900);
-  --gah-color-text: var(--gah-color-midnight-900);
-  --gah-color-text-muted: var(--gah-color-mist-500);
-  --gah-color-text-inverse: var(--gah-color-ivory-100);
-  --gah-color-accent: var(--gah-color-gold-400);
-  --gah-color-accent-hover: var(--gah-color-gold-500);
-  --gah-color-border: var(--gah-color-ivory-300);
-  --gah-color-border-subtle: rgba(26, 36, 68, 0.08);
+  /* Semantic aliases — dark editorial default */
+  --gah-color-bg: var(--gah-color-surface-lowest);
+  --gah-color-bg-elevated: var(--gah-color-surface-low);
+  --gah-color-bg-editorial: var(--gah-color-surface);
+  --gah-color-bg-inverse: var(--gah-color-obsidian);
+  --gah-color-text: var(--gah-color-ivory-warm);
+  --gah-color-text-muted: var(--gah-color-mist-300);
+  --gah-color-text-inverse: var(--gah-color-ivory-warm);
+  --gah-color-accent: var(--gah-color-gold-antique);
+  --gah-color-accent-hover: var(--gah-color-gold-bright);
+  --gah-color-campaign: var(--gah-color-campaign-red);
+  --gah-color-border: var(--gah-color-stroke);
+  --gah-color-border-subtle: rgba(43, 43, 50, 0.6);
+  --gah-color-border-gold: rgba(212, 175, 55, 0.22);
 
   /* Typography */
-  --gah-font-display: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
-  --gah-font-body: "DM Sans", system-ui, -apple-system, sans-serif;
-  --gah-font-accent: "Cormorant Garamond", "Georgia", serif;
+  --gah-font-campaign: "Playfair Display", "Georgia", serif;
+  --gah-font-display: "Playfair Display", "Georgia", serif;
+  --gah-font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --gah-font-accent: "Playfair Display", "Georgia", serif;
 
-  --gah-text-display-xl: 3rem;
-  --gah-text-display-lg: 2.5rem;
-  --gah-text-h1: 2rem;
+  --gah-text-campaign-xl: 2.25rem;
+  --gah-text-campaign-lg: 1.75rem;
+  --gah-text-campaign-md: 1.25rem;
+  --gah-text-display-xl: 2.25rem;
+  --gah-text-display-lg: 1.75rem;
+  --gah-text-h1: 1.75rem;
   --gah-text-h2: 1.5rem;
-  --gah-text-h3: 1.25rem;
+  --gah-text-h3: 1.125rem;
   --gah-text-body-lg: 1.125rem;
-  --gah-text-body-md: 1rem;
-  --gah-text-body-sm: 0.875rem;
+  --gah-text-body-md: 0.9375rem;
+  --gah-text-body-sm: 0.8125rem;
   --gah-text-caption: 0.75rem;
   --gah-text-overline: 0.6875rem;
 
@@ -91,11 +121,11 @@
   --gah-space-16: 128px;
   --gah-space-20: 160px;
 
-  /* Radius */
+  /* Radius — soft level 1 */
   --gah-radius-sm: 4px;
-  --gah-radius-md: 8px;
-  --gah-radius-lg: 16px;
-  --gah-radius-xl: 24px;
+  --gah-radius-md: 6px;
+  --gah-radius-lg: 8px;
+  --gah-radius-xl: 12px;
   --gah-radius-full: 9999px;
 
   /* Motion */
@@ -110,24 +140,37 @@
   --gah-ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
   --gah-ease-gentle: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 
-  /* Shadows — cinematic depth */
-  --gah-shadow-sm: 0 1px 2px rgba(11, 16, 32, 0.04);
-  --gah-shadow-md: 0 4px 16px rgba(11, 16, 32, 0.06);
-  --gah-shadow-lg: 0 8px 32px rgba(11, 16, 32, 0.08);
-  --gah-shadow-glow: 0 0 40px rgba(201, 169, 98, 0.15);
-  --gah-shadow-cinematic: 0 24px 64px rgba(11, 16, 32, 0.12);
+  /* Shadows */
+  --gah-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --gah-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.32);
+  --gah-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --gah-shadow-glow: 0 4px 20px rgba(212, 175, 55, 0.25);
+  --gah-shadow-cinematic: 0 24px 64px rgba(0, 0, 0, 0.5);
 
   /* Layout */
-  --gah-nav-height: 64px;
-  --gah-bottom-cta-height: 80px;
-  --gah-max-width: 1200px;
+  --gah-nav-height: 80px;
+  --gah-banner-height: 28px;
+  --gah-header-offset: calc(var(--gah-banner-height) + var(--gah-nav-height));
+  --gah-bottom-cta-height: 64px;
+  --gah-tab-bar-height: 64px;
+  --gah-max-width: 1280px;
   --gah-safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 @media (min-width: 768px) {
   :root {
+    --gah-text-campaign-xl: 4rem;
+    --gah-text-campaign-lg: 2.5rem;
+    --gah-text-campaign-md: 1.75rem;
+    --gah-text-display-xl: 4rem;
+    --gah-text-display-lg: 2.5rem;
+    --gah-text-h1: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gah-text-campaign-xl: 5rem;
     --gah-text-display-xl: 4.5rem;
-    --gah-text-display-lg: 3rem;
-    --gah-nav-height: 72px;
   }
 }

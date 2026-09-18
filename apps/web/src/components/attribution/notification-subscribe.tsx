@@ -1,15 +1,17 @@
 "use client";
 
-import { Button, Text } from "@gah/ui";
+import { Button, NotificationOptIn } from "@gah/ui";
 import { useState } from "react";
+
+import { trackAnalytics } from "@/lib/analytics";
 
 import { useAttribution } from "./attribution-provider";
 
 export function NotificationSubscribe() {
   const { trackEvent } = useAttribution();
-  const [status, setStatus] = useState<"idle" | "subscribed" | "unsupported" | "denied">("idle");
+  const [status, setStatus] = useState<"idle" | "subscribed" | "unsupported" | "dismissed">("idle");
 
-  async function handleSubscribe() {
+  async function handleEnable() {
     if (!("Notification" in window)) {
       setStatus("unsupported");
       return;
@@ -20,44 +22,51 @@ export function NotificationSubscribe() {
     if (permission === "granted") {
       setStatus("subscribed");
       await trackEvent("notification_subscription", { permission: "granted" });
+      await trackAnalytics("notification_opt_in", { permission: "granted" });
     } else {
-      setStatus("denied");
-      await trackEvent("notification_subscription", { permission: "denied" });
+      setStatus("dismissed");
+      await trackAnalytics("notification_opt_in", { permission: "denied" });
     }
   }
 
-  return (
-    <div
-      style={{
-        padding: "var(--gah-space-3)",
-        borderRadius: "var(--gah-radius-lg)",
-        background: "var(--gah-color-ivory-50)",
-        border: "1px solid var(--gah-color-border-subtle)",
-      }}
-    >
-      <Text variant="h3">Stay updated</Text>
-      <Text variant="body-sm" muted style={{ marginTop: "var(--gah-space-1)" }}>
-        Get reminders before General Assembly 2026 begins.
-      </Text>
-      <div style={{ marginTop: "var(--gah-space-2)" }}>
-        {status === "subscribed" ? (
-          <Text variant="body-sm" accent>
-            Notifications enabled — we&apos;ll remind you before the event.
-          </Text>
-        ) : status === "unsupported" ? (
-          <Text variant="body-sm" muted>
+  if (status === "subscribed") {
+    return <NotificationOptIn success />;
+  }
+
+  if (status === "unsupported") {
+    return (
+      <NotificationOptIn
+        actions={
+          <p
+            style={{
+              margin: 0,
+              fontSize: "var(--gah-text-body-sm)",
+              color: "var(--gah-color-text-muted)",
+            }}
+          >
             Notifications are not supported in this browser.
-          </Text>
-        ) : status === "denied" ? (
-          <Text variant="body-sm" muted>
-            Notifications were blocked. Enable them in browser settings to receive reminders.
-          </Text>
-        ) : (
-          <Button variant="gold" size="md" onClick={handleSubscribe}>
-            Enable Notifications
+          </p>
+        }
+      />
+    );
+  }
+
+  if (status === "dismissed") {
+    return null;
+  }
+
+  return (
+    <NotificationOptIn
+      actions={
+        <>
+          <Button variant="campaign" size="md" onClick={handleEnable}>
+            Enable Live Updates
           </Button>
-        )}
-      </div>
-    </div>
+          <Button variant="ghost" size="md" onClick={() => setStatus("dismissed")}>
+            Not Now
+          </Button>
+        </>
+      }
+    />
   );
 }

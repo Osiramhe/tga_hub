@@ -2,3 +2,4 @@ export * from "./common";
 export * from "./api";
 export * from "./homepage";
 export * from "./attribution";
+export * from "./campaign";

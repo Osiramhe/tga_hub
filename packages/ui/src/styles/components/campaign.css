@@ -1,0 +1,539 @@
+/* ─── Campaign Components ─── */
+
+/* Event status */
+.gah-event-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gah-space-1);
+  padding: 6px var(--gah-space-2);
+  border-radius: var(--gah-radius-full);
+  font-family: var(--gah-font-body);
+  font-size: var(--gah-text-overline);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.gah-event-status--pre-launch {
+  background: rgba(244, 235, 221, 0.08);
+  color: var(--gah-color-mist-200);
+  border: 1px solid rgba(244, 235, 221, 0.12);
+}
+
+.gah-event-status--campaign {
+  background: var(--gah-color-campaign-red-soft);
+  color: var(--gah-color-gold-bright);
+  border: 1px solid rgba(201, 162, 74, 0.2);
+}
+
+.gah-event-status--countdown {
+  background: rgba(201, 162, 74, 0.12);
+  color: var(--gah-color-gold-bright);
+  border: 1px solid var(--gah-color-border-gold);
+}
+
+.gah-event-status--live {
+  background: var(--gah-color-campaign-red-soft);
+  color: var(--gah-color-ivory-warm);
+  border: 1px solid rgba(165, 31, 37, 0.35);
+}
+
+.gah-event-status--post {
+  background: rgba(244, 235, 221, 0.06);
+  color: var(--gah-color-mist-200);
+  border: 1px solid rgba(244, 235, 221, 0.1);
+}
+
+.gah-event-status__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--gah-radius-full);
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.gah-event-status--live .gah-event-status__dot {
+  background: var(--gah-color-campaign-red);
+  animation: gah-live-pulse 2s ease-in-out infinite;
+}
+
+@keyframes gah-live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gah-event-status--live .gah-event-status__dot {
+    animation: none;
+  }
+}
+
+/* Section header */
+.gah-section-header {
+  margin-bottom: var(--gah-space-4);
+  max-width: 640px;
+}
+
+.gah-section-header__eyebrow {
+  display: block;
+  margin-bottom: var(--gah-space-1);
+}
+
+.gah-section-header--inverse .gah-section-header__eyebrow,
+.gah-section-header--inverse .gah-section-header__title,
+.gah-section-header--inverse .gah-section-header__desc {
+  color: var(--gah-color-text-inverse);
+}
+
+.gah-section-header--inverse .gah-section-header__desc {
+  opacity: 0.75;
+}
+
+/* Action card */
+.gah-action-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gah-space-2);
+  padding: var(--gah-space-3);
+  border-radius: var(--gah-radius-lg);
+  background: var(--gah-color-bg-elevated);
+  border: 1px solid var(--gah-color-border-subtle);
+  transition:
+    border-color var(--gah-duration-fast) var(--gah-ease-gentle),
+    box-shadow var(--gah-duration-fast) var(--gah-ease-gentle);
+}
+
+.gah-action-card:hover {
+  border-color: var(--gah-color-border-gold);
+  box-shadow: var(--gah-shadow-sm);
+}
+
+.gah-action-card--dark {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(244, 235, 221, 0.1);
+  color: var(--gah-color-text-inverse);
+}
+
+.gah-action-card--dark:hover {
+  border-color: var(--gah-color-border-gold);
+}
+
+/* Minister card */
+.gah-minister-grid {
+  display: flex;
+  gap: var(--gah-space-2);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: var(--gah-space-1);
+  scrollbar-width: none;
+}
+
+.gah-minister-grid::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .gah-minister-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+}
+
+.gah-minister-card {
+  flex: 0 0 min(85vw, 320px);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--gah-radius-xl);
+  overflow: hidden;
+  background: var(--gah-color-surface-low);
+  border: 1px solid var(--gah-color-border-subtle);
+  box-shadow: var(--gah-shadow-md);
+}
+
+.gah-minister-card--featured {
+  border-color: var(--gah-color-border-gold);
+}
+
+.gah-minister-card__media {
+  aspect-ratio: 4 / 5;
+  background: linear-gradient(
+    165deg,
+    var(--gah-color-burgundy-900) 0%,
+    var(--gah-color-obsidian) 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.gah-minister-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gah-minister-card__initials {
+  font-family: var(--gah-font-display);
+  font-size: var(--gah-text-display-lg);
+  font-weight: 600;
+  color: var(--gah-color-gold-400);
+}
+
+.gah-minister-card__ribbon {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--gah-color-campaign-red) 0%,
+    var(--gah-color-gold-400) 50%,
+    var(--gah-color-campaign-red) 100%
+  );
+}
+
+.gah-minister-card__body {
+  padding: var(--gah-space-2) var(--gah-space-3) var(--gah-space-3);
+}
+
+.gah-minister-card__badge {
+  display: inline-block;
+  margin-bottom: var(--gah-space-1);
+  font-size: var(--gah-text-overline);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gah-color-gold-500);
+}
+
+.gah-minister-card__name {
+  font-family: var(--gah-font-display);
+  font-size: var(--gah-text-h2);
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.gah-minister-card__role {
+  margin: var(--gah-space-1) 0 0;
+  font-size: var(--gah-text-body-sm);
+  color: var(--gah-color-text-muted);
+}
+
+.gah-minister-card__desc {
+  margin: var(--gah-space-1) 0 0;
+  font-size: var(--gah-text-body-sm);
+  line-height: 1.55;
+  color: var(--gah-color-mist-500);
+}
+
+/* Programme card */
+.gah-programme-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--gah-space-2);
+  padding: var(--gah-space-2) var(--gah-space-3);
+  border-radius: var(--gah-radius-lg);
+  background: var(--gah-color-bg-elevated);
+  border: 1px solid var(--gah-color-border-subtle);
+}
+
+.gah-programme-card--live {
+  border-color: var(--gah-color-campaign-red);
+  background: var(--gah-color-campaign-red-soft);
+}
+
+.gah-programme-card--upcoming {
+  border-color: var(--gah-color-border-gold);
+}
+
+.gah-programme-card__time {
+  font-family: var(--gah-font-campaign);
+  font-size: var(--gah-text-body-sm);
+  letter-spacing: 0.06em;
+  color: var(--gah-color-gold-500);
+  min-width: 64px;
+}
+
+.gah-programme-card__title {
+  margin: 0;
+  font-size: var(--gah-text-body-md);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.gah-programme-card__speaker {
+  margin: 4px 0 0;
+  font-size: var(--gah-text-body-sm);
+  color: var(--gah-color-text-muted);
+}
+
+.gah-programme-card__status {
+  grid-column: 1 / -1;
+  font-size: var(--gah-text-overline);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gah-color-campaign-red);
+}
+
+/* Live updates */
+.gah-live-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-radius: var(--gah-radius-xl);
+  border: 1px solid var(--gah-color-border-subtle);
+  overflow: hidden;
+  background: var(--gah-color-surface-low);
+}
+
+.gah-live-feed__header {
+  display: flex;
+  align-items: center;
+  gap: var(--gah-space-1);
+  padding: var(--gah-space-2) var(--gah-space-3);
+  background: var(--gah-color-burgundy-900);
+  color: var(--gah-color-ivory-warm);
+  font-size: var(--gah-text-overline);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.gah-live-feed__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gah-live-update {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: var(--gah-space-2);
+  padding: var(--gah-space-2) var(--gah-space-3);
+  border-top: 1px solid var(--gah-color-border-subtle);
+}
+
+.gah-live-update:first-child {
+  border-top: none;
+}
+
+.gah-live-update__time {
+  font-size: var(--gah-text-caption);
+  font-weight: 600;
+  color: var(--gah-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.gah-live-update__message {
+  margin: 0;
+  font-size: var(--gah-text-body-sm);
+  line-height: 1.5;
+}
+
+.gah-live-update--urgent {
+  background: var(--gah-color-campaign-red-soft);
+}
+
+.gah-live-update--urgent .gah-live-update__message {
+  font-weight: 600;
+}
+
+.gah-live-update--programme .gah-live-update__time {
+  color: var(--gah-color-gold-500);
+}
+
+.gah-live-update--venue .gah-live-update__time {
+  color: var(--gah-color-mist-500);
+}
+
+.gah-live-update--stream .gah-live-update__time {
+  color: var(--gah-color-campaign-red);
+}
+
+/* Invite panel */
+.gah-invite-panel {
+  padding: var(--gah-space-4);
+  border-radius: var(--gah-radius-xl);
+  background: linear-gradient(
+    165deg,
+    var(--gah-color-burgundy-900) 0%,
+    var(--gah-color-obsidian) 100%
+  );
+  color: var(--gah-color-ivory-warm);
+  border: 1px solid rgba(201, 162, 74, 0.15);
+}
+
+.gah-invite-panel__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gah-space-1);
+  margin-top: var(--gah-space-3);
+}
+
+@media (min-width: 768px) {
+  .gah-invite-panel__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+/* Watch panel */
+.gah-watch-panel {
+  padding: var(--gah-space-4);
+  border-radius: var(--gah-radius-xl);
+  background: var(--gah-color-bg-elevated);
+  border: 1px solid var(--gah-color-border-subtle);
+  text-align: center;
+}
+
+.gah-watch-panel--live {
+  background: var(--gah-color-burgundy-900);
+  color: var(--gah-color-ivory-warm);
+  border-color: rgba(165, 31, 37, 0.35);
+}
+
+.gah-watch-panel__live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gah-space-1);
+  margin-bottom: var(--gah-space-2);
+  font-size: var(--gah-text-overline);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gah-color-gold-bright);
+}
+
+/* Logistics card */
+.gah-logistics-card {
+  padding: var(--gah-space-3);
+  border-radius: var(--gah-radius-lg);
+  background: var(--gah-color-bg-elevated);
+  border: 1px solid var(--gah-color-border-subtle);
+}
+
+.gah-logistics-card__title {
+  margin: 0 0 var(--gah-space-1);
+  font-size: var(--gah-text-h3);
+  font-weight: 600;
+}
+
+.gah-logistics-card__body {
+  margin: 0;
+  font-size: var(--gah-text-body-sm);
+  line-height: 1.55;
+  color: var(--gah-color-text-muted);
+}
+
+.gah-logistics-grid {
+  display: grid;
+  gap: var(--gah-space-2);
+}
+
+@media (min-width: 768px) {
+  .gah-logistics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Notification opt-in */
+.gah-notification-opt-in {
+  padding: var(--gah-space-3);
+  border-radius: var(--gah-radius-lg);
+  background: var(--gah-color-bg-elevated);
+  border: 1px solid var(--gah-color-border-gold);
+}
+
+.gah-notification-opt-in__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gah-space-1);
+  margin-top: var(--gah-space-2);
+}
+
+.gah-notification-opt-in--success {
+  background: var(--gah-color-success-soft);
+  border-color: var(--gah-color-success);
+}
+
+/* Sticky mobile actions */
+.gah-sticky-actions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  display: flex;
+  align-items: stretch;
+  gap: 1px;
+  padding-bottom: var(--gah-safe-bottom);
+  background: var(--gah-color-burgundy-900);
+  border-top: 1px solid rgba(201, 162, 74, 0.15);
+}
+
+@media (min-width: 768px) {
+  .gah-sticky-actions {
+    display: none;
+  }
+}
+
+.gah-sticky-actions__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--gah-bottom-cta-height);
+  padding: var(--gah-space-1);
+  font-family: var(--gah-font-body);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--gah-color-mist-200);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--gah-duration-fast) var(--gah-ease-standard);
+}
+
+.gah-sticky-actions__item:hover,
+.gah-sticky-actions__item--primary {
+  color: var(--gah-color-ivory-warm);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.gah-sticky-actions__item--primary {
+  background: var(--gah-color-campaign-red);
+  color: var(--gah-color-ivory-warm);
+}
+
+.gah-sticky-actions__item--primary:hover {
+  background: var(--gah-color-campaign-red-hover);
+}
+
+.gah-sticky-actions__icon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

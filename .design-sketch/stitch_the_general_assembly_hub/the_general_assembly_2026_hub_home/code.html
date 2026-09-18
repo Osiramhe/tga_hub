@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script type='text/javascript' nonce='woNfesOhba5Y9DHXpJzQvA==' src='https://contribution.usercontent.google.com/AZfODfExfrm4uo8Vc9kRnh3suMbmJ8-KJo27E7C9RIpxSawc9VNWb_AEaKwI2A9Tu0w3o7tf_7qsny_l9GMA9POgyWud9l_sS5Hxyh3aHQIYBL1tlcNVbOQF8i6FwHnd3hFmHb9i4TW6qaZlx0ywaL21vqvkI0JsEOustijJYcdXuZ1XufKfPY-0mJhGLRjK-tTggOxiFMeRFMchRy7c00RGt9uYEKJUvefIKW8rR0IxJkMR3oB18jC6DQoyxihEouQozT05DuSdSERh_GW0jDxVWXwOTDsz1Rz2LGm7vWouIYTkRTWphBLMmBM25e2FCAM-M9D2wdbqQzML_lm98ebFHVqmF4Rf2Kwr-xga29ZM1O1bAPm1axOjsI_KNg-d4Pn5GQOkUtunKxd7qF_FIxOsqRflO8PtqKD-3BGUZAxJUq0J-gsFUsSD0PMtCcmAutF1c4uwVLz2iWBG5ERplKSryRtoHFmIazpz2O9jSlnVajIhjWIIFKUP0QqLg-G-ldQblGYofw_bmKx9DUm6OOKNKXvgIAPyxx21nIMrsk08fUrBENADjfKeNcjcBkANYRsm-Lwx35UkWH5R1sbAHKrTlinOGuKfomtQGMb7BEdqyjGe-ExTx10yhNNjTp5Vis5n93ZhSylsgzIK68wQ8eCfNQNjM7ve9nmRsrmFOxYDW2jyhosvu2r5uU0Kf1e422bwd8IwwabBXn1y7Nfn-pZHvBUciLHAHGnxaPA8Ij11MYQGIj5_j7FUKV225ahVLv1X5YCUGHrw10Rv9947nMOg3Isms-H2wQ2Isg'></script><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-tertiary-fixed-variant":"#005236","on-tertiary-container":"#005035","tertiary-container":"#33ca90","inverse-surface":"#e5e1e4","on-tertiary":"#003824","primary-container":"#d4af37","inverse-on-surface":"#303032","on-surface":"#e5e1e4","surface-container-lowest":"#0e0e10","primary-fixed":"#ffe088","tertiary-fixed":"#6ffbbe","on-background":"#e5e1e4","surface-bright":"#39393b","on-error":"#690005","secondary-container":"#900c19","secondary":"#ffb3ae","tertiary-fixed-dim":"#4edea3","outline-variant":"#4d4635","surface-container-high":"#2a2a2c","on-primary-container":"#554300","surface-container-highest":"#353437","on-primary-fixed-variant":"#574500","surface":"#131315","surface-variant":"#353437","primary-fixed-dim":"#e9c349","on-secondary":"#68000c","surface-tint":"#e9c349","on-primary-fixed":"#241a00","on-primary":"#3c2f00","background":"#131315","outline":"#99907c","on-error-container":"#ffdad6","error":"#ffb4ab","on-tertiary-fixed":"#002113","primary":"#f2ca50","on-secondary-fixed-variant":"#900c19","surface-dim":"#131315","inverse-primary":"#735c00","on-secondary-fixed":"#410005","surface-container-low":"#1b1b1d","surface-container":"#1f1f21","on-secondary-container":"#ff9994","secondary-fixed-dim":"#ffb3ae","tertiary":"#58e7aa","secondary-fixed":"#ffdad7","on-surface-variant":"#d0c5af","error-container":"#93000a"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-sm":"0.5rem","margin":"2rem","space-xl":"2.5rem","margin-sm":"1rem","space-xs":"0.25rem","margin-lg":"4rem","gutter":"1.5rem","gutter-lg":"2rem","space-md":"1rem","gutter-sm":"1rem","space-lg":"1.5rem"},"fontFamily":{"headline-sm":["Playfair Display"],"title-lg":["Plus Jakarta Sans"],"label-caps":["Plus Jakarta Sans"],"headline-lg":["Playfair Display"],"display-xl":["Playfair Display"],"code-sm":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"display-xl-mobile":["Playfair Display"],"headline-lg-mobile":["Playfair Display"],"label-md":["Plus Jakarta Sans"],"headline-md":["Playfair Display"],"body-md":["Plus Jakarta Sans"]},"fontSize":{"headline-sm":["1.25rem",{"lineHeight":"1.75rem","letterSpacing":"0.01em","fontWeight":"600"}],"title-lg":["1.125rem",{"lineHeight":"1.625rem","letterSpacing":"0.01em","fontWeight":"600"}],"label-caps":["0.6875rem",{"lineHeight":"1rem","letterSpacing":"0.15em","fontWeight":"700"}],"headline-lg":["2.5rem",{"lineHeight":"3rem","letterSpacing":"-0.015em","fontWeight":"600"}],"display-xl":["4rem",{"lineHeight":"4.5rem","letterSpacing":"-0.02em","fontWeight":"700"}],"code-sm":["0.75rem",{"lineHeight":"1rem","letterSpacing":"0.05em","fontWeight":"500"}],"body-lg":["1.125rem",{"lineHeight":"1.75rem","letterSpacing":"0em","fontWeight":"400"}],"body-sm":["0.8125rem",{"lineHeight":"1.25rem","letterSpacing":"0.01em","fontWeight":"400"}],"display-xl-mobile":["2.25rem",{"lineHeight":"2.75rem","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-lg-mobile":["1.75rem",{"lineHeight":"2.25rem","letterSpacing":"0em","fontWeight":"600"}],"label-md":["0.875rem",{"lineHeight":"1.25rem","letterSpacing":"0.02em","fontWeight":"600"}],"headline-md":["1.75rem",{"lineHeight":"2.25rem","letterSpacing":"0em","fontWeight":"600"}],"body-md":["0.9375rem",{"lineHeight":"1.5rem","letterSpacing":"0em","fontWeight":"400"}]}}}};</script></head><body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md antialiased selection:bg-primary selection:text-on-primary min-h-screen"><aside class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest text-center py-1.5 px-4 shadow-[0_1px_8px_rgba(0,0,0,0.5)] flex items-center justify-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse hidden sm:inline-block"></span><p class="font-label-caps text-label-caps tracking-widest text-on-surface-variant uppercase truncate"><span class="text-primary font-bold">THE GENERAL ASSEMBLY 2026</span> • 18–22 NOV 2026 • “MORE THAN CONQUERORS” (ROMANS 8:37) • APOSTLE JOSHUA SELMAN MINISTERING</p></aside><header class="fixed top-7 inset-x-0 z-40 bg-surface/85 backdrop-blur-xl shadow-[0_4px_24px_rgba(0,0,0,0.4)]"><div class="h-20 w-full px-gutter-sm lg:px-gutter-lg flex items-center justify-between gap-4"><a class="flex items-center gap-3 group shrink-0" data-path="home" href="#"><div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center shadow-inner group-hover:bg-surface-container-highest transition-colors"><span class="material-symbols-outlined text-primary text-2xl">workspace_premium</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface leading-none group-hover:text-primary transition-colors">GENERAL ASSEMBLY ’26</span><span class="font-label-caps text-label-caps text-outline uppercase tracking-wider mt-1">KOINONIA GLOBAL</span></div></a><nav class="hidden xl:flex items-center gap-1 bg-surface-container-low px-2 py-1.5 rounded-full shadow-inner" data-active-classes="bg-surface-container-highest text-primary font-semibold"><a aria-current="page" class="px-3.5 py-1.5 rounded-full transition-colors bg-surface-container-highest text-primary font-semibold" data-path="home" href="#">Home</a><a class="px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="event" href="#">Event</a><a class="px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="programme" href="#">Programme</a><a class="px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="ministers" href="#">Ministers</a><a class="px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="logistics" href="#">Logistics</a><a class="px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-2" data-path="live-updates" href="#"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span></span>Live Updates</a><a class="px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="watch" href="#">Watch</a></nav><div class="flex items-center gap-2.5 sm:gap-3 shrink-0"><a class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all font-code-sm text-code-sm uppercase tracking-wider" data-path="campaign-intelligence" href="#"><span class="material-symbols-outlined text-base text-primary">monitoring</span><span>Console</span></a><button aria-label="Share Assembly" class="w-9 h-9 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" type="button"><span class="material-symbols-outlined text-lg">share</span></button><a class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-gradient-to-br from-primary via-primary-container to-outline-variant text-on-primary font-label-md text-label-md uppercase tracking-wider shadow-[0_2px_14px_rgba(212,175,55,0.25)] hover:brightness-110 active:scale-95 transition-all" data-path="register" href="#">Register to Attend</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-28 pb-20 sm:pb-12 bg-surface-container-lowest min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Subtle Background Ambient Glow (Contained) -->
+<div class="relative w-full overflow-hidden">
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[480px] bg-gradient-to-b from-primary/10 via-primary-container/5 to-transparent rounded-full blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute top-48 right-10 w-96 h-96 bg-secondary-container/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<!-- 1. HERO SECTION -->
+<section class="relative w-full max-w-7xl mx-auto px-gutter-sm lg:px-gutter-lg pt-4 pb-16 lg:pb-24 flex flex-col items-center text-center">
+<!-- Assembly Crest / Star Badge -->
+<div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface-container-high shadow-md mb-8">
+<span class="material-symbols-outlined text-primary text-base" style="font-variation-settings: &#39;FILL&#39; 1;">workspace_premium</span>
+<span class="font-label-caps text-label-caps tracking-[0.2em] text-primary uppercase">Koinonia Global Presents</span>
+<span class="w-1 h-1 rounded-full bg-outline"></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Global Convocation</span>
+</div>
+<!-- Master Title Hierarchy -->
+<p class="font-label-caps text-label-caps tracking-[0.3em] uppercase text-outline mb-2">The Apostolic &amp; Prophetic Gathering of the Saints</p>
+<h2 class="font-headline-sm text-headline-sm uppercase tracking-widest text-on-surface-variant mb-3">The General Assembly 2026</h2>
+<!-- Grand Theme with Gilded Tone -->
+<h1 class="font-display-xl text-display-xl lg:text-[5rem] lg:leading-[5.25rem] text-transparent bg-clip-text bg-gradient-to-r from-primary via-primary-fixed to-primary-container uppercase max-w-5xl tracking-tight mb-6 drop-shadow-sm">
+        More Than Conquerors
+      </h1>
+<!-- Scripture Citation -->
+<div class="max-w-3xl mb-8 px-4">
+<p class="font-headline-sm italic text-headline-sm text-on-surface/90 font-normal leading-relaxed">
+          “Nay, in all these things we are more than conquerors through him that loved us.”
+        </p>
+<span class="font-label-caps text-label-caps text-primary tracking-[0.25em] uppercase block mt-2">Romans 8:37 • Authorized King James Citation</span>
+</div>
+<!-- Date & Venue Capsule -->
+<div class="flex flex-wrap items-center justify-center gap-2 sm:gap-4 py-2.5 px-5 rounded-full bg-surface-container shadow-md mb-6 max-w-3xl">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-primary text-lg">calendar_month</span>
+<span class="font-label-md text-label-md font-semibold tracking-wide">18th – 22nd November 2026</span>
+</div>
+<span class="hidden sm:inline text-outline">•</span>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-outline text-lg">pin_drop</span>
+<span class="font-label-md text-label-md">[Venue to be Confirmed], Abuja &amp; Worldwide</span>
+</div>
+</div>
+<!-- Minister Callout -->
+<div class="flex items-center gap-3 mb-10 px-4 py-2 rounded-lg bg-surface-container-low shadow-sm">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<p class="font-body-sm text-body-sm text-on-surface">
+<span class="text-primary font-semibold">Key Minister:</span> Apostle Joshua Selman &amp; Anointed Global Ministers
+        </p>
+</div>
+<!-- Hero Call-To-Actions -->
+<div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full max-w-xl mb-8">
+<!-- Primary Gold Foil Button -->
+<a class="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-gradient-to-r from-primary via-primary-fixed to-primary-container text-on-primary font-label-md text-label-md uppercase tracking-[0.08em] font-bold shadow-lg hover:brightness-110 active:scale-95 transition-all text-center flex items-center justify-center gap-2" data-path="register" href="#">
+<span class="material-symbols-outlined text-lg">badge</span>
+<span>Register to Attend</span>
+</a>
+<!-- Secondary Charcoal Button -->
+<a class="w-full sm:w-auto px-6 py-3.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md uppercase tracking-wider font-semibold shadow-sm transition-all text-center flex items-center justify-center gap-2" data-path="invite" href="#">
+<span class="material-symbols-outlined text-tertiary text-lg">outgoing_mail</span>
+<span>Invite Someone</span>
+</a>
+<!-- Watch Broadcast Button -->
+<a class="w-full sm:w-auto px-6 py-3.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary font-label-md text-label-md uppercase tracking-wider font-semibold shadow-sm transition-all text-center flex items-center justify-center gap-2" data-path="watch" href="#">
+<span class="material-symbols-outlined text-secondary text-lg">play_circle</span>
+<span>Digital Broadcast</span>
+</a>
+</div>
+<!-- Subtle PWA Install Hint -->
+<div class="inline-flex items-center gap-2 py-1.5 px-3 rounded-full bg-surface-container-lowest shadow-inner text-on-surface-variant font-code-sm text-code-sm">
+<span class="material-symbols-outlined text-primary text-sm">bolt</span>
+<span>Add General Assembly Hub to your Home Screen</span>
+<button class="text-primary hover:underline uppercase font-bold tracking-wider ml-1" id="pwa-install-btn" type="button">
+          Install Hub
+        </button>
+</div>
+</section>
+</div>
+<!-- 2. CEREMONIAL COUNTDOWN BANNER -->
+<section class="w-full bg-surface-container py-10 shadow-md relative">
+<div class="w-full max-w-7xl mx-auto px-gutter-sm lg:px-gutter-lg flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex flex-col text-center md:text-left">
+<span class="font-label-caps text-label-caps uppercase tracking-[0.25em] text-primary">Solemn Countdown</span>
+<p class="font-headline-sm text-headline-sm text-on-surface font-semibold">Until the Solemn Convocation Commences</p>
+<span class="font-body-sm text-body-sm text-outline">18 November 2026 • 18:00 GMT+1 Opening Session</span>
+</div>
+<div class="grid grid-cols-4 gap-2.5 sm:gap-4 text-center">
+<!-- Days -->
+<div class="flex flex-col items-center justify-center p-3 sm:px-5 sm:py-4 rounded-lg bg-surface-container-lowest shadow-sm min-w-[70px] sm:min-w-[90px]">
+<span class="font-headline-lg text-headline-lg text-primary font-bold tabular-nums" id="timer-days">62</span>
+<span class="font-label-caps text-label-caps uppercase text-outline tracking-wider mt-0.5">Days</span>
+</div>
+<!-- Hours -->
+<div class="flex flex-col items-center justify-center p-3 sm:px-5 sm:py-4 rounded-lg bg-surface-container-lowest shadow-sm min-w-[70px] sm:min-w-[90px]">
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold tabular-nums" id="timer-hours">14</span>
+<span class="font-label-caps text-label-caps uppercase text-outline tracking-wider mt-0.5">Hours</span>
+</div>
+<!-- Minutes -->
+<div class="flex flex-col items-center justify-center p-3 sm:px-5 sm:py-4 rounded-lg bg-surface-container-lowest shadow-sm min-w-[70px] sm:min-w-[90px]">
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold tabular-nums" id="timer-minutes">32</span>
+<span class="font-label-caps text-label-caps uppercase text-outline tracking-wider mt-0.5">Minutes</span>
+</div>
+<!-- Seconds -->
+<div class="flex flex-col items-center justify-center p-3 sm:px-5 sm:py-4 rounded-lg bg-surface-container-lowest shadow-sm min-w-[70px] sm:min-w-[90px]">
+<span class="font-headline-lg text-headline-lg text-secondary font-bold tabular-nums" id="timer-seconds">45</span>
+<span class="font-label-caps text-label-caps uppercase text-outline tracking-wider mt-0.5">Seconds</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. AT A GLANCE (STAT / ANCHOR TILES) -->
+<section class="w-full max-w-7xl mx-auto px-gutter-sm lg:px-gutter-lg py-16">
+<div class="flex items-center justify-between mb-8">
+<div>
+<span class="font-label-caps text-label-caps uppercase tracking-[0.2em] text-primary">Assembly Framework</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-1">At A Glance</h3>
+</div>
+<div class="hidden sm:flex items-center gap-2 text-on-surface-variant font-code-sm text-code-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span>ACCREDITATION OPEN</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+<!-- Card 1 -->
+<div class="p-6 rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between group hover:bg-surface-container transition-all">
+<div class="flex items-center justify-between mb-6">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">event</span>
+</div>
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-widest">01 / CALENDAR</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-wider block mb-1">Convocation Dates</span>
+<p class="font-title-lg text-title-lg text-on-surface font-semibold">18–22 Nov 2026</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">Wednesday Evening through Sunday Grand Victory Impartation.</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="p-6 rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between group hover:bg-surface-container transition-all">
+<div class="flex items-center justify-between mb-6">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">pin_drop</span>
+</div>
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-widest">02 / DOMAIN</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-wider block mb-1">Physical Host Venue</span>
+<p class="font-title-lg text-title-lg text-on-surface font-semibold">[Venue to be Confirmed]</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">Abuja, Nigeria &amp; Designated Global Satellite Viewing Centers.</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="p-6 rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between group hover:bg-surface-container transition-all">
+<div class="flex items-center justify-between mb-6">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">schedule</span>
+</div>
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-widest">03 / HORIZON</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-wider block mb-1">Duration &amp; Flow</span>
+<p class="font-title-lg text-title-lg text-on-surface font-semibold">5 Monumental Days</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">Daily Apostolic Symposiums, Miracle Services, and Global Impartations.</p>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="p-6 rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between group hover:bg-surface-container transition-all">
+<div class="flex items-center justify-between mb-6">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">cast_connected</span>
+</div>
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-widest">04 / ACCESS</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-wider block mb-1">Convocation Reach</span>
+<p class="font-title-lg text-title-lg text-on-surface font-semibold">Dual Mode Access</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">Accredited in-person entry &amp; 4K multi-language digital live stream.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 8. REAL-TIME LIVE STATUS ALERT (PLACED PROMINENTLY) -->
+<section class="w-full max-w-7xl mx-auto px-gutter-sm lg:px-gutter-lg mb-16">
+<div class="p-6 sm:p-8 rounded-2xl bg-surface-container-low shadow-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+<div class="flex items-start gap-4">
+<div class="relative mt-1 shrink-0">
+<span class="w-3.5 h-3.5 rounded-full bg-secondary block animate-ping"></span>
+<span class="w-3.5 h-3.5 rounded-full bg-secondary-container absolute inset-0"></span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-3">
+<span class="font-label-caps text-label-caps uppercase tracking-widest text-secondary font-bold">Event Status: Pre-Convocation Campaign in Progress</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-outline font-code-sm text-code-sm">OFFICIAL HUB</span>
+</div>
+<h4 class="font-title-lg text-title-lg text-on-surface mt-1">Next Broadcast: Opening Session</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Wednesday 18 November 2026 • 6:00 PM GMT+1 (Koinonia Abuja Studio &amp; Main Plenary)</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-3 w-full lg:w-auto">
+<a class="flex-1 sm:flex-none px-5 py-2.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition-all" data-path="watch" href="#">
+<span class="material-symbols-outlined text-secondary text-lg">sensors</span>
+<span>Broadcast Channel</span>
+</a>
+<button class="flex-1 sm:flex-none px-5 py-2.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md uppercase tracking-wider font-bold hover:brightness-110 active:scale-95 flex items-center justify-center gap-2 shadow-sm transition-all" id="subscribe-alert-btn" type="button">
+<span class="material-symbols-outlined text-on-primary text-lg">notifications_active</span>
+<span>Subscribe for Live Alerts</span>
+</button>
+</div>
+</div>
+</section>
+<!-- 4. WHY GENERAL ASSEMBLY (EDITORIAL NARRATIVE & 3 PILLARS) -->
+<section class="w-full bg-surface-container py-16 lg:py-24 shadow-sm">
+<div class="w-full max-w-7xl mx-auto px-gutter-sm lg:px-gutter-lg flex flex-col gap-12">
+<!-- Section Header -->
+<div class="max-w-3xl">
+<span class="font-label-caps text-label-caps text-primary tracking-[0.25em] uppercase">Solemn Mandate</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-2 mb-4">
+          A Global Gathering of Saints Ordained for Territorial Dominion and Spiritual Advancement.
+        </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+          The General Assembly is not merely a conference; it is a divinely scheduled convocation for kingdom alignment, apostolic renewal, and the mass release of territorial graces over nations and individuals.
+        </p>
+</div>
+<!-- 3 Strategic Pillars Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+<!-- Pillar 1 -->
+<div class="p-8 rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined text-2xl">menu_book</span>
+</div>
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Pillar 01</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-2 mb-3">Spiritual Alignment &amp; Apostolic Doctrine</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              Uncompromising revelatory sound teaching from the scriptures, rectifying theological drift and fortifying the believer for eternal effectiveness.
+            </p>
+</div>
+<div class="mt-6 pt-4 bg-surface-container-low flex items-center gap-2 text-primary font-label-caps text-label-caps uppercase tracking-wider">
+<span class="material-symbols-outlined text-sm">verified</span>
+<span>Unshakable Foundations</span>
+</div>
+</div>
+<!-- Pillar 2 -->
+<div class="p-8 rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined text-2xl">local_fire_department</span>
+</div>
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Pillar 02</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-2 mb-3">Prophetic Impartation &amp; Victorious Living</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              The direct conveyance of spiritual graces to break stagnation, establish victory over life circumstances, and reign in earthly territories.
+            </p>
+</div>
+<div class="mt-6 pt-4 bg-surface-container-low flex items-center gap-2 text-primary font-label-caps text-label-caps uppercase tracking-wider">
+<span class="material-symbols-outlined text-sm">bolt</span>
+<span>Mantle Transfer</span>
+</div>
+</div>
+<!-- Pillar 3 -->
+<div class="p-8 rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined text-2xl">hub</span>
+</div>
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Pillar 03</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-2 mb-3">Global Fellowship &amp; Kingdom Synergy</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              Connecting thousands of ministers, marketplace pioneers, and believers from over 120 nations into a singular triumphal body.
+            </p>
+</div>
+<div class="mt-6 pt-4 bg-surface-container-low flex items-center gap-2 text-primary font-label-caps text-label-caps uppercase tracking-wider">
+<span class="material-symbols-outlined text-sm">public</span>
+<span>Over 120 Nations United</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. CONFIRMED MINISTERS PREVIEW -->
+<section class="w-full max-w-7xl mx-auto px-gutter-sm lg:px-gutter-lg py-16 lg:py-24">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+<div>
+<span class="font-label-caps text-label-caps uppercase tracking-[0.25em] text-primary">Apostolic Presbytery</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-2">Confirmed Ministers &amp; Presiders</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Anointed vessels ministering during the General Assembly 2026 convocation.</p>
+</div>
+<a class="inline-flex items-center gap-1 text-primary hover:underline font-label-md text-label-md uppercase tracking-wider shrink-0" data-path="ministers" href="#">
+<span>View Full Presbytery</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Apostle Joshua Selman (Main Host Spotlight) -->
+<div class="rounded-2xl bg-surface-container-low shadow-md overflow-hidden flex flex-col group hover:shadow-xl transition-all">
+<div class="relative w-full h-80 overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Portrait of Apostle Joshua Selman in dark ministerial suit against dramatic warm dark gold ceremonial ambient backdrop with subtle spiritual radiance and dignified posture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiEzPeIu6mWWf077yu4EoW4KtJtMD4ukKUltJXqqk3JQSLsMAaP_rAxWoazOyt32KtIjNNoordrdk84de6alNFpoxna06BG-hp6isLv8TeyfnqZnTDY393Qt64AHkj4i1MCGvtNTQsR08ydjccrwI2qyEmRaKI15cnArSgMjVz1ZqWgdux_dyT2JK0-Pk1DahAexSVQLGFcP_JSomOuW8rIMnL-17H9Wd7f8zZp2aqiQ-G9QklGC-Q"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/40 to-transparent"></div>
+<div class="absolute top-4 left-4">
+<span class="px-3 py-1 rounded-full bg-primary text-on-primary font-label-caps text-label-caps uppercase font-bold tracking-wider shadow">
+              Host &amp; Key Minister
+            </span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-1 justify-between">
+<div>
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Koinonia Global</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-1 mb-2">Apostle Joshua Selman</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Host Minister &amp; Apostolic Leader. Presiding over the Opening Convocation, Morning Symposiums, and the Grand Sunday Victory Impartation.
+            </p>
+</div>
+<div class="mt-6 pt-4 bg-surface-container-low flex items-center justify-between">
+<span class="font-code-sm text-code-sm text-primary font-medium">All 5 Days • Plenary Sessions</span>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">verified_user</span>
+</div>
+</div>
+</div>
+<!-- Guest Minister Placeholder 1 -->
+<div class="rounded-2xl bg-surface-container-low shadow-md overflow-hidden flex flex-col group">
+<div class="relative w-full h-80 bg-surface-container-high flex flex-col items-center justify-center p-6 text-center">
+<div class="w-24 h-24 rounded-full bg-surface-container flex items-center justify-center mb-4 text-outline shadow-inner">
+<span class="material-symbols-outlined text-5xl">person</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-highest text-on-surface-variant font-label-caps text-label-caps uppercase tracking-wider">
+            Guest Apostolic Voice
+          </span>
+</div>
+<div class="p-6 flex flex-col flex-1 justify-between">
+<div>
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Global Guest Faculty</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-1 mb-2">[Guest Minister to be Announced]</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Renowned international apostolic voice and church leader to minister on kingdom authority, warfare, and spiritual leadership.
+            </p>
+</div>
+<div class="mt-6 pt-4 bg-surface-container-low flex items-center justify-between">
+<span class="font-code-sm text-code-sm text-outline">[Session Details Forthcoming]</span>
+<span class="material-symbols-outlined text-outline">hourglass_top</span>
+</div>
+</div>
+</div>
+<!-- Guest Minister Placeholder 2 -->
+<div class="rounded-2xl bg-surface-container-low shadow-md overflow-hidden flex flex-col group">
+<div class="relative w-full h-80 bg-surface-container-high flex flex-col items-center justify-center p-6 text-center">
+<div class="w-24 h-24 rounded-full bg-surface-container flex items-center justify-center mb-4 text-outline shadow-inner">
+<span class="material-symbols-outlined text-5xl">person</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-highest text-on-surface-variant font-label-caps text-label-caps uppercase tracking-wider">
+            Prophetic &amp; Worship Presider
+          </span>
+</div>
+<div class="p-6 flex flex-col flex-1 justify-between">
+<div>
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Global Guest Faculty</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-1 mb-2">[Guest Minister to be Announced]</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Global prophetic psalmist and keynote teacher ministering in the atmosphere of signs, sovereign wonders, and revival consecrated music.
+            </p>
+</div>
+<div class="mt-6 pt-4 bg-surface-container-low flex items-center justify-between">
+<span class="font-code-sm text-code-sm text-outline">[Session Details Forthcoming]</span>
+<span class="material-symbols-outlined text-outline">hourglass_top</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. THE GATHERING (ATMOSPHERIC EXPERIENCE SHOWCASE) -->
+<section class="w-full bg-surface-container py-16 lg:py-24 shadow-sm">
+<div class="w-full max-w-7xl mx-auto px-gutter-sm lg:px-gutter-lg flex flex-col gap-12">
+<div class="text-center max-w-2xl mx-auto">
+<span class="font-label-caps text-label-caps uppercase tracking-[0.25em] text-primary">Sacred Encounter</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-2 mb-3">The Atmosphere of Convocation</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Step into an environment prepared through extensive prayer, consecration, and expectant hearts.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Experience 1 -->
+<div class="flex flex-col rounded-xl overflow-hidden bg-surface-container-low shadow-sm group">
+<div class="h-60 w-full overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Vast worship auditorium with thousands of worshippers hands lifted in solemn devotion under warm golden and amber architectural lighting in dark obsidian atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAL0yeK_-smm-igouyi_vGiO9l3Qx7XPLEpNHtkjmOcbIfVza1bxG2GdcHaMeauaX9oq2_hg-WQ1cM-L58f357UNQ1H1hR3N3v8DtusEaw91y9JYaplwbCaDfVRXmdR5RLqGRTsbnvDhQLUR1Dk8vm_E4Kntp_ITpS4SfiyxTKz3720hQYRrKlRn6CAokrnfvF-IeX4k68ZgUldhCmaqlCHVjiDQnfas1lxgii4X7X5g3vRLzChkc9I"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div>
+</div>
+<div class="p-6">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-primary">Deep Communion</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1 mb-2">The Atmosphere of Worship &amp; Consecration</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Hours of consecrated spiritual songs, high praises, and holy contemplation that shift spiritual atmospheres across territories.
+            </p>
+</div>
+</div>
+<!-- Experience 2 -->
+<div class="flex flex-col rounded-xl overflow-hidden bg-surface-container-low shadow-sm group">
+<div class="h-60 w-full overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Miracle service gathering with intense spiritual focus, apostolic prayer altar and joyful believers celebrating breakthroughs under dramatic amber stage lights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuyK-OweGDpdzHD8ma8_KoOtQC0MxyYF1Qb3xKq-qyo_7RfogyT0HMqAzMGgR5ojXhLlnmk8u2p0wQLHrdkzYsdMzOlysQTpliic-1bmmzgLcHyXmUln4MPHZ_SgQVSvF9KpUvLSShylf7cYkp6LMHmyO43ilXpG-PsgctdGDlaXGpJjnBY_irpCmyUGBnIvyS8h55zqHMUyAClBu0hakhWZQPVE4KXugZP_NIBR5rR4GpYl9Jt7KE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div>
+</div>
+<div class="p-6">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-primary">Supernatural Demonstration</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1 mb-2">Signs, Wonders &amp; Apostolic Authority</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Tangible demonstrations of the Holy Spirit's power—miracles, deliverance, prophetic clarity, and sovereign breakthroughs.
+            </p>
+</div>
+</div>
+<!-- Experience 3 -->
+<div class="flex flex-col rounded-xl overflow-hidden bg-surface-container-low shadow-sm group">
+<div class="h-60 w-full overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="International delegates holding flags and smiling in dignified spiritual fellowship inside modern dark conference venue lobby with gold accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtI97ZH5AGuNFHCEaEvJmBixH4Jo0dUuAEuuLMHfutFQO0fwXYOtR79UtK8AyIqdqmjKSPlt7vfqSgeRhJR85045nnqm13bX2AYqyATnXE578-ZXhwbwJprLboJ_7BwqinzYbUzHlQCaOkCxvveRqopOJe0pKazkbf8hAgGH5ZIFTursqmDuwPzFE8tVrNWN8ZAPTf2dGamty0d256Pro1ANUiLl20VJPqqNnK7Mh5YqOeT0z6TbmW"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div>
+</div>
+<div class="p-6">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-primary">Kingdom Family</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1 mb-2">Assembly of Believers from Over 120 Nations</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              A confluence of international delegates, ministers, and professionals united under the sovereign banner of eternal dominion.
+            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. PROGRAMME PREVIEW -->
+<section class="w-full max-w-7xl mx-auto px-gutter-sm lg:px-gutter-lg py-16 lg:py-24">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+<div>
+<span class="font-label-caps text-label-caps uppercase tracking-[0.25em] text-primary">Order of Service</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-2">Programme Architecture Preview</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Five days calibrated for strategic divine encounter and doctrine.</p>
+</div>
+<a class="px-6 py-3 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-primary font-label-md text-label-md uppercase tracking-wider font-semibold shadow-sm transition-all flex items-center gap-2 self-start md:self-auto" data-path="programme" href="#">
+<span>View Full 5-Day Programme</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+<!-- Programme Schedule Cards -->
+<div class="flex flex-col gap-4">
+<!-- Session Item 1 -->
+<div class="p-6 rounded-xl bg-surface-container-low shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6 hover:bg-surface-container transition-all">
+<div class="flex items-start gap-4 sm:gap-6">
+<div class="flex flex-col items-center justify-center w-16 h-16 rounded-lg bg-surface-container-high text-primary shrink-0">
+<span class="font-label-caps text-label-caps uppercase font-bold text-outline">WED</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary">18</span>
+</div>
+<div>
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="px-2.5 py-0.5 rounded bg-surface-container-highest font-code-sm text-code-sm text-primary uppercase">Opening Session</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">6:00 PM GMT+1</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold">The Grand Opening Convocation &amp; Welcome Address</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Apostle Joshua Selman opens the assembly with the prophetic charge: “More Than Conquerors.”</p>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0 self-end md:self-auto">
+<span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-code-sm text-code-sm">Main Plenary Hall</span>
+<a class="w-9 h-9 rounded-lg bg-surface-container-high hover:bg-surface-container-highest flex items-center justify-center text-primary" data-path="programme" href="#">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Session Item 2 -->
+<div class="p-6 rounded-xl bg-surface-container-low shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6 hover:bg-surface-container transition-all">
+<div class="flex items-start gap-4 sm:gap-6">
+<div class="flex flex-col items-center justify-center w-16 h-16 rounded-lg bg-surface-container-high text-primary shrink-0">
+<span class="font-label-caps text-label-caps uppercase font-bold text-outline">THU-SAT</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary">19-21</span>
+</div>
+<div>
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="px-2.5 py-0.5 rounded bg-surface-container-highest font-code-sm text-code-sm text-primary uppercase">Morning &amp; Evening</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">9:00 AM &amp; 5:30 PM GMT+1 Daily</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold">Morning Apostolic Symposiums &amp; Evening Miracle Encounters</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Intensive doctrinal teaching, breakout ministry streams, prophetic declarations, and healings.</p>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0 self-end md:self-auto">
+<span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-code-sm text-code-sm">Dual Tracks</span>
+<a class="w-9 h-9 rounded-lg bg-surface-container-high hover:bg-surface-container-highest flex items-center justify-center text-primary" data-path="programme" href="#">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Session Item 3 -->
+<div class="p-6 rounded-xl bg-surface-container-low shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6 hover:bg-surface-container transition-all">
+<div class="flex items-start gap-4 sm:gap-6">
+<div class="flex flex-col items-center justify-center w-16 h-16 rounded-lg bg-surface-container-high text-primary shrink-0">
+<span class="font-label-caps text-label-caps uppercase font-bold text-outline">SUN</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary">22</span>
+</div>
+<div>
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="px-2.5 py-0.5 rounded bg-surface-container-highest font-code-sm text-code-sm text-secondary uppercase">Grand Climax</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">5:00 PM GMT+1</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold">The Grand Victory Convocation &amp; Apostolic Commissioning</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">A solemn service of impartation, anointing, and commissioning ambassadors into territorial victory.</p>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0 self-end md:self-auto">
+<span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-code-sm text-code-sm">Worldwide Telecast</span>
+<a class="w-9 h-9 rounded-lg bg-surface-container-high hover:bg-surface-container-highest flex items-center justify-center text-primary" data-path="programme" href="#">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- 9. "SOMEONE NEEDS TO BE IN THE ROOM" (INVITE & SHARE ENGINE) -->
+<section class="w-full bg-surface-container py-16 lg:py-24 shadow-sm">
+<div class="w-full max-w-7xl mx-auto px-gutter-sm lg:px-gutter-lg flex flex-col lg:flex-row items-center gap-12">
+<!-- Text & Share Triggers -->
+<div class="flex-1 flex flex-col">
+<div class="inline-flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary text-xl">diversity_3</span>
+<span class="font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase">Sacred Invitation</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">
+          “Someone Needs to Be in the Room.”
+        </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6 leading-relaxed">
+          The destiny of an entire family, ministry, or enterprise can change through an invitation. Do not come alone. Generate your branded digital pass and invite your network to the General Assembly 2026.
+        </p>
+<!-- Share Buttons -->
+<div class="flex flex-wrap gap-3 mb-6">
+<!-- WhatsApp Primary Highlight -->
+<a class="px-6 py-3 rounded-lg bg-tertiary-container hover:brightness-110 text-on-tertiary font-label-md text-label-md uppercase tracking-wider font-bold shadow-md flex items-center gap-2 transition-all" href="https://api.whatsapp.com/send?text=Join%20me%20at%20The%20General%20Assembly%202026%20with%20Apostle%20Joshua%20Selman.%20Theme:%20MORE%20THAN%20CONQUERORS.%20Register%20now." rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-lg">chat</span>
+<span>Share via WhatsApp</span>
+</a>
+<!-- Native Share -->
+<button class="px-5 py-3 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md uppercase tracking-wider font-semibold shadow-sm flex items-center gap-2 transition-all" id="hub-share-btn" type="button">
+<span class="material-symbols-outlined text-lg">share</span>
+<span>Share Invitation</span>
+</button>
+<!-- Copy Link -->
+<button class="px-5 py-3 rounded-lg bg-surface-container-lowest hover:bg-surface-container-high text-on-surface-variant hover:text-primary font-label-md text-label-md uppercase tracking-wider font-semibold shadow-inner flex items-center gap-2 transition-all" id="copy-link-btn" type="button">
+<span class="material-symbols-outlined text-lg">link</span>
+<span id="copy-text-display">Copy Link</span>
+</button>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant font-code-sm text-code-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-base">verified</span>
+            Official Delegate Badging Included
+          </span>
+<span>•</span>
+<span>Instant Confirmation</span>
+</div>
+</div>
+<!-- Preview of the Personalized Digital Pass -->
+<div class="w-full lg:w-96 shrink-0">
+<div class="p-6 rounded-2xl bg-surface-container-lowest shadow-2xl relative overflow-hidden">
+<!-- Top Gold Accent Bar -->
+<div class="h-1.5 w-full bg-gradient-to-r from-primary via-primary-fixed to-primary-container absolute top-0 inset-x-0"></div>
+<div class="flex items-center justify-between mb-6 pt-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">workspace_premium</span>
+<span class="font-label-caps text-label-caps text-on-surface uppercase font-bold tracking-wider">OFFICIAL PASS</span>
+</div>
+<span class="font-code-sm text-code-sm text-primary font-bold">#GA26-CONV</span>
+</div>
+<div class="mb-6">
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider block">CONVOCATION THEME</span>
+<h4 class="font-headline-sm text-headline-sm text-primary font-bold mt-1">MORE THAN CONQUERORS</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">Romans 8:37 • General Assembly 2026</span>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low mb-6 flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-2xl">account_circle</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">General Delegate Pass</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant truncate">Global Assembly Access</span>
+</div>
+</div>
+<!-- Dummy Barcode -->
+<div class="p-3 rounded-lg bg-surface-container flex flex-col items-center gap-1.5">
+<div class="w-full h-8 flex items-center justify-between opacity-80">
+<div class="w-1 h-full bg-on-surface"></div>
+<div class="w-2 h-full bg-on-surface"></div>
+<div class="w-0.5 h-full bg-on-surface"></div>
+<div class="w-1.5 h-full bg-on-surface"></div>
+<div class="w-3 h-full bg-on-surface"></div>
+<div class="w-0.5 h-full bg-on-surface"></div>
+<div class="w-2 h-full bg-on-surface"></div>
+<div class="w-1 h-full bg-on-surface"></div>
+<div class="w-2.5 h-full bg-on-surface"></div>
+<div class="w-0.5 h-full bg-on-surface"></div>
+<div class="w-1 h-full bg-on-surface"></div>
+<div class="w-3 h-full bg-on-surface"></div>
+<div class="w-1 h-full bg-on-surface"></div>
+<div class="w-0.5 h-full bg-on-surface"></div>
+<div class="w-2 h-full bg-on-surface"></div>
+</div>
+<span class="font-code-sm text-code-sm text-outline tracking-widest uppercase">ACCREDITATION • ADMISSION GUARANTEED</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 10. LOGISTICS & PLANNING PREVIEW -->
+<section class="w-full max-w-7xl mx-auto px-gutter-sm lg:px-gutter-lg py-16 lg:py-24">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+<div>
+<span class="font-label-caps text-label-caps uppercase tracking-[0.25em] text-primary">Convocation Readiness</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-2">Logistics &amp; Travel Planning</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Essential guidance for in-person attendees preparing for arrival in Abuja.</p>
+</div>
+<a class="px-6 py-3 rounded-lg bg-primary text-on-primary font-label-md text-label-md uppercase tracking-wider font-bold shadow-md hover:brightness-110 active:scale-95 transition-all self-start sm:self-auto" data-path="logistics" href="#">
+        Plan Your Arrival
+      </a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Tile 1 -->
+<a class="p-6 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex flex-col justify-between shadow-sm group" data-path="logistics" href="#">
+<div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary mb-4 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">location_city</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Venue &amp; Directions</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Venue confirmation updates, primary entrance gates, access accreditation points, and parking maps.
+          </p>
+</div>
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-wider mt-4 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+<span>Read Protocol</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</span>
+</a>
+<!-- Tile 2 -->
+<a class="p-6 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex flex-col justify-between shadow-sm group" data-path="logistics" href="#">
+<div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary mb-4 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">hotel</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Accommodation Guide</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Recommended hotels, guest lodges, and partner hospices in proximity with preferential delegate rates.
+          </p>
+</div>
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-wider mt-4 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+<span>Explore Hotels</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</span>
+</a>
+<!-- Tile 3 -->
+<a class="p-6 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex flex-col justify-between shadow-sm group" data-path="logistics" href="#">
+<div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary mb-4 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">airport_shuttle</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Transport &amp; Shuttles</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Airport reception points, designated assembly transit buses, and daily transit departure schedules.
+          </p>
+</div>
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-wider mt-4 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+<span>Transit Details</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</span>
+</a>
+<!-- Tile 4 -->
+<a class="p-6 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex flex-col justify-between shadow-sm group" data-path="logistics" href="#">
+<div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary mb-4 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">health_and_safety</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Health &amp; Security</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Safety directives, medical care stations, child care registration, and venue security clearances.
+          </p>
+</div>
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-wider mt-4 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+<span>Safety Protocols</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</span>
+</a>
+</div>
+</section>
+<!-- 11. CURATED ATTENDEE FAQ ACCORDION -->
+<section class="w-full bg-surface-container py-16 lg:py-24 shadow-sm">
+<div class="w-full max-w-4xl mx-auto px-gutter-sm lg:px-gutter-lg flex flex-col gap-8">
+<div class="text-center">
+<span class="font-label-caps text-label-caps uppercase tracking-[0.25em] text-primary">Inquiries &amp; Answers</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-2 mb-3">Frequently Asked Questions</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Clear directives for attendees regarding accreditation, venues, and participation.</p>
+</div>
+<div class="flex flex-col gap-3">
+<!-- FAQ 1 -->
+<div class="faq-item rounded-xl bg-surface-container-low shadow-sm overflow-hidden">
+<button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none" type="button">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Is registration free for the General Assembly?</span>
+<span class="material-symbols-outlined text-primary text-2xl shrink-0 transition-transform faq-icon">expand_more</span>
+</button>
+<div class="faq-content hidden px-6 pb-6 pt-1 text-on-surface-variant font-body-md text-body-md leading-relaxed bg-surface-container-low">
+            Yes. Registration for The General Assembly 2026 is entirely complimentary in accordance with the apostolic mandate of Koinonia Global. However, registration is strictly mandatory to receive official digital accreditation passes, secure auditorium seating access, and ensure organized attendee logistics.
+          </div>
+</div>
+<!-- FAQ 2 -->
+<div class="faq-item rounded-xl bg-surface-container-low shadow-sm overflow-hidden">
+<button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none" type="button">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Where will the event be hosted physically?</span>
+<span class="material-symbols-outlined text-primary text-2xl shrink-0 transition-transform faq-icon">expand_more</span>
+</button>
+<div class="faq-content hidden px-6 pb-6 pt-1 text-on-surface-variant font-body-md text-body-md leading-relaxed bg-surface-container-low">
+            The physical convocation will take place in Abuja, Nigeria. The final venue specification is currently undergoing strategic site preparation to comfortably host the multi-national delegation and will be officially published across all Hub channels, email dispatches, and SMS broadcasts well ahead of November 2026.
+          </div>
+</div>
+<!-- FAQ 3 -->
+<div class="faq-item rounded-xl bg-surface-container-low shadow-sm overflow-hidden">
+<button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none" type="button">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">How can international delegates participate?</span>
+<span class="material-symbols-outlined text-primary text-2xl shrink-0 transition-transform faq-icon">expand_more</span>
+</button>
+<div class="faq-content hidden px-6 pb-6 pt-1 text-on-surface-variant font-body-md text-body-md leading-relaxed bg-surface-container-low">
+            International participants have two pathways: (1) In-person attendance by registering under the International Delegate track for personalized protocol, airport pickup, and accommodation coordination; or (2) Participating live via high-definition global streaming channels with live translation options across YouTube, Facebook, and dedicated satellite feeds.
+          </div>
+</div>
+<!-- FAQ 4 -->
+<div class="faq-item rounded-xl bg-surface-container-low shadow-sm overflow-hidden">
+<button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none" type="button">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">What are the daily broadcast times for remote viewers?</span>
+<span class="material-symbols-outlined text-primary text-2xl shrink-0 transition-transform faq-icon">expand_more</span>
+</button>
+<div class="faq-content hidden px-6 pb-6 pt-1 text-on-surface-variant font-body-md text-body-md leading-relaxed bg-surface-container-low">
+            Opening Session begins Wednesday 18 November 2026 at 6:00 PM GMT+1. Thursday through Saturday will feature morning sessions at 9:00 AM GMT+1 and evening plenary sessions at 5:30 PM GMT+1. The Grand Climax Convocation on Sunday 22 November commences at 5:00 PM GMT+1. All live feeds will be monitored on this Hub with real-time audio and video players.
+          </div>
+</div>
+</div>
+<!-- FAQ Footnote CTA -->
+<div class="text-center pt-4">
+<p class="font-body-sm text-body-sm text-outline">
+          Have further specialized inquiries? Reach out to the Secretariat via the <a class="text-primary hover:underline font-semibold" data-path="support-and-faq" href="#">Support &amp; Inquiries Portal</a>.
+        </p>
+</div>
+</div>
+</section>
+<!-- Final Grand Callout Strip -->
+<section class="w-full max-w-7xl mx-auto px-gutter-sm lg:px-gutter-lg py-12">
+<div class="p-8 sm:p-12 rounded-3xl bg-surface-container-low shadow-xl flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left relative overflow-hidden">
+<div class="relative z-10 max-w-xl">
+<span class="font-label-caps text-label-caps uppercase tracking-[0.25em] text-primary">Final Call to Consecration</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mt-2 mb-3">Claim Your Place in the Assembly</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Seating reservations and digital delegate accreditation are open to all nations without fee.</p>
+</div>
+<div class="relative z-10 shrink-0">
+<a class="px-8 py-4 rounded-xl bg-gradient-to-r from-primary via-primary-fixed to-primary-container text-on-primary font-label-md text-label-md uppercase tracking-[0.1em] font-bold shadow-lg hover:brightness-110 active:scale-95 transition-all inline-block" data-path="register" href="#">
+          Complete Accreditation
+        </a>
+</div>
+</div>
+</section>
+</div>
+<script>
+  // Dynamic Countdown Logic for Nov 18, 2026
+  (function() {
+    const targetDate = new Date('November 18, 2026 18:00:00 GMT+0100').getTime();
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance > 0) {
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        const dEl = document.getElementById('timer-days');
+        const hEl = document.getElementById('timer-hours');
+        const mEl = document.getElementById('timer-minutes');
+        const sEl = document.getElementById('timer-seconds');
+
+        if (dEl) dEl.innerText = days < 10 ? '0' + days : days;
+        if (hEl) hEl.innerText = hours < 10 ? '0' + hours : hours;
+        if (mEl) mEl.innerText = minutes < 10 ? '0' + minutes : minutes;
+        if (sEl) sEl.innerText = seconds < 10 ? '0' + seconds : seconds;
+      }
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  })();
+
+  // FAQ Accordion Interaction
+  document.querySelectorAll('.faq-toggle').forEach(button => {
+    button.addEventListener('click', () => {
+      const content = button.nextElementSibling;
+      const icon = button.querySelector('.faq-icon');
+      const isExpanded = !content.classList.contains('hidden');
+
+      // Close other FAQs
+      document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+      document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('rotate-180'));
+
+      if (!isExpanded) {
+        content.classList.remove('hidden');
+        if (icon) icon.classList.add('rotate-180');
+      }
+    });
+  });
+
+  // Copy Link Trigger
+  const copyBtn = document.getElementById('copy-link-btn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(window.location.href);
+      const display = document.getElementById('copy-text-display');
+      if (display) {
+        const orig = display.innerText;
+        display.innerText = 'Link Copied!';
+        setTimeout(() => { display.innerText = orig; }, 2000);
+      }
+    });
+  }
+
+  // Native Share Trigger
+  const nativeShareBtn = document.getElementById('hub-share-btn');
+  if (nativeShareBtn) {
+    nativeShareBtn.addEventListener('click', () => {
+      if (navigator.share) {
+        navigator.share({
+          title: 'The General Assembly 2026 | More Than Conquerors',
+          text: 'Join Apostle Joshua Selman and anointed ministers at The General Assembly 2026. Romans 8:37.',
+          url: window.location.href,
+        }).catch(() => {});
+      } else {
+        alert('Share invitation link: ' + window.location.href);
+      }
+    });
+  }
+
+  // PWA Install Prompt Micro-interaction
+  const pwaBtn = document.getElementById('pwa-install-btn');
+  if (pwaBtn) {
+    pwaBtn.addEventListener('click', () => {
+      alert('General Assembly Hub shortcut configuration initiated for your device.');
+    });
+  }
+
+  // Live Alerts Subscribe Button
+  const alertBtn = document.getElementById('subscribe-alert-btn');
+  if (alertBtn) {
+    alertBtn.addEventListener('click', () => {
+      alert('You are subscribed to real-time Telegram and SMS broadcast notifications for The General Assembly 2026.');
+    });
+  }
+</script></main><nav class="sm:hidden fixed bottom-0 inset-x-0 z-50 h-16 bg-surface-container-low/95 backdrop-blur-2xl shadow-[0_-4px_20px_rgba(0,0,0,0.6)] px-4 flex items-center justify-around"><a class="flex-1 max-w-[100px] py-2 px-3 rounded-lg bg-primary text-on-primary text-center font-label-caps text-label-caps uppercase font-bold tracking-wider" data-path="register" href="#">Register</a><a class="flex-1 max-w-[100px] py-2 px-3 rounded-lg bg-surface-container-high text-on-surface text-center font-label-caps text-label-caps uppercase font-semibold tracking-wider hover:bg-surface-container-highest" data-path="invite" href="#">Invite</a><a class="flex-1 max-w-[100px] py-2 px-3 rounded-lg bg-secondary-container text-secondary text-center font-label-caps text-label-caps uppercase font-bold tracking-wider flex items-center justify-center gap-1" data-path="watch" href="#"><span class="material-symbols-outlined text-sm">play_arrow</span>Watch</a></nav><footer class="w-full bg-surface-container-low py-16 text-on-surface-variant"><div class="w-full max-w-7xl mx-auto px-gutter-sm lg:px-gutter-lg flex flex-col gap-12"><div class="flex flex-col md:flex-row md:items-start justify-between gap-8"><div class="max-w-md"><div class="flex items-center gap-3 mb-4"><div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center"><span class="material-symbols-outlined text-primary text-xl">workspace_premium</span></div><span class="font-headline-sm text-headline-sm text-on-surface">THE GENERAL ASSEMBLY 2026</span></div><p class="font-headline-sm italic text-headline-sm text-primary mb-3">“Nay, in all these things we are more than conquerors through him that loved us.”</p><span class="font-label-caps text-label-caps text-outline tracking-widest uppercase">Romans 8:37 • Koinonia Global Convocation</span></div><div class="grid grid-cols-2 sm:grid-cols-3 gap-8"><div class="flex flex-col gap-2.5"><span class="font-label-caps text-label-caps text-on-surface tracking-widest uppercase">Assembly</span><a class="font-body-sm text-body-sm hover:text-primary transition-colors" data-path="event" href="#">Event Overview</a><a class="font-body-sm text-body-sm hover:text-primary transition-colors" data-path="programme" href="#">Programme Schedule</a><a class="font-body-sm text-body-sm hover:text-primary transition-colors" data-path="ministers" href="#">Ministers &amp; Hosts</a><a class="font-body-sm text-body-sm hover:text-primary transition-colors" data-path="logistics" href="#">Accommodations &amp; Travel</a></div><div class="flex flex-col gap-2.5"><span class="font-label-caps text-label-caps text-on-surface tracking-widest uppercase">Engagement</span><a class="font-body-sm text-body-sm hover:text-primary transition-colors" data-path="watch" href="#">Broadcast &amp; Streaming</a><a class="font-body-sm text-body-sm hover:text-primary transition-colors" data-path="live-updates" href="#">Live Telemetry</a><a class="font-body-sm text-body-sm hover:text-primary transition-colors" data-path="invite" href="#">Official Invitation</a><a class="font-body-sm text-body-sm hover:text-primary transition-colors" data-path="register" href="#">Attendee Accreditation</a></div><div class="flex flex-col gap-2.5"><span class="font-label-caps text-label-caps text-on-surface tracking-widest uppercase">Governance</span><a class="font-body-sm text-body-sm hover:text-primary transition-colors" data-path="campaign-intelligence" href="#">Campaign Intelligence</a><a class="font-body-sm text-body-sm hover:text-primary transition-colors" data-path="support-and-faq" href="#">Inquiries &amp; FAQ</a><a class="font-body-sm text-body-sm hover:text-primary transition-colors" data-path="login" href="#">Council Portal</a></div></div></div><div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 bg-surface-container-low"><p class="font-body-sm text-body-sm text-outline">© 2026 Koinonia Global. All Rights Reserved. Eternal Dominion Mandate.</p><div class="flex items-center gap-4 text-on-surface-variant"><span class="material-symbols-outlined text-lg hover:text-primary cursor-pointer transition-colors">podcasts</span><span class="material-symbols-outlined text-lg hover:text-primary cursor-pointer transition-colors">live_tv</span><span class="material-symbols-outlined text-lg hover:text-primary cursor-pointer transition-colors">public</span><span class="material-symbols-outlined text-lg hover:text-primary cursor-pointer transition-colors">shield</span></div></div></div></footer></body></html>

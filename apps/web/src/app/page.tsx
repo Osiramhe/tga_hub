@@ -1,72 +1,65 @@
-import { Divider, Page } from "@gah/ui";
 import type { Metadata } from "next";
 
 import { AttributionShell } from "@/components/attribution";
-import { CinematicHero } from "@/components/home/cinematic-hero";
-import { CountdownSection } from "@/components/home/countdown-section";
-import { FaqSection } from "@/components/home/faq-section";
-import { GuestsSection } from "@/components/home/guests-section";
-import { LogisticsSection } from "@/components/home/logistics-section";
-import { ProgrammeSection } from "@/components/home/programme-section";
-import { ShareSection } from "@/components/home/share-section";
-import { SiteChrome } from "@/components/home/site-chrome";
-import { getHomepageEvent } from "@/lib/api";
+import { AnalyticsBridge } from "@/components/campaign/analytics-bridge";
+import { AtAGlanceSection } from "@/components/campaign/at-a-glance-section";
+import { CountdownBand } from "@/components/campaign/countdown-band";
+import { FaqSection } from "@/components/campaign/faq-section";
+import { FinalCtaSection } from "@/components/campaign/final-cta-section";
+import { GAHero } from "@/components/campaign/ga-hero";
+import { InviteSection } from "@/components/campaign/invite-section";
+import { LiveStatusSection } from "@/components/campaign/live-status-section";
+import { LiveUpdatesSection } from "@/components/campaign/live-updates-section";
+import { LogisticsSection } from "@/components/campaign/logistics-section";
+import { MinistersSection } from "@/components/campaign/ministers-section";
+import { ProgrammePreviewSection } from "@/components/campaign/programme-preview-section";
+import { WhySection } from "@/components/campaign/why-section";
+import { StitchFooter, StitchMain, StitchMobileDock, StitchShell } from "@/components/stitch/shell";
+import { campaignConfig2026 } from "@/config/campaign-2026";
 import { getCampaignAttribution } from "@/lib/attribution";
-import { formatEventDateRange } from "@/lib/format";
+import { getEventStateContext } from "@/lib/campaign/event-state";
 
-import "./home.css";
-
-export async function generateMetadata(): Promise<Metadata> {
-  const event = await getHomepageEvent();
-
-  return {
-    title: `${event.title} | General Assembly Hub`,
-    description:
-      event.subtitle ?? `${event.theme} — ${formatEventDateRange(event.startsAt, event.endsAt)}`,
-    openGraph: {
-      title: event.title,
-      description: event.subtitle ?? undefined,
-      type: "website",
-    },
-  };
-}
+export const metadata: Metadata = {
+  title: "The General Assembly 2026 | More Than Conquerors",
+  description:
+    "Register, invite, watch and stay updated for Koinonia's The General Assembly 2026 — 18–22 November 2026.",
+};
 
 export default async function HomePage() {
-  const [event, attribution] = await Promise.all([getHomepageEvent(), getCampaignAttribution()]);
-  const registerUrl = event.registerUrl ?? "#register";
+  const config = campaignConfig2026;
+  const stateContext = getEventStateContext(config);
+  const attribution = await getCampaignAttribution();
 
   return (
     <AttributionShell initialAttribution={attribution}>
-      <Page hasBottomCTA>
-        <a href="#main-content" className="gah-skip-link">
-          Skip to main content
-        </a>
+      <AnalyticsBridge />
+      <a href="#main-content" className="ga-skip-link">
+        Skip to main content
+      </a>
 
-        <SiteChrome eventTitle={event.title} registerUrl={registerUrl} />
+      <StitchShell config={config} stateContext={stateContext} activePath="home" />
 
-        <main id="main-content">
-          <CinematicHero event={event} />
-          <CountdownSection targetDate={event.startsAt} eventTitle={event.title} />
-          <ProgrammeSection items={event.programme} />
-          <Divider gold />
-          <GuestsSection guests={event.guests} />
-          <LogisticsSection venue={event.venue} />
-          <ShareSection eventTitle={event.title} />
-          <FaqSection faqs={event.faqs} />
-        </main>
+      <StitchMain>
+        <GAHero config={config} stateContext={stateContext} />
+        <CountdownBand targetDate={config.startsAt} prominent={stateContext.showCountdown} />
+        <AtAGlanceSection />
+        <LiveStatusSection state={config.state} watchUrl={config.watchUrl} />
+        {config.why && <WhySection title={config.why.title} paragraphs={config.why.paragraphs} />}
+        <MinistersSection ministers={config.ministers} />
+        <ProgrammePreviewSection programme={config.programme} />
+        <LiveUpdatesSection updates={config.liveUpdates} />
+        <InviteSection
+          eventTitle={config.title}
+          tagline={config.tagline}
+          scripture={config.scripture}
+        />
+        <LogisticsSection items={config.logistics} />
+        <FaqSection faqs={config.faqs} />
+        <FinalCtaSection registerUrl={config.registerUrl} />
+      </StitchMain>
 
-        <footer
-          style={{
-            padding: "var(--gah-space-4) var(--gah-space-2)",
-            textAlign: "center",
-            borderTop: "1px solid var(--gah-color-border-subtle)",
-          }}
-        >
-          <p className="gah-text-caption gah-text-muted">
-            © {new Date().getFullYear()} General Assembly Hub. All rights reserved.
-          </p>
-        </footer>
-      </Page>
+      <StitchFooter />
+      <StitchMobileDock config={config} stateContext={stateContext} />
     </AttributionShell>
   );
 }

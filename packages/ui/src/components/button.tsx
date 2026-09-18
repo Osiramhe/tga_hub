@@ -2,7 +2,8 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "reac
 
 import { cn } from "../utils/cn";
 
-type ButtonVariant = "gold" | "primary" | "secondary" | "ghost" | "inverse";
+type ButtonVariant =
+  "gold" | "campaign" | "campaign-outline" | "primary" | "secondary" | "ghost" | "inverse";
 type ButtonSize = "sm" | "md" | "lg";
 
 interface ButtonBaseProps {
