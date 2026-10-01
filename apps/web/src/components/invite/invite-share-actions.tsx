@@ -61,7 +61,6 @@ export function InviteShareActions({
 
   const handleNativeShare = async () => {
     const url = inviteUrl("native_share");
-    await trackAnalytics("invite_click", { invite_id: invite.inviteId });
     if (navigator.share) {
       try {
         await navigator.share({ title: shareTitle, text: shareText, url });

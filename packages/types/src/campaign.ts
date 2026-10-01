@@ -83,6 +83,8 @@ export interface CampaignConfig {
   endsAt: string;
   venue?: CampaignVenue | null;
   registerUrl?: string | null;
+  /** Return URL for the official registration provider after success (hub path or absolute). */
+  registrationSuccessRedirectUrl?: string | null;
   watchUrl?: string | null;
   streamUrl?: string | null;
   featuredMinister?: CampaignMinister | null;

@@ -1,15 +1,14 @@
 "use client";
 
 import type { CampaignConfig } from "@gah/types";
-import Image from "next/image";
+import { BrandImage } from "@/components/brand/brand-image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { useAttribution } from "@/components/attribution";
-import { RegisterAction } from "@/components/campaign/register-actions";
+import { RegisterHubLink } from "@/components/campaign/register-actions";
 import { KOINONIA_LOGO_PATH } from "@/config/stitch-assets";
-import { hasExternalRegistration, resolveRegisterHref } from "@/lib/campaign/resolve-register-href";
 import { trackAnalytics } from "@/lib/analytics";
 import type { EventStateContext } from "@/lib/campaign/event-state";
 
@@ -43,8 +42,6 @@ export function StitchShell({ config, stateContext, activePath }: StitchShellPro
   const pathname = usePathname();
   const current = activePath ?? resolveActivePath(pathname);
   const { withAttribution } = useAttribution();
-  const registerHref = resolveRegisterHref(config);
-  const registerExternal = hasExternalRegistration(config);
   const watchHref = withAttribution(config.streamUrl ?? config.watchUrl ?? "/watch");
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -52,7 +49,7 @@ export function StitchShell({ config, stateContext, activePath }: StitchShellPro
     <header className="bg-surface/90 fixed inset-x-0 top-0 z-50 shadow-[0_1px_8px_rgba(0,0,0,0.06)] backdrop-blur-xl">
       <div className="px-margin-mobile md:px-margin mx-auto flex h-20 max-w-[1440px] items-center justify-between">
         <Link href="/" className="gap-space-md flex items-center">
-          <Image
+          <BrandImage
             src={KOINONIA_LOGO_PATH}
             alt="Koinonia — Intimacy, Partnership, Fellowship"
             width={160}
@@ -107,13 +104,9 @@ export function StitchShell({ config, stateContext, activePath }: StitchShellPro
                 Watch Now
               </Link>
             ) : stateContext.showRegister ? (
-              <RegisterAction
-                href={registerHref}
-                external={registerExternal}
-                className="font-label-caps text-label-caps bg-primary px-space-lg text-on-primary hover:bg-secondary hover:text-on-secondary inline-flex h-12 items-center justify-center rounded-lg uppercase tracking-wider transition-colors"
-              >
+              <RegisterHubLink className="font-label-caps text-label-caps bg-primary px-space-lg text-on-primary hover:bg-secondary hover:text-on-secondary inline-flex h-12 items-center justify-center rounded-lg uppercase tracking-wider transition-colors">
                 Register to Attend
-              </RegisterAction>
+              </RegisterHubLink>
             ) : null}
             <button
               type="button"
@@ -160,8 +153,6 @@ export function StitchMobileDock({
   stateContext: EventStateContext;
 }) {
   const { withAttribution } = useAttribution();
-  const registerHref = resolveRegisterHref(config);
-  const registerExternal = hasExternalRegistration(config);
   const watchHref = withAttribution(config.streamUrl ?? config.watchUrl ?? "/watch");
 
   return (
@@ -178,13 +169,9 @@ export function StitchMobileDock({
           Watch
         </Link>
       ) : stateContext.showRegister ? (
-        <RegisterAction
-          href={registerHref}
-          external={registerExternal}
-          className="font-label-caps text-label-caps bg-secondary text-on-secondary max-w-[110px] flex-1 rounded-lg py-2.5 text-center font-bold uppercase tracking-wider"
-        >
+        <RegisterHubLink className="font-label-caps text-label-caps bg-secondary text-on-secondary max-w-[110px] flex-1 rounded-lg py-2.5 text-center font-bold uppercase tracking-wider">
           Register
-        </RegisterAction>
+        </RegisterHubLink>
       ) : (
         <Link
           href="/updates"

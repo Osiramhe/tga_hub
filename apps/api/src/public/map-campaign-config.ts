@@ -180,6 +180,7 @@ export function mapEventToCampaignConfig(
           directionsUrl: event.directionsUrl,
         },
     registerUrl: event.registerUrl,
+    registrationSuccessRedirectUrl: event.registrationSuccessRedirectUrl,
     watchUrl: event.watchUrl ?? "/watch",
     streamUrl: event.streamUrl,
     featuredMinister,

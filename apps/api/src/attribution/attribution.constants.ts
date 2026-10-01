@@ -9,9 +9,11 @@ export const ATTRIBUTION_EVENT_TYPES = [
   "native_share",
   "copy_link",
   "notification_subscription",
+  "invite_started",
   "invite_created",
   "invite_opened",
   "invite_converted",
+  "registration_success",
 ] as const;
 
 export type AttributionEventType = (typeof ATTRIBUTION_EVENT_TYPES)[number];

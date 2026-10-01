@@ -14,6 +14,7 @@ export const campaignConfig2026: CampaignConfig = {
   endsAt: "2026-11-22T18:00:00.000Z",
   venue: null,
   registerUrl: null,
+  registrationSuccessRedirectUrl: "/register/success",
   watchUrl: "/watch",
   streamUrl: null,
   featuredMinister: {

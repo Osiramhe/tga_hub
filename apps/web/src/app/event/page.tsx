@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { RegisterAction } from "@/components/campaign/register-actions";
+import { RegisterHubLink } from "@/components/campaign/register-actions";
 import { MaterialIcon } from "@/components/stitch/icon";
 import { CampaignPage } from "@/components/stitch/campaign-page";
 import { PageHero } from "@/components/stitch/page-hero";
 import { getCampaignConfig } from "@/lib/campaign/get-campaign-config";
-import { hasExternalRegistration, resolveRegisterHref } from "@/lib/campaign/resolve-register-href";
 import { formatEventDateRange, formatVenueLine } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -16,8 +15,6 @@ export const metadata: Metadata = {
 
 export default async function EventPage() {
   const config = await getCampaignConfig();
-  const registerHref = resolveRegisterHref(config);
-  const registerExternal = hasExternalRegistration(config);
   const venueLine = config.venue ? formatVenueLine(config.venue) : null;
 
   return (
@@ -77,13 +74,9 @@ export default async function EventPage() {
         )}
 
         <div className="mt-space-lg gap-space-md flex flex-wrap">
-          <RegisterAction
-            href={registerHref}
-            external={registerExternal}
-            className="font-label-caps text-label-caps bg-primary px-space-lg text-on-primary hover:bg-secondary hover:text-on-secondary inline-flex h-12 items-center rounded-lg uppercase tracking-wider"
-          >
+          <RegisterHubLink className="font-label-caps text-label-caps bg-primary px-space-lg text-on-primary hover:bg-secondary hover:text-on-secondary inline-flex h-12 items-center rounded-lg uppercase tracking-wider">
             Register to Attend
-          </RegisterAction>
+          </RegisterHubLink>
           <Link
             href="/programme"
             className="font-label-caps text-label-caps border-outline-variant px-space-lg text-on-surface inline-flex h-12 items-center rounded-lg border uppercase tracking-wider"

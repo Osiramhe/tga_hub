@@ -1,6 +1,6 @@
 import type { CampaignConfig, EventState } from "@gah/types";
 
-import { resolveRegisterHref } from "@/lib/campaign/resolve-register-href";
+import { resolveRegisterHubHref } from "@/lib/campaign/resolve-register-href";
 
 export interface EventStateContext {
   state: EventState;
@@ -18,7 +18,7 @@ export interface EventStateContext {
 
 export function getEventStateContext(config: CampaignConfig): EventStateContext {
   const { state, watchUrl, streamUrl } = config;
-  const registerHref = resolveRegisterHref(config);
+  const registerHref = resolveRegisterHubHref();
   const watchHref = streamUrl ?? watchUrl ?? "#watch";
 
   const isPreLaunch = state === "PRE_LAUNCH";

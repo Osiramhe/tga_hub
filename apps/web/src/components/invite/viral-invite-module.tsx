@@ -1,7 +1,7 @@
 "use client";
 
 import type { InviteRecord } from "@gah/types";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { useAttribution } from "@/components/attribution";
 import { MaterialIcon } from "@/components/stitch/icon";
@@ -29,6 +29,14 @@ export function ViralInviteModule({
   const [invite, setInvite] = useState<InviteRecord | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const inviteViewTracked = useRef(false);
+
+  useEffect(() => {
+    if (inviteViewTracked.current) return;
+    inviteViewTracked.current = true;
+    void trackAnalytics("invite_started", { campaign, surface: "invite_page" });
+    void trackEvent("invite_started", { campaign, surface: "invite_page" });
+  }, [campaign, trackEvent]);
 
   const shareTitle = `${eventTitle} 2026 | ${tagline}`;
   const shareText = `Join me at ${eventTitle} 2026 with Apostle Joshua Selman. Theme: ${tagline}. ${scripture}`;
@@ -37,8 +45,11 @@ export function ViralInviteModule({
     setLoading(true);
     setError(null);
 
+    const referrerId = getOrCreateReferrerId();
+    await trackAnalytics("invite_started", { campaign, referrer: referrerId });
+    await trackEvent("invite_started", { campaign, referrer: referrerId, source: "direct" });
+
     try {
-      const referrerId = getOrCreateReferrerId();
       const created = await createInviteViaBff({
         referrerId,
         campaign,

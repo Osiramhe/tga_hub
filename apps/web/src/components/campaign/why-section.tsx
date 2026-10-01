@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { BrandImage } from "@/components/brand/brand-image";
 
 import { GA_HERO_POSTER_PATH } from "@/config/stitch-assets";
 
@@ -37,7 +37,7 @@ export function WhySection({ title, paragraphs }: WhySectionProps) {
         </div>
 
         <div className="bg-surface-container-high relative aspect-[16/9] w-full overflow-hidden rounded-xl shadow-lg sm:aspect-[21/9]">
-          <Image
+          <BrandImage
             src={GA_HERO_POSTER_PATH}
             alt="The General Assembly 2026 — More Than Conquerors"
             fill

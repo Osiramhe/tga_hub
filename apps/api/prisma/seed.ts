@@ -50,10 +50,13 @@ async function main() {
     featuredGuestTitle: "Guest Minister",
     featuredGuestBio: "Apostle Joshua Selman will participate at The General Assembly 2026.",
     featuredGuestImage: null as string | null,
-    registerUrl: null as string | null,
+    registerUrl:
+      process.env.REGISTRATION_URL?.trim() ||
+      process.env.GA_REGISTRATION_URL?.trim() ||
+      (null as string | null),
     registrationProvider: null as string | null,
     registrationTrackingEnabled: true,
-    registrationSuccessRedirectUrl: null as string | null,
+    registrationSuccessRedirectUrl: "/register/success",
     watchUrl: "/watch",
     streamUrl: null as string | null,
     watchTitle: "Experience The General Assembly",

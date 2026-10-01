@@ -2,6 +2,7 @@ import type { CampaignApiResponse, CampaignConfig } from "@gah/types";
 
 import { campaignConfig2026 } from "@/config/campaign-2026";
 import { env } from "@/env";
+import { mergeRegistrationUrl } from "@/lib/campaign/merge-registration-url";
 
 const EVENT_SLUG = "general-assembly-2026";
 
@@ -23,8 +24,8 @@ export async function getCampaignConfig(): Promise<CampaignConfig> {
       throw new Error("Invalid campaign API response");
     }
 
-    return json.data;
+    return mergeRegistrationUrl(json.data);
   } catch {
-    return campaignConfig2026;
+    return mergeRegistrationUrl(campaignConfig2026);
   }
 }
