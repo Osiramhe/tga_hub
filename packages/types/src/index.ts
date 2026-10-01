@@ -7,3 +7,4 @@ export * from "./invite";
 export * from "./registration";
 export * from "./admin";
 export * from "./marketing";
+export * from "./analytics";

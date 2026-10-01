@@ -1,5 +1,5 @@
 import { Controller, Get, Inject, Query, UseGuards } from "@nestjs/common";
-import type { AdminDashboardResponse, AdminDatePreset } from "@gah/types";
+import type { AdminDashboardResponse } from "@gah/types";
 
 import { Roles } from "../auth/decorators/roles.decorator";
 import { JwtAuthGuard } from "../auth/guards/jwt-auth.guard";
@@ -17,17 +17,12 @@ export class AdminDashboardController {
   @Get("overview")
   @Roles("DASHBOARD_VIEWER", "TECHNICAL_OPERATOR", "TECHNICAL_SUPER_ADMIN")
   async overview(
-    @Query("eventSlug") eventSlug?: string,
-    @Query("preset") preset?: AdminDatePreset,
-    @Query("start") start?: string,
-    @Query("end") end?: string,
+    @Query() query: Record<string, string | undefined>,
   ): Promise<AdminDashboardResponse> {
-    const resolvedPreset = preset ?? "last_7_days";
-    const { data, dateRange } = await this.dashboardService.getDashboard(
-      eventSlug ?? "general-assembly-2026",
-      resolvedPreset,
-      start,
-      end,
+    const eventSlug = query.eventSlug ?? "general-assembly-2026";
+    const { data, dateRange, filterMeta } = await this.dashboardService.getDashboard(
+      eventSlug,
+      query,
     );
 
     return {
@@ -38,10 +33,8 @@ export class AdminDashboardController {
         generatedAt: new Date().toISOString(),
         dateRange,
         filters: {
-          eventSlug: eventSlug ?? "general-assembly-2026",
-          preset: resolvedPreset,
-          start: start ?? null,
-          end: end ?? null,
+          eventSlug,
+          ...filterMeta,
         },
       },
     };

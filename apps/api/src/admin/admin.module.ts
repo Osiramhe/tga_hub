@@ -1,5 +1,6 @@
 import { Module } from "@nestjs/common";
 
+import { AuditModule } from "../audit/audit.module";
 import { AuthModule } from "../auth/auth.module";
 import { RealtimeModule } from "../realtime/realtime.module";
 
@@ -22,9 +23,14 @@ import { AdminLiveUpdatesController } from "./admin-live-updates.controller";
 import { AdminLiveUpdatesService } from "./admin-live-updates.service";
 import { AdminMarketingController } from "./admin-marketing.controller";
 import { AdminMarketingService } from "./admin-marketing.service";
+import { AdminAnalyticsController } from "./admin-analytics.controller";
+import { AdminAnalyticsService } from "./admin-analytics.service";
+import { AdminAnalyticsFiltersService } from "./admin-analytics-filters";
+import { AdminRegistrationsController } from "./admin-registrations.controller";
+import { AdminRegistrationsService } from "./admin-registrations.service";
 
 @Module({
-  imports: [AuthModule, RealtimeModule],
+  imports: [AuthModule, RealtimeModule, AuditModule],
   controllers: [
     AdminAuthController,
     AdminDashboardController,
@@ -36,6 +42,8 @@ import { AdminMarketingService } from "./admin-marketing.service";
     AdminLogisticsController,
     AdminLiveUpdatesController,
     AdminMarketingController,
+    AdminAnalyticsController,
+    AdminRegistrationsController,
   ],
   providers: [
     AdminEventService,
@@ -47,6 +55,9 @@ import { AdminMarketingService } from "./admin-marketing.service";
     AdminLogisticsService,
     AdminLiveUpdatesService,
     AdminMarketingService,
+    AdminAnalyticsService,
+    AdminAnalyticsFiltersService,
+    AdminRegistrationsService,
   ],
 })
 export class AdminModule {}

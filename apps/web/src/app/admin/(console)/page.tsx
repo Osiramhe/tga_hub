@@ -1,24 +1,19 @@
-import type { AdminDashboardResponse, AdminDatePreset } from "@gah/types";
+import type { AdminDashboardResponse } from "@gah/types";
 import { Suspense } from "react";
 
-import { AdminDatePresetLinks } from "@/components/admin/admin-date-preset-links";
+import { AnalyticsFilterBar } from "@/components/admin/intelligence/analytics-filter-bar";
 import { AdminKpiGrid } from "@/components/admin/admin-kpi-grid";
 import { AdminTimeseriesChart } from "@/components/admin/admin-timeseries-chart";
 import { DEFAULT_EVENT_SLUG } from "@/lib/admin/constants";
 import { adminFetch } from "@/lib/admin/server-api";
 
 interface PageProps {
-  searchParams: Promise<{ preset?: string }>;
+  searchParams: Promise<Record<string, string | undefined>>;
 }
 
-async function DashboardContent({ preset }: { preset: AdminDatePreset }) {
-  const query = new URLSearchParams({
-    eventSlug: DEFAULT_EVENT_SLUG,
-    preset,
-  });
-
+async function DashboardContent({ query }: { query: string }) {
   const result = await adminFetch<AdminDashboardResponse>(
-    `/admin/dashboard/overview?${query.toString()}`,
+    `/admin/dashboard/overview?eventSlug=${DEFAULT_EVENT_SLUG}&${query}`,
   );
 
   if (!result.ok || !result.json.success || !result.json.data) {
@@ -51,7 +46,11 @@ async function DashboardContent({ preset }: { preset: AdminDatePreset }) {
 
 export default async function AdminDashboardPage({ searchParams }: PageProps) {
   const params = await searchParams;
-  const preset = (params.preset as AdminDatePreset | undefined) ?? "last_7_days";
+  const query = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) {
+    if (v) query.set(k, v);
+  }
+  if (!query.has("preset")) query.set("preset", "last_7_days");
 
   return (
     <div className="space-y-6">
@@ -65,21 +64,17 @@ export default async function AdminDashboardPage({ searchParams }: PageProps) {
         </p>
       </div>
 
-      <Suspense
-        fallback={
-          <div className="font-body-sm text-body-sm text-on-surface-variant">Loading filters…</div>
-        }
-      >
-        <AdminDatePresetLinks />
+      <Suspense fallback={<div className="text-on-surface-variant text-sm">Loading filters…</div>}>
+        <AnalyticsFilterBar />
       </Suspense>
 
       <Suspense
-        key={preset}
+        key={query.toString()}
         fallback={
           <p className="font-body-sm text-body-sm text-on-surface-variant">Loading dashboard…</p>
         }
       >
-        <DashboardContent preset={preset} />
+        <DashboardContent query={query.toString()} />
       </Suspense>
     </div>
   );

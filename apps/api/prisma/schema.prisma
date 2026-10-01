@@ -191,6 +191,7 @@ model TrackingLink {
   updatedAt           DateTime          @updatedAt
   visits              TrackingLinkVisit[]
   qrCodes             QrCode[]
+  registrations       Registration[]
 
   @@index([marketingCampaignId, status])
   @@map("tracking_links")
@@ -247,6 +248,7 @@ model Registration {
   mediaPartnerId     String?
   campaignAssetId    String?
   trackingLinkId     String?
+  trackingLink       TrackingLink? @relation(fields: [trackingLinkId], references: [id], onDelete: SetNull)
   utmSource          String?
   utmMedium          String?
   utmCampaign        String?

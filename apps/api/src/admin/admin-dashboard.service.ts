@@ -3,7 +3,8 @@ import type { AdminDashboardData, AdminDatePreset, AdminTimeseriesPoint } from "
 
 import { PrismaService } from "../prisma/prisma.service";
 
-import { buildKpi, resolveAdminDateRange, toAdminDateRangeMeta } from "./admin-date-range";
+import { AdminAnalyticsFiltersService } from "./admin-analytics-filters";
+import { buildKpi, toAdminDateRangeMeta } from "./admin-date-range";
 
 const DEFAULT_EVENT_SLUG = "general-assembly-2026";
 
@@ -16,14 +17,19 @@ const REGISTRATION_FUNNEL_EVENTS = [
 
 @Injectable()
 export class AdminDashboardService {
-  constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
+  constructor(
+    @Inject(PrismaService) private readonly prisma: PrismaService,
+    @Inject(AdminAnalyticsFiltersService) private readonly filters: AdminAnalyticsFiltersService,
+  ) {}
 
   async getDashboard(
     slug: string,
-    preset: AdminDatePreset,
-    customStart?: string | null,
-    customEnd?: string | null,
-  ): Promise<{ data: AdminDashboardData; dateRange: ReturnType<typeof toAdminDateRangeMeta> }> {
+    query: Record<string, string | undefined>,
+  ): Promise<{
+    data: AdminDashboardData;
+    dateRange: ReturnType<typeof toAdminDateRangeMeta>;
+    filterMeta: ReturnType<AdminAnalyticsFiltersService["toMeta"]>;
+  }> {
     const eventSlug = slug || DEFAULT_EVENT_SLUG;
     const event = await this.prisma.event.findUnique({
       where: { slug: eventSlug },
@@ -34,15 +40,23 @@ export class AdminDashboardService {
       throw new NotFoundException(`Event "${eventSlug}" not found`);
     }
 
-    const { current, previous } = resolveAdminDateRange(
-      preset,
-      customStart,
-      customEnd,
-      event.startsAt,
-      event.endsAt,
-    );
+    const resolved = await this.filters.resolve(event.startsAt, event.endsAt, {
+      preset: (query.preset as AdminDatePreset | undefined) ?? "last_7_days",
+      from: query.from ?? query.start ?? null,
+      to: query.to ?? query.end ?? null,
+      campaign: query.campaign ?? null,
+      source: query.source ?? null,
+      channel: query.channel ?? null,
+      mediaPartner: query.mediaPartner ?? null,
+      asset: query.asset ?? null,
+    });
 
-    const { start, end } = current;
+    const { start, end } = { start: resolved.start, end: resolved.end };
+    const sessionWhere = this.filters.sessionWhere(resolved);
+    const eventWhere = this.filters.eventWhere(resolved);
+    const registrationWhere = this.filters.registrationWhere(event.id, resolved);
+
+    const previous = await this.previousRange(event.startsAt, event.endsAt, resolved);
 
     const [
       sessions,
@@ -56,13 +70,31 @@ export class AdminDashboardService {
       inviteConversions,
       prevInviteConversions,
     ] = await Promise.all([
-      this.countSessions(start, end),
-      previous ? this.countSessions(previous.start, previous.end) : Promise.resolve(null),
-      this.countEventsByTypes(start, end),
-      previous ? this.countEventsByTypes(previous.start, previous.end) : Promise.resolve(null),
-      this.countRegistrations(event.id, start, end),
+      this.countSessions(sessionWhere),
       previous
-        ? this.countRegistrations(event.id, previous.start, previous.end)
+        ? this.countSessions(
+            this.filters.sessionWhere({
+              ...resolved,
+              start: previous.start,
+              end: previous.end,
+            }),
+          )
+        : Promise.resolve(null),
+      this.countEventsByTypes(eventWhere),
+      previous
+        ? this.countEventsByTypes(
+            this.filters.eventWhere({ ...resolved, start: previous.start, end: previous.end }),
+          )
+        : Promise.resolve(null),
+      this.countRegistrations(registrationWhere),
+      previous
+        ? this.countRegistrations(
+            this.filters.registrationWhere(event.id, {
+              ...resolved,
+              start: previous.start,
+              end: previous.end,
+            }),
+          )
         : Promise.resolve(null),
       this.countInviteEvents("invite_opened", start, end),
       previous
@@ -136,7 +168,7 @@ export class AdminDashboardService {
       ),
     ];
 
-    const timeseries = await this.buildTimeseries(start, end);
+    const timeseries = await this.buildTimeseries(sessionWhere, eventWhere, start, end);
 
     return {
       data: {
@@ -147,19 +179,38 @@ export class AdminDashboardService {
         },
         timeseries,
       },
-      dateRange: toAdminDateRangeMeta(preset, start, end),
+      dateRange: toAdminDateRangeMeta(resolved.preset, start, end),
+      filterMeta: this.filters.toMeta(resolved),
     };
   }
 
-  private async countSessions(start: Date, end: Date): Promise<number> {
-    return this.prisma.attributionSession.count({
-      where: { createdAt: { gte: start, lte: end } },
-    });
+  private async previousRange(
+    startsAt: Date | null,
+    endsAt: Date | null,
+    resolved: import("./admin-analytics-filters").ResolvedAdminAnalyticsFilters,
+  ) {
+    const { resolveAdminDateRange } = await import("./admin-date-range");
+    const { previous } = resolveAdminDateRange(
+      resolved.preset,
+      resolved.start.toISOString(),
+      resolved.end.toISOString(),
+      startsAt,
+      endsAt,
+    );
+    return previous;
   }
 
-  private async countRegistrations(eventId: string, start: Date, end: Date): Promise<number> {
+  private async countSessions(
+    where: import("@prisma/client").Prisma.AttributionSessionWhereInput,
+  ): Promise<number> {
+    return this.prisma.attributionSession.count({ where });
+  }
+
+  private async countRegistrations(
+    where: import("@prisma/client").Prisma.RegistrationWhereInput,
+  ): Promise<number> {
     return this.prisma.registration.count({
-      where: { eventId, registeredAt: { gte: start, lte: end }, status: "confirmed" },
+      where: { ...where, status: "confirmed" },
     });
   }
 
@@ -169,10 +220,12 @@ export class AdminDashboardService {
     });
   }
 
-  private async countEventsByTypes(start: Date, end: Date): Promise<Record<string, number>> {
+  private async countEventsByTypes(
+    where: import("@prisma/client").Prisma.AttributionEventWhereInput,
+  ): Promise<Record<string, number>> {
     const rows = await this.prisma.attributionEvent.groupBy({
       by: ["eventType"],
-      where: { createdAt: { gte: start, lte: end } },
+      where,
       _count: { _all: true },
     });
 
@@ -186,22 +239,23 @@ export class AdminDashboardService {
     return out;
   }
 
-  private async buildTimeseries(start: Date, end: Date): Promise<AdminTimeseriesPoint[]> {
+  private async buildTimeseries(
+    sessionWhere: import("@prisma/client").Prisma.AttributionSessionWhereInput,
+    eventWhere: import("@prisma/client").Prisma.AttributionEventWhereInput,
+    start: Date,
+    end: Date,
+  ): Promise<AdminTimeseriesPoint[]> {
     const sessions = await this.prisma.attributionSession.findMany({
-      where: { createdAt: { gte: start, lte: end } },
+      where: sessionWhere,
       select: { createdAt: true },
       orderBy: { createdAt: "asc" },
     });
 
     const visits = await this.prisma.attributionEvent.findMany({
-      where: {
-        createdAt: { gte: start, lte: end },
-        eventType: "visit",
-      },
+      where: { AND: [eventWhere, { eventType: "visit" }] },
       select: { createdAt: true, sessionId: true },
       orderBy: { createdAt: "asc" },
     });
-
     const bucketMs = Math.max(
       3600000,
       Math.ceil((end.getTime() - start.getTime()) / 24 / 3600000) * 3600000,

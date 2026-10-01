@@ -42,14 +42,14 @@ export const ADMIN_NAV: AdminNavItem[] = [
     label: "Traffic",
     section: "intelligence",
     minRole: "DASHBOARD_VIEWER",
-    ready: false,
+    ready: true,
   },
   {
     href: "/admin/intelligence/registrations",
     label: "Registration",
     section: "intelligence",
     minRole: "DASHBOARD_VIEWER",
-    ready: false,
+    ready: true,
   },
   {
     href: "/admin/intelligence/shares",

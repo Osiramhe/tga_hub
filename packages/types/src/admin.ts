@@ -56,9 +56,10 @@ export interface AdminDashboardData {
 
 export type AdminDashboardResponse = ApiResponse<AdminDashboardData> & {
   meta?: {
+    timestamp?: string;
     generatedAt: string;
     dateRange: AdminDateRange;
-    filters: Record<string, string | null>;
+    filters: Record<string, unknown>;
   };
 };
 
