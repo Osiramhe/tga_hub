@@ -2,6 +2,9 @@
 export const ANALYTICS_EVENTS = [
   "hub_view",
   "register_click",
+  "registration_start",
+  "registration_submit",
+  "registration_complete",
   "register_start",
   "attend_click",
   "invite_click",

@@ -14,15 +14,15 @@ export class PublicService {
       where: { slug, isPublished: true },
       include: {
         guests: {
-          where: { status: "PUBLISHED" },
+          where: { visibility: "PUBLISHED" },
           orderBy: { sortOrder: "asc" },
         },
         programmeItems: {
-          where: { status: "PUBLISHED" },
+          where: { visibility: "PUBLISHED", status: { not: "CANCELLED" } },
           orderBy: { sortOrder: "asc" },
         },
         faqs: {
-          where: { status: "PUBLISHED" },
+          where: { visibility: "PUBLISHED" },
           orderBy: { sortOrder: "asc" },
         },
         liveUpdates: {
@@ -47,9 +47,12 @@ export class PublicService {
     const event = await this.prisma.event.findFirst({
       where: { slug, isPublished: true },
       include: {
-        programmeItems: { orderBy: { sortOrder: "asc" } },
-        guests: { orderBy: { sortOrder: "asc" } },
-        faqs: { orderBy: { sortOrder: "asc" } },
+        programmeItems: {
+          where: { visibility: "PUBLISHED", status: { not: "CANCELLED" } },
+          orderBy: { sortOrder: "asc" },
+        },
+        guests: { where: { visibility: "PUBLISHED" }, orderBy: { sortOrder: "asc" } },
+        faqs: { where: { visibility: "PUBLISHED" }, orderBy: { sortOrder: "asc" } },
       },
     });
 

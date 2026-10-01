@@ -1,4 +1,5 @@
 import type { ApiResponse } from "./common";
+import type { RegistrationFormConfig, RegistrationMode } from "./registration";
 
 /** Config-driven event lifecycle — UI adapts without separate pages */
 export const EVENT_STATES = [
@@ -83,6 +84,11 @@ export interface CampaignConfig {
   endsAt: string;
   venue?: CampaignVenue | null;
   registerUrl?: string | null;
+  registrationMode?: RegistrationMode;
+  registrationActive?: boolean;
+  registrationProvider?: string | null;
+  registrationTrackingEnabled?: boolean;
+  registrationForm?: RegistrationFormConfig | null;
   /** Return URL for the official registration provider after success (hub path or absolute). */
   registrationSuccessRedirectUrl?: string | null;
   watchUrl?: string | null;

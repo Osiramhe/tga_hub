@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BrandImage } from "@/components/brand/brand-image";
 
-import { RegistrationFlowPanel } from "@/components/campaign/registration-flow-panel";
+import { RegistrationExperience } from "@/components/campaign/registration-experience";
 import { CampaignPage } from "@/components/stitch/campaign-page";
 import { PageHero } from "@/components/stitch/page-hero";
 import { GA_HERO_POSTER_PATH } from "@/config/stitch-assets";
@@ -37,11 +37,11 @@ export default async function RegisterPage() {
         <PageHero
           eyebrow="Registration"
           title="Register to attend"
-          description={`${config.title} · ${formatEventDateRange(config.startsAt, config.endsAt)} · Hub hand-off to the official registration system.`}
+          description={`Join ${config.title} · ${formatEventDateRange(config.startsAt, config.endsAt)}. Minimum details — no account required.`}
         />
 
-        <section className="px-margin-mobile pb-space-xl md:px-margin mx-auto max-w-[1440px]">
-          <RegistrationFlowPanel config={config} />
+        <section className="px-margin-mobile pb-space-xl md:px-margin mx-auto max-w-xl">
+          <RegistrationExperience config={config} />
         </section>
       </div>
     </CampaignPage>

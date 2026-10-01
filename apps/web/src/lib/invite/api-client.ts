@@ -26,10 +26,19 @@ export async function trackInviteOpenedViaBff(
   inviteId: string,
   metadata?: Record<string, unknown>,
 ): Promise<TrackInviteResponse | null> {
+  const pagePath =
+    typeof window !== "undefined"
+      ? `${window.location.pathname}${window.location.search}`
+      : undefined;
+
   const response = await fetch("/api/invites/open", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ inviteId, metadata }),
+    body: JSON.stringify({
+      inviteId,
+      pagePath,
+      metadata: { ...metadata, pagePath },
+    }),
   });
 
   if (!response.ok) return null;

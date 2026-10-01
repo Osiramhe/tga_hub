@@ -5,6 +5,9 @@ import type { AnalyticsEvent } from "./events";
 const ATTRIBUTION_MAP: Partial<Record<AnalyticsEvent, AttributionEventType>> = {
   hub_view: "visit",
   register_click: "register_click",
+  registration_start: "registration_start",
+  registration_submit: "registration_submit",
+  registration_complete: "registration_complete",
   register_start: "register_click",
   attend_click: "register_click",
   whatsapp_share: "whatsapp_share",

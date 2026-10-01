@@ -10,8 +10,12 @@ export function mergeRegistrationUrl(config: CampaignConfig): CampaignConfig {
 
   const fromEnv = env.NEXT_PUBLIC_REGISTRATION_URL?.trim();
   if (fromEnv) {
-    return { ...config, registerUrl: fromEnv };
+    return {
+      ...config,
+      registerUrl: fromEnv,
+      registrationMode: "EXTERNAL",
+    };
   }
 
-  return { ...config, registerUrl: "/register/official" };
+  return config;
 }

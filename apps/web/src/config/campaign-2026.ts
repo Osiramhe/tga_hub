@@ -1,4 +1,5 @@
 import type { CampaignConfig } from "@gah/types";
+import { DEFAULT_REGISTRATION_FORM_CONFIG } from "@gah/types";
 
 /**
  * Frontend campaign configuration — operator-controlled values will
@@ -14,6 +15,9 @@ export const campaignConfig2026: CampaignConfig = {
   endsAt: "2026-11-22T18:00:00.000Z",
   venue: null,
   registerUrl: null,
+  registrationMode: "HUB",
+  registrationActive: true,
+  registrationForm: DEFAULT_REGISTRATION_FORM_CONFIG,
   registrationSuccessRedirectUrl: "/register/success",
   watchUrl: "/watch",
   streamUrl: null,

@@ -6,7 +6,12 @@ import { useAttribution } from "@/components/attribution";
 import { trackAnalytics } from "@/lib/analytics";
 import { trackInviteOpenedViaBff } from "@/lib/invite/api-client";
 import { parseInviteFromSearchParams } from "@/lib/invite/parse-invite-params";
-import { hasTrackedInviteOpen, markInviteOpened, storeActiveInviteId } from "@/lib/invite/session";
+import {
+  hasTrackedInviteOpen,
+  markInviteOpened,
+  storeActiveInviteId,
+  storeReferralContext,
+} from "@/lib/invite/session";
 
 /**
  * Detects personal invite URLs on landing and tracks invite_opened once per session.
@@ -22,10 +27,17 @@ export function InviteOpenTracker() {
     const inviteParams = parseInviteFromSearchParams(params);
     if (!inviteParams) return;
 
+    storeActiveInviteId(inviteParams.invite_id);
+    storeReferralContext({
+      inviteId: inviteParams.invite_id,
+      referrerId: inviteParams.referrer,
+      campaign: inviteParams.campaign,
+      source: inviteParams.source,
+    });
+
     if (hasTrackedInviteOpen(inviteParams.invite_id)) return;
     trackedRef.current = true;
 
-    storeActiveInviteId(inviteParams.invite_id);
     markInviteOpened(inviteParams.invite_id);
 
     void (async () => {

@@ -5,8 +5,10 @@ import {
   Get,
   Inject,
   Post,
+  Req,
   UseGuards,
 } from "@nestjs/common";
+import type { Request } from "express";
 import type { ApiResponse } from "@gah/types";
 
 import type { AuthUser } from "./auth.types";
@@ -23,13 +25,13 @@ export class AuthController {
   constructor(@Inject(AuthService) private readonly authService: AuthService) {}
 
   @Post("login")
-  async login(@Body() body: LoginDto): Promise<LoginResponse> {
+  async login(@Body() body: LoginDto, @Req() req: Request): Promise<LoginResponse> {
     const parsed = loginSchema.safeParse(body);
     if (!parsed.success) {
       throw new BadRequestException(parsed.error.flatten());
     }
 
-    const data = await this.authService.login(parsed.data);
+    const data = await this.authService.login(parsed.data, req.ip);
     return { success: true, data };
   }
 

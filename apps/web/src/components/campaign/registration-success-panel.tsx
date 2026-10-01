@@ -6,6 +6,7 @@ import { useEffect } from "react";
 
 import { useAttribution } from "@/components/attribution";
 import { HubShareActions } from "@/components/campaign/hub-share-actions";
+import { LiveUpdatesOptIn } from "@/components/campaign/live-updates-opt-in";
 import { ConfettiBurst } from "@/components/invite/confetti";
 import { MaterialIcon } from "@/components/stitch/icon";
 import { trackAnalytics } from "@/lib/analytics";
@@ -23,7 +24,7 @@ export function RegistrationSuccessPanel({ config }: RegistrationSuccessPanelPro
 
   useEffect(() => {
     void trackAnalytics("invite_converted", { surface: "registration_success" });
-    void trackEvent("registration_success", { title: config.title });
+    void trackEvent("registration_complete", { title: config.title, surface: "success_page" });
   }, [config.title, trackEvent]);
 
   const shareTitle = `${config.title} 2026 | ${config.tagline}`;
@@ -37,27 +38,31 @@ export function RegistrationSuccessPanel({ config }: RegistrationSuccessPanelPro
 
         <div className="pt-space-sm text-center">
           <span className="font-label-caps text-label-caps text-secondary uppercase tracking-[0.3em]">
-            Registration success
+            Registration confirmed
           </span>
           <h1 className="font-headline-lg text-headline-lg text-on-surface mt-3">
             You&apos;re registered for General Assembly
           </h1>
           <p className="font-body-md text-body-md text-on-surface-variant mx-auto mt-3 max-w-xl">
-            {config.tagline} · {config.scripture}. This is the start of your convocation journey —
-            stay connected, invite others, and prepare for arrival.
+            Stay connected and get important event information.
           </p>
+        </div>
+
+        <div className="mt-space-lg space-y-space-md">
+          <LiveUpdatesOptIn />
         </div>
 
         <div className="gap-space-md mt-space-lg grid sm:grid-cols-2">
           <Link
             href="/updates"
-            className="font-label-caps text-label-caps bg-primary text-on-primary hover:bg-secondary hover:text-on-secondary flex items-center justify-center gap-2 rounded-xl px-6 py-4 font-bold uppercase tracking-wider transition-colors"
+            className="font-label-caps text-label-caps border-outline-variant text-on-surface hover:bg-surface-container-high flex items-center justify-center gap-2 rounded-xl border px-6 py-4 font-bold uppercase tracking-wider transition-colors sm:col-span-2"
           >
             <MaterialIcon name="campaign" />
-            Get live updates
+            View live updates page
           </Link>
           <Link
             href="/invite"
+            onClick={() => void trackEvent("invite_started", { surface: "registration_success" })}
             className="font-label-caps text-label-caps bg-secondary text-on-secondary hover:bg-secondary-fixed flex items-center justify-center gap-2 rounded-xl px-6 py-4 font-bold uppercase tracking-wider transition-colors"
           >
             <MaterialIcon name="diversity_3" />
@@ -71,7 +76,10 @@ export function RegistrationSuccessPanel({ config }: RegistrationSuccessPanelPro
           </div>
           <Link
             href={directionsHref}
-            onClick={() => void trackEvent("directions", { from: "registration_success" })}
+            onClick={() => {
+              void trackAnalytics("directions_click", { from: "registration_success" });
+              void trackEvent("directions", { from: "registration_success" });
+            }}
             className="font-label-caps text-label-caps border-outline-variant text-on-surface hover:bg-surface-container-high flex items-center justify-center gap-2 rounded-xl border px-6 py-4 font-bold uppercase tracking-wider transition-colors sm:col-span-2"
           >
             <MaterialIcon name="directions" />

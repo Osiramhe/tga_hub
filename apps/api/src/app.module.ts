@@ -7,8 +7,10 @@ import { AttributionModule } from "./attribution/attribution.module";
 import { InvitesModule } from "./invites/invites.module";
 import { PublicModule } from "./public/public.module";
 import { RedisModule } from "./redis/redis.module";
+import { AuditModule } from "./audit/audit.module";
 import { AuthModule } from "./auth/auth.module";
 import { AdminModule } from "./admin/admin.module";
+import { RegistrationsModule } from "./registrations/registrations.module";
 
 @Module({
   imports: [
@@ -18,12 +20,14 @@ import { AdminModule } from "./admin/admin.module";
     }),
     PrismaModule,
     RedisModule,
+    AuditModule,
     HealthModule,
     PublicModule,
     AttributionModule,
     InvitesModule,
     AuthModule,
     AdminModule,
+    RegistrationsModule,
   ],
 })
 export class AppModule {}

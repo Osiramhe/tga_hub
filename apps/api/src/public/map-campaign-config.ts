@@ -6,7 +6,11 @@ import type {
   LiveUpdate,
   LogisticsItem,
   ProgrammeDay,
+  ProgrammeSession,
+  RegistrationFormConfig,
+  RegistrationMode,
 } from "@gah/types";
+import { DEFAULT_REGISTRATION_FORM_CONFIG } from "@gah/types";
 import type {
   Event,
   EventLogistics,
@@ -28,13 +32,40 @@ function parseEventState(value: string): EventState {
   return EVENT_STATES.includes(value as EventState) ? (value as EventState) : "COUNTDOWN";
 }
 
+function parseRegistrationMode(value: string | null | undefined): RegistrationMode {
+  return value === "EXTERNAL" ? "EXTERNAL" : "HUB";
+}
+
+function parseRegistrationFormConfig(raw: unknown): RegistrationFormConfig {
+  if (!raw || typeof raw !== "object") {
+    return DEFAULT_REGISTRATION_FORM_CONFIG;
+  }
+  const cfg = raw as Partial<RegistrationFormConfig>;
+  return {
+    emailEnabled: cfg.emailEnabled ?? DEFAULT_REGISTRATION_FORM_CONFIG.emailEnabled,
+    emailRequired: cfg.emailRequired ?? DEFAULT_REGISTRATION_FORM_CONFIG.emailRequired,
+    cityStateEnabled: cfg.cityStateEnabled ?? DEFAULT_REGISTRATION_FORM_CONFIG.cityStateEnabled,
+    cityStateRequired: cfg.cityStateRequired ?? DEFAULT_REGISTRATION_FORM_CONFIG.cityStateRequired,
+    selfReportedSourceEnabled:
+      cfg.selfReportedSourceEnabled ?? DEFAULT_REGISTRATION_FORM_CONFIG.selfReportedSourceEnabled,
+  };
+}
+
 function mapLiveUpdateKind(type: string): LiveUpdate["kind"] {
   const normalized = type.toLowerCase();
   if (normalized === "urgent") return "urgent";
   if (normalized === "programme") return "programme";
-  if (normalized === "venue") return "venue";
+  if (normalized === "location" || normalized === "venue") return "venue";
   if (normalized === "stream") return "stream";
   return "info";
+}
+
+function mapProgrammeSessionStatus(status: string): ProgrammeSession["status"] {
+  const normalized = status.toUpperCase();
+  if (normalized === "LIVE") return "live";
+  if (normalized === "COMPLETED") return "completed";
+  if (normalized === "UPCOMING") return "upcoming";
+  return "scheduled";
 }
 
 function groupProgrammeByDay(items: ProgrammeItem[]): ProgrammeDay[] {
@@ -65,7 +96,7 @@ function groupProgrammeByDay(items: ProgrammeItem[]): ProgrammeDay[] {
       title: item.title,
       speaker: item.speaker,
       description: item.description,
-      status: "scheduled",
+      status: mapProgrammeSessionStatus(item.status),
     });
 
     byDay.set(dayKey, day);
@@ -148,7 +179,7 @@ export function mapEventToCampaignConfig(
   const liveUpdates: LiveUpdate[] = event.liveUpdates.map((update) => ({
     id: update.id,
     time: (update.publishedAt ?? update.createdAt).toISOString(),
-    message: update.message,
+    message: update.title ? `${update.title}: ${update.message}` : update.message,
     kind: mapLiveUpdateKind(update.type),
   }));
 
@@ -180,6 +211,11 @@ export function mapEventToCampaignConfig(
           directionsUrl: event.directionsUrl,
         },
     registerUrl: event.registerUrl,
+    registrationMode: parseRegistrationMode(event.registrationMode),
+    registrationActive: event.registrationActive,
+    registrationProvider: event.registrationProvider,
+    registrationTrackingEnabled: event.registrationTrackingEnabled,
+    registrationForm: parseRegistrationFormConfig(event.registrationFormConfig),
     registrationSuccessRedirectUrl: event.registrationSuccessRedirectUrl,
     watchUrl: event.watchUrl ?? "/watch",
     streamUrl: event.streamUrl,

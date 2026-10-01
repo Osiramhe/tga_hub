@@ -8,6 +8,7 @@ import {
 import { Reflector } from "@nestjs/core";
 
 import type { AuthUser, RoleCode } from "../auth.types";
+import { userHasAnyRole } from "../rbac";
 import { ROLES_KEY } from "../decorators/roles.decorator";
 
 @Injectable()
@@ -31,8 +32,7 @@ export class RolesGuard implements CanActivate {
       throw new ForbiddenException("Insufficient permissions");
     }
 
-    const allowed = requiredRoles.some((role) => user.roles.includes(role));
-    if (!allowed) {
+    if (!userHasAnyRole(user, requiredRoles)) {
       throw new ForbiddenException("Insufficient permissions");
     }
 

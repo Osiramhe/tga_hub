@@ -15,6 +15,9 @@ export interface CampaignAttribution {
 export const ATTRIBUTION_EVENT_TYPES = [
   "visit",
   "register_click",
+  "registration_start",
+  "registration_submit",
+  "registration_complete",
   "watch_click",
   "directions",
   "whatsapp_share",

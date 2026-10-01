@@ -41,8 +41,11 @@ model Event {
   featuredGuestBio    String?         @db.Text
   featuredGuestImage  String?
   registerUrl         String?
+  registrationMode    String   @default("HUB")
+  registrationActive  Boolean  @default(true)
   registrationProvider String?
   registrationTrackingEnabled Boolean @default(true)
+  registrationFormConfig Json?
   registrationSuccessRedirectUrl String?
   watchUrl            String?
   streamUrl           String?
@@ -60,64 +63,117 @@ model Event {
   faqs                Faq[]
   liveUpdates         LiveUpdate[]
   logistics           EventLogistics?
+  registrations       Registration[]
 
   @@index([eventState])
   @@map("events")
 }
 
+model Registration {
+  id                 String   @id @default(cuid())
+  eventId            String
+  event              Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  fullName           String
+  attendanceMode     String   @default("ONSITE")
+  phone              String
+  phoneNormalized    String
+  inviteCode         String?
+  referrerId         String?
+  email              String?
+  state              String?
+  city               String?
+  selfReportedSource String?
+  visitorId          String?
+  sessionId          String?
+  source             String?
+  channel            String?
+  campaignId         String?
+  mediaPartnerId     String?
+  campaignAssetId    String?
+  utmSource          String?
+  utmMedium          String?
+  utmCampaign        String?
+  utmContent         String?
+  utmTerm            String?
+  status             String   @default("confirmed")
+  registeredAt       DateTime @default(now())
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@unique([eventId, phoneNormalized])
+  @@index([eventId, registeredAt])
+  @@index([eventId, referrerId])
+  @@index([eventId, inviteCode])
+  @@index([utmSource, utmCampaign])
+  @@map("registrations")
+}
+
 model ProgrammeItem {
-  id          String   @id @default(cuid())
-  eventId     String
-  event       Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  startTime   DateTime
-  endTime     DateTime?
-  title       String
-  description String?  @db.Text
-  speaker     String?
-  location    String?
-  status      String   @default("PUBLISHED")
-  sortOrder   Int      @default(0)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id            String   @id @default(cuid())
+  eventId       String
+  event         Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  startTime     DateTime
+  endTime       DateTime?
+  title         String
+  description   String?  @db.Text
+  speaker       String?
+  location      String?
+  status        String   @default("UPCOMING")
+  visibility    String   @default("DRAFT")
+  guestId       String?
+  guest         Guest?   @relation(fields: [guestId], references: [id], onDelete: SetNull)
+  sortOrder     Int      @default(0)
+  createdById   String?
+  updatedById   String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
   @@index([eventId, sortOrder])
   @@index([eventId, status])
+  @@index([eventId, visibility])
   @@map("programme_items")
 }
 
 model Guest {
-  id         String  @id @default(cuid())
-  eventId    String
-  event      Event   @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  name       String
-  title      String?
-  role       String?
-  bio        String? @db.Text
-  imageUrl   String?
-  isFeatured Boolean @default(false)
-  status     String  @default("PUBLISHED")
-  sortOrder  Int     @default(0)
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  id              String          @id @default(cuid())
+  eventId         String
+  event           Event           @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  name            String
+  title           String?
+  role            String?
+  bio             String?         @db.Text
+  imageUrl        String?
+  isFeatured      Boolean         @default(false)
+  status          String          @default("ACTIVE")
+  visibility      String          @default("DRAFT")
+  programmeSlots  ProgrammeItem[]
+  sortOrder       Int             @default(0)
+  createdById     String?
+  updatedById     String?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
 
   @@index([eventId, sortOrder])
-  @@index([eventId, status])
+  @@index([eventId, visibility])
   @@map("guests")
 }
 
 model Faq {
-  id        String @id @default(cuid())
-  eventId   String
-  event     Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  question  String
-  answer    String @db.Text
-  status    String @default("PUBLISHED")
-  sortOrder Int    @default(0)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id          String @id @default(cuid())
+  eventId     String
+  event       Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  question    String
+  answer      String @db.Text
+  status      String @default("ACTIVE")
+  visibility  String @default("DRAFT")
+  sortOrder   Int    @default(0)
+  createdById String?
+  updatedById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   @@index([eventId, sortOrder])
-  @@index([eventId, status])
+  @@index([eventId, visibility])
   @@map("faqs")
 }
 
@@ -137,19 +193,22 @@ model EventLogistics {
 }
 
 model LiveUpdate {
-  id          String    @id @default(cuid())
-  eventId     String
-  event       Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  title       String
-  message     String    @db.Text
-  type        String    @default("GENERAL")
-  priority    Int       @default(0)
-  status      String    @default("DRAFT")
-  publishedAt DateTime?
-  scheduledAt DateTime?
-  expiresAt   DateTime?
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  id            String    @id @default(cuid())
+  eventId       String
+  event         Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  title         String
+  message       String    @db.Text
+  type          String    @default("ANNOUNCEMENT")
+  priority      Int       @default(0)
+  status        String    @default("DRAFT")
+  publishedAt   DateTime?
+  publishedById String?
+  scheduledAt   DateTime?
+  expiresAt     DateTime?
+  createdById   String?
+  updatedById   String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
 
   @@index([eventId, status, publishedAt])
   @@index([createdAt])
@@ -174,6 +233,7 @@ model User {
   passwordHash String
   displayName  String?
   isActive     Boolean    @default(true)
+  lastLoginAt  DateTime?
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
   roles        UserRole[]
@@ -197,10 +257,12 @@ model AuditLog {
   action     String
   resource   String
   resourceId String?
+  status     String   @default("success")
   metadata   Json?
   ipHash     String?
   createdAt  DateTime @default(now())
 
+  @@index([userId, createdAt])
   @@index([action, createdAt])
   @@index([resource, resourceId])
   @@map("audit_logs")

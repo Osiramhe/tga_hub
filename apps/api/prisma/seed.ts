@@ -54,6 +54,18 @@ async function main() {
       process.env.REGISTRATION_URL?.trim() ||
       process.env.GA_REGISTRATION_URL?.trim() ||
       (null as string | null),
+    registrationMode:
+      process.env.REGISTRATION_URL?.trim() || process.env.GA_REGISTRATION_URL?.trim()
+        ? "EXTERNAL"
+        : "HUB",
+    registrationActive: true,
+    registrationFormConfig: {
+      emailEnabled: true,
+      emailRequired: false,
+      cityStateEnabled: true,
+      cityStateRequired: false,
+      selfReportedSourceEnabled: true,
+    },
     registrationProvider: null as string | null,
     registrationTrackingEnabled: true,
     registrationSuccessRedirectUrl: "/register/success",
@@ -150,7 +162,7 @@ async function main() {
       title: "Welcome",
       message:
         "The General Assembly Hub is live. Programme and venue details will be updated here.",
-      type: "GENERAL",
+      type: "ANNOUNCEMENT",
       priority: 0,
       status: "PUBLISHED",
       publishedAt: new Date(),

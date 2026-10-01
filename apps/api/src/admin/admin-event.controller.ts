@@ -6,8 +6,10 @@ import {
   Inject,
   Param,
   Put,
+  Req,
   UseGuards,
 } from "@nestjs/common";
+import type { Request } from "express";
 import type { CampaignApiResponse } from "@gah/types";
 
 import type { AuthUser } from "../auth/auth.types";
@@ -37,6 +39,7 @@ export class AdminEventController {
     @Param("slug") slug: string,
     @Body() body: UpdateEventDto,
     @CurrentUser() user: AuthUser | undefined,
+    @Req() req: Request,
   ): Promise<CampaignApiResponse> {
     const parsed = updateEventSchema.safeParse(body);
     if (!parsed.success) {
@@ -47,7 +50,7 @@ export class AdminEventController {
       throw new BadRequestException("Authenticated user required");
     }
 
-    const data = await this.adminEventService.updateEvent(slug, parsed.data, user);
+    const data = await this.adminEventService.updateEvent(slug, parsed.data, user, req.ip);
     return { success: true, data };
   }
 }

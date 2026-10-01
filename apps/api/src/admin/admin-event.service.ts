@@ -1,14 +1,20 @@
 import { Inject, Injectable, NotFoundException } from "@nestjs/common";
 import type { CampaignConfig } from "@gah/types";
 
+import { AuditService } from "../audit/audit.service";
 import { mapEventToCampaignConfig } from "../public/map-campaign-config";
 import { PrismaService } from "../prisma/prisma.service";
+import { RealtimeService } from "../realtime/realtime.service";
 
 import type { UpdateEventDto } from "./dto/update-event.dto";
 
 @Injectable()
 export class AdminEventService {
-  constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
+  constructor(
+    @Inject(PrismaService) private readonly prisma: PrismaService,
+    @Inject(AuditService) private readonly audit: AuditService,
+    @Inject(RealtimeService) private readonly realtime: RealtimeService,
+  ) {}
 
   async getEvent(slug: string): Promise<CampaignConfig> {
     const event = await this.loadEvent(slug);
@@ -36,6 +42,12 @@ export class AdminEventService {
           tagline: dto.tagline,
           scripture: dto.scripture,
           registerUrl: dto.registerUrl,
+          registrationMode: dto.registrationMode,
+          registrationActive: dto.registrationActive,
+          registrationProvider: dto.registrationProvider,
+          registrationTrackingEnabled: dto.registrationTrackingEnabled,
+          registrationSuccessRedirectUrl: dto.registrationSuccessRedirectUrl,
+          registrationFormConfig: dto.registrationFormConfig ?? undefined,
           watchUrl: dto.watchUrl,
           streamUrl: dto.streamUrl,
           watchTitle: dto.watchTitle,
@@ -44,18 +56,25 @@ export class AdminEventService {
           whyBody: dto.whyBody ?? undefined,
         },
       });
-
-      await tx.auditLog.create({
-        data: {
-          userId: actor.id,
-          action: dto.eventState ? "EVENT_STATE_CHANGED" : "EVENT_UPDATED",
-          resource: "event",
-          resourceId: existing.id,
-          metadata: dto,
-          ipHash: ipHash ?? null,
-        },
-      });
     });
+
+    await this.audit.write({
+      userId: actor.id,
+      action: dto.eventState ? "EVENT_STATE_CHANGED" : "EVENT_UPDATED",
+      resource: "event",
+      resourceId: existing.id,
+      metadata: dto as Record<string, unknown>,
+      ip: ipHash ?? undefined,
+    });
+
+    if (dto.eventState && dto.eventState !== existing.eventState) {
+      await this.realtime.publish({
+        type: "event_state_changed",
+        eventSlug: slug,
+        timestamp: new Date().toISOString(),
+        payload: { from: existing.eventState, to: dto.eventState },
+      });
+    }
 
     const event = await this.loadEvent(slug);
     return mapEventToCampaignConfig(event);

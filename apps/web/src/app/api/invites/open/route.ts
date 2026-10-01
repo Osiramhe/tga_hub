@@ -8,6 +8,7 @@ export async function POST(request: Request) {
   try {
     const body = (await request.json()) as {
       inviteId: string;
+      pagePath?: string;
       metadata?: Record<string, unknown>;
     };
 
@@ -16,7 +17,7 @@ export async function POST(request: Request) {
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
         inviteId: body.inviteId,
-        pagePath: request.headers.get("referer") ?? undefined,
+        pagePath: body.pagePath ?? request.headers.get("referer") ?? undefined,
         metadata: body.metadata,
       }),
     });
