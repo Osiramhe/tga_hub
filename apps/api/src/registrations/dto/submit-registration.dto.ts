@@ -7,6 +7,7 @@ export const submitRegistrationSchema = z.object({
   attendanceMode: z.enum(ATTENDANCE_MODES),
   inviteCode: z.string().trim().min(1).max(32).optional().nullable(),
   referrerId: z.string().trim().min(1).max(120).optional().nullable(),
+  trackingLinkId: z.string().trim().min(1).max(64).optional().nullable(),
   phoneCountryCode: z.string().trim().min(1).max(8),
   phoneNational: z.string().trim().min(7).max(20),
   email: z.string().email().max(254).optional().nullable(),

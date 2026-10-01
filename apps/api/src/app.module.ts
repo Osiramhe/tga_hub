@@ -11,6 +11,7 @@ import { AuditModule } from "./audit/audit.module";
 import { AuthModule } from "./auth/auth.module";
 import { AdminModule } from "./admin/admin.module";
 import { RegistrationsModule } from "./registrations/registrations.module";
+import { TrackingModule } from "./tracking/tracking.module";
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { RegistrationsModule } from "./registrations/registrations.module";
     AuthModule,
     AdminModule,
     RegistrationsModule,
+    TrackingModule,
   ],
 })
 export class AppModule {}

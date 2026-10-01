@@ -20,6 +20,8 @@ import { AdminLogisticsController } from "./admin-logistics.controller";
 import { AdminLogisticsService } from "./admin-logistics.service";
 import { AdminLiveUpdatesController } from "./admin-live-updates.controller";
 import { AdminLiveUpdatesService } from "./admin-live-updates.service";
+import { AdminMarketingController } from "./admin-marketing.controller";
+import { AdminMarketingService } from "./admin-marketing.service";
 
 @Module({
   imports: [AuthModule, RealtimeModule],
@@ -33,6 +35,7 @@ import { AdminLiveUpdatesService } from "./admin-live-updates.service";
     AdminGuestsController,
     AdminLogisticsController,
     AdminLiveUpdatesController,
+    AdminMarketingController,
   ],
   providers: [
     AdminEventService,
@@ -43,6 +46,7 @@ import { AdminLiveUpdatesService } from "./admin-live-updates.service";
     AdminGuestsService,
     AdminLogisticsService,
     AdminLiveUpdatesService,
+    AdminMarketingService,
   ],
 })
 export class AdminModule {}

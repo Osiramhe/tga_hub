@@ -109,9 +109,10 @@ export function HubRegistrationForm({ config }: HubRegistrationFormProps) {
       utmCampaign: attribution?.utmCampaign ?? null,
       utmContent: attribution?.utmContent ?? null,
       utmTerm: attribution?.utmTerm ?? null,
+      trackingLinkId: attribution?.trackingLinkId ?? null,
       campaignId: attribution?.campaignId ?? null,
-      mediaPartnerId: attribution?.campaignId ?? null,
-      campaignAssetId: attribution?.utmContent ?? null,
+      mediaPartnerId: attribution?.mediaPartnerId ?? null,
+      campaignAssetId: attribution?.campaignAssetId ?? null,
       channel: attribution?.utmMedium ?? null,
       source: attribution?.utmSource ?? null,
     };

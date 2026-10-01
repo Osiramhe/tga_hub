@@ -169,6 +169,87 @@ async function main() {
     },
   });
 
+  const instagramSource = await prisma.campaignSource.upsert({
+    where: { code: "instagram" },
+    update: { name: "Koinonia Instagram", status: "ACTIVE", sortOrder: 10 },
+    create: {
+      code: "instagram",
+      name: "Koinonia Instagram",
+      description: "Official Instagram presence",
+      status: "ACTIVE",
+      sortOrder: 10,
+    },
+  });
+
+  const socialChannel = await prisma.campaignChannel.upsert({
+    where: { code: "social" },
+    update: { name: "Social", status: "ACTIVE", sortOrder: 10 },
+    create: {
+      code: "social",
+      name: "Social",
+      description: "Social networks",
+      status: "ACTIVE",
+      sortOrder: 10,
+    },
+  });
+
+  const gaCampaign = await prisma.marketingCampaign.upsert({
+    where: { slug: "general-assembly-2026" },
+    update: {
+      name: "General Assembly 2026",
+      status: "ACTIVE",
+      eventId: event.id,
+      startsAt,
+      endsAt,
+    },
+    create: {
+      slug: "general-assembly-2026",
+      name: "General Assembly 2026",
+      description: "Primary GA 2026 marketing campaign",
+      status: "ACTIVE",
+      eventId: event.id,
+      startsAt,
+      endsAt,
+    },
+  });
+
+  const seedLink = await prisma.trackingLink.upsert({
+    where: { slug: "ga-instagram-001" },
+    update: {
+      status: "ACTIVE",
+      destinationUrl: "/register",
+      marketingCampaignId: gaCampaign.id,
+      sourceId: instagramSource.id,
+      channelId: socialChannel.id,
+    },
+    create: {
+      slug: "ga-instagram-001",
+      marketingCampaignId: gaCampaign.id,
+      sourceId: instagramSource.id,
+      channelId: socialChannel.id,
+      destinationUrl: "/register",
+      status: "ACTIVE",
+      utmSource: "instagram",
+      utmMedium: "social",
+      utmCampaign: "general-assembly-2026",
+    },
+  });
+
+  const existingSampleQr = await prisma.qrCode.findFirst({
+    where: { trackingLinkId: seedLink.id, name: "GA Instagram sample QR" },
+  });
+  if (!existingSampleQr) {
+    await prisma.qrCode.create({
+      data: {
+        name: "GA Instagram sample QR",
+        trackingLinkId: seedLink.id,
+        status: "ACTIVE",
+      },
+    });
+  }
+
+  console.log("   Marketing seed: /go/ga-instagram-001 → /register");
+
   const roles = [
     {
       code: "DASHBOARD_VIEWER",

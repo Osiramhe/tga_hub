@@ -7,6 +7,11 @@ export class CaptureSessionDto {
   utmTerm?: string;
   campaignId?: string;
   qrId?: string;
+  trackingLinkId?: string;
+  sourceId?: string;
+  channelId?: string;
+  mediaPartnerId?: string;
+  campaignAssetId?: string;
   landingPath?: string;
   userAgent?: string;
 }

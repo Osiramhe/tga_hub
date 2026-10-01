@@ -48,6 +48,7 @@ export interface SubmitRegistrationInput {
   phoneNational: string;
   inviteCode?: string | null;
   referrerId?: string | null;
+  trackingLinkId?: string | null;
   email?: string | null;
   state?: string | null;
   city?: string | null;

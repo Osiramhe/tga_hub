@@ -17,6 +17,27 @@ export const ADMIN_NAV: AdminNavItem[] = [
     ready: true,
   },
   {
+    href: "/admin/intelligence/campaigns",
+    label: "Campaigns",
+    section: "intelligence",
+    minRole: "DASHBOARD_VIEWER",
+    ready: true,
+  },
+  {
+    href: "/admin/intelligence/links",
+    label: "Tracking Links",
+    section: "intelligence",
+    minRole: "DASHBOARD_VIEWER",
+    ready: true,
+  },
+  {
+    href: "/admin/intelligence/qr",
+    label: "QR Codes",
+    section: "intelligence",
+    minRole: "DASHBOARD_VIEWER",
+    ready: true,
+  },
+  {
     href: "/admin/intelligence/traffic",
     label: "Traffic",
     section: "intelligence",

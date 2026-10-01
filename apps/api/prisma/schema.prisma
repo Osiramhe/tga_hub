@@ -64,9 +64,165 @@ model Event {
   liveUpdates         LiveUpdate[]
   logistics           EventLogistics?
   registrations       Registration[]
+  marketingCampaigns  MarketingCampaign[]
 
   @@index([eventState])
   @@map("events")
+}
+
+model MarketingCampaign {
+  id            String          @id @default(cuid())
+  eventId       String?
+  event         Event?          @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  slug          String          @unique
+  name          String
+  description   String?         @db.Text
+  status        String          @default("DRAFT")
+  startsAt      DateTime?
+  endsAt        DateTime?
+  createdById   String?
+  updatedById   String?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  assets        CampaignAsset[]
+  trackingLinks TrackingLink[]
+
+  @@index([status])
+  @@map("marketing_campaigns")
+}
+
+model CampaignSource {
+  id            String         @id @default(cuid())
+  code          String         @unique
+  name          String
+  description   String?
+  status        String         @default("ACTIVE")
+  sortOrder     Int            @default(0)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  trackingLinks TrackingLink[]
+  assets        CampaignAsset[]
+
+  @@map("campaign_sources")
+}
+
+model CampaignChannel {
+  id            String         @id @default(cuid())
+  code          String         @unique
+  name          String
+  description   String?
+  status        String         @default("ACTIVE")
+  sortOrder     Int            @default(0)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  trackingLinks TrackingLink[]
+  assets        CampaignAsset[]
+
+  @@map("campaign_channels")
+}
+
+model MediaPartner {
+  id            String         @id @default(cuid())
+  name          String
+  description   String?        @db.Text
+  contactEmail  String?
+  contactPhone  String?
+  status        String         @default("ACTIVE")
+  createdById   String?
+  updatedById   String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  trackingLinks TrackingLink[]
+  assets        CampaignAsset[]
+
+  @@index([status])
+  @@map("media_partners")
+}
+
+model CampaignAsset {
+  id                  String            @id @default(cuid())
+  marketingCampaignId String
+  marketingCampaign   MarketingCampaign @relation(fields: [marketingCampaignId], references: [id], onDelete: Cascade)
+  sourceId            String?
+  source              CampaignSource?   @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  channelId           String?
+  channel             CampaignChannel?  @relation(fields: [channelId], references: [id], onDelete: SetNull)
+  mediaPartnerId      String?
+  mediaPartner        MediaPartner?     @relation(fields: [mediaPartnerId], references: [id], onDelete: SetNull)
+  name                String
+  assetType           String
+  destinationUrl      String?           @db.Text
+  status              String            @default("DRAFT")
+  startsAt            DateTime?
+  endsAt              DateTime?
+  createdById         String?
+  updatedById         String?
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  trackingLinks       TrackingLink[]
+
+  @@index([marketingCampaignId])
+  @@map("campaign_assets")
+}
+
+model TrackingLink {
+  id                  String            @id @default(cuid())
+  slug                String            @unique
+  marketingCampaignId String
+  marketingCampaign   MarketingCampaign @relation(fields: [marketingCampaignId], references: [id], onDelete: Cascade)
+  sourceId            String?
+  source              CampaignSource?   @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  channelId           String?
+  channel             CampaignChannel?  @relation(fields: [channelId], references: [id], onDelete: SetNull)
+  mediaPartnerId      String?
+  mediaPartner        MediaPartner?     @relation(fields: [mediaPartnerId], references: [id], onDelete: SetNull)
+  campaignAssetId     String?
+  campaignAsset       CampaignAsset?    @relation(fields: [campaignAssetId], references: [id], onDelete: SetNull)
+  destinationUrl      String            @db.Text
+  status              String            @default("ACTIVE")
+  visitCount          Int               @default(0)
+  utmSource           String?
+  utmMedium           String?
+  utmCampaign         String?
+  utmContent          String?
+  createdById         String?
+  updatedById         String?
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  visits              TrackingLinkVisit[]
+  qrCodes             QrCode[]
+
+  @@index([marketingCampaignId, status])
+  @@map("tracking_links")
+}
+
+model TrackingLinkVisit {
+  id             String       @id @default(cuid())
+  trackingLinkId String
+  trackingLink   TrackingLink @relation(fields: [trackingLinkId], references: [id], onDelete: Cascade)
+  sessionToken   String?
+  ipHash         String?
+  createdAt      DateTime     @default(now())
+
+  @@index([trackingLinkId])
+  @@index([sessionToken])
+  @@map("tracking_link_visits")
+}
+
+model QrCode {
+  id             String       @id @default(cuid())
+  name           String
+  trackingLinkId String
+  trackingLink   TrackingLink @relation(fields: [trackingLinkId], references: [id], onDelete: Cascade)
+  status         String       @default("ACTIVE")
+  scanCount      Int          @default(0)
+  createdById    String?
+  updatedById    String?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([trackingLinkId])
+  @@map("qr_codes")
 }
 
 model Registration {
@@ -90,6 +246,7 @@ model Registration {
   campaignId         String?
   mediaPartnerId     String?
   campaignAssetId    String?
+  trackingLinkId     String?
   utmSource          String?
   utmMedium          String?
   utmCampaign        String?
@@ -104,6 +261,7 @@ model Registration {
   @@index([eventId, registeredAt])
   @@index([eventId, referrerId])
   @@index([eventId, inviteCode])
+  @@index([trackingLinkId])
   @@index([utmSource, utmCampaign])
   @@map("registrations")
 }
@@ -276,8 +434,13 @@ model AttributionSession {
   utmCampaign String?
   utmContent  String?
   utmTerm     String?
-  campaignId  String?
-  qrId        String?
+  campaignId       String?
+  qrId             String?
+  trackingLinkId   String?
+  sourceId         String?
+  channelId        String?
+  mediaPartnerId   String?
+  campaignAssetId  String?
   landingPath String?
   userAgent   String?            @db.Text
   expiresAt   DateTime

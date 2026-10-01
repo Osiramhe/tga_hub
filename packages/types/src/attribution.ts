@@ -8,6 +8,11 @@ export interface CampaignAttribution {
   utmTerm: string | null;
   campaignId: string | null;
   qrId: string | null;
+  trackingLinkId: string | null;
+  sourceId: string | null;
+  channelId: string | null;
+  mediaPartnerId: string | null;
+  campaignAssetId: string | null;
   capturedAt: string;
   expiresAt: string;
 }
@@ -29,6 +34,7 @@ export const ATTRIBUTION_EVENT_TYPES = [
   "invite_opened",
   "invite_converted",
   "registration_success",
+  "trackable_link_open",
 ] as const;
 
 export type AttributionEventType = (typeof ATTRIBUTION_EVENT_TYPES)[number];
@@ -41,6 +47,11 @@ export interface CaptureAttributionInput {
   utmTerm?: string | null;
   campaignId?: string | null;
   qrId?: string | null;
+  trackingLinkId?: string | null;
+  sourceId?: string | null;
+  channelId?: string | null;
+  mediaPartnerId?: string | null;
+  campaignAssetId?: string | null;
   landingPath?: string | null;
   userAgent?: string | null;
 }

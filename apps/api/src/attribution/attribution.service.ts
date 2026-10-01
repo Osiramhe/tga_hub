@@ -1,5 +1,5 @@
 import { Inject, Injectable, NotFoundException, UnauthorizedException } from "@nestjs/common";
-import type { AttributionEventType, CampaignAttribution } from "@gah/types";
+import type { CampaignAttribution } from "@gah/types";
 import { type Prisma } from "@prisma/client";
 import { randomBytes } from "node:crypto";
 
@@ -32,6 +32,11 @@ export class AttributionService {
     utmTerm: string | null;
     campaignId: string | null;
     qrId: string | null;
+    trackingLinkId?: string | null;
+    sourceId?: string | null;
+    channelId?: string | null;
+    mediaPartnerId?: string | null;
+    campaignAssetId?: string | null;
     createdAt: Date;
     expiresAt: Date;
   }): CampaignAttribution {
@@ -44,9 +49,65 @@ export class AttributionService {
       utmTerm: session.utmTerm,
       campaignId: session.campaignId,
       qrId: session.qrId,
+      trackingLinkId: session.trackingLinkId ?? null,
+      sourceId: session.sourceId ?? null,
+      channelId: session.channelId ?? null,
+      mediaPartnerId: session.mediaPartnerId ?? null,
+      campaignAssetId: session.campaignAssetId ?? null,
       capturedAt: session.createdAt.toISOString(),
       expiresAt: session.expiresAt.toISOString(),
     };
+  }
+
+  private hasStrongAttribution(session: {
+    utmSource: string | null;
+    campaignId: string | null;
+    qrId: string | null;
+    trackingLinkId: string | null;
+  }): boolean {
+    return Boolean(
+      session.trackingLinkId || session.campaignId || session.utmSource || session.qrId,
+    );
+  }
+
+  private attributionPatchFromDto(dto: CaptureSessionDto): Partial<{
+    utmSource: string | null;
+    utmMedium: string | null;
+    utmCampaign: string | null;
+    utmContent: string | null;
+    utmTerm: string | null;
+    campaignId: string | null;
+    qrId: string | null;
+    trackingLinkId: string | null;
+    sourceId: string | null;
+    channelId: string | null;
+    mediaPartnerId: string | null;
+    campaignAssetId: string | null;
+  }> {
+    return {
+      utmSource: dto.utmSource ?? null,
+      utmMedium: dto.utmMedium ?? null,
+      utmCampaign: dto.utmCampaign ?? null,
+      utmContent: dto.utmContent ?? null,
+      utmTerm: dto.utmTerm ?? null,
+      campaignId: dto.campaignId ?? null,
+      qrId: dto.qrId ?? null,
+      trackingLinkId: dto.trackingLinkId ?? null,
+      sourceId: dto.sourceId ?? null,
+      channelId: dto.channelId ?? null,
+      mediaPartnerId: dto.mediaPartnerId ?? null,
+      campaignAssetId: dto.campaignAssetId ?? null,
+    };
+  }
+
+  async captureFromTrackingLink(
+    dto: CaptureSessionDto & { marketingCampaignId: string },
+  ): Promise<CampaignAttribution> {
+    const captureDto: CaptureSessionDto = {
+      ...dto,
+      campaignId: dto.marketingCampaignId,
+    };
+    return this.captureSession(captureDto);
   }
 
   private hasAttributionParams(dto: CaptureSessionDto): boolean {
@@ -57,7 +118,12 @@ export class AttributionService {
       dto.utmContent ||
       dto.utmTerm ||
       dto.campaignId ||
-      dto.qrId,
+      dto.qrId ||
+      dto.trackingLinkId ||
+      dto.sourceId ||
+      dto.channelId ||
+      dto.mediaPartnerId ||
+      dto.campaignAssetId,
     );
   }
 
@@ -71,7 +137,8 @@ export class AttributionService {
       });
 
       if (existing && existing.expiresAt > now) {
-        const firstTouchEmpty = !existing.utmSource && !existing.campaignId && !existing.qrId;
+        const applyAttribution =
+          this.hasAttributionParams(dto) && !this.hasStrongAttribution(existing);
 
         const updated = await this.prisma.attributionSession.update({
           where: { id: existing.id },
@@ -80,17 +147,7 @@ export class AttributionService {
             expiresAt,
             landingPath: dto.landingPath ?? existing.landingPath,
             userAgent: dto.userAgent ?? existing.userAgent,
-            ...(this.hasAttributionParams(dto) && firstTouchEmpty
-              ? {
-                  utmSource: dto.utmSource ?? null,
-                  utmMedium: dto.utmMedium ?? null,
-                  utmCampaign: dto.utmCampaign ?? null,
-                  utmContent: dto.utmContent ?? null,
-                  utmTerm: dto.utmTerm ?? null,
-                  campaignId: dto.campaignId ?? null,
-                  qrId: dto.qrId ?? null,
-                }
-              : {}),
+            ...(applyAttribution ? this.attributionPatchFromDto(dto) : {}),
           },
         });
 
@@ -101,13 +158,7 @@ export class AttributionService {
     const created = await this.prisma.attributionSession.create({
       data: {
         sessionToken: dto.sessionToken ?? this.generateToken(),
-        utmSource: dto.utmSource ?? null,
-        utmMedium: dto.utmMedium ?? null,
-        utmCampaign: dto.utmCampaign ?? null,
-        utmContent: dto.utmContent ?? null,
-        utmTerm: dto.utmTerm ?? null,
-        campaignId: dto.campaignId ?? null,
-        qrId: dto.qrId ?? null,
+        ...this.attributionPatchFromDto(dto),
         landingPath: dto.landingPath ?? null,
         userAgent: dto.userAgent ?? null,
         expiresAt,

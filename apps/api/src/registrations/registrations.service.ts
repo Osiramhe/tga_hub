@@ -66,6 +66,7 @@ export class RegistrationsService {
 
     const inviteCode = dto.inviteCode?.trim() || null;
     const referrerId = dto.referrerId?.trim() || null;
+    const trackingLinkId = dto.trackingLinkId?.trim() || null;
 
     const created = await this.prisma.registration.create({
       data: {
@@ -74,6 +75,7 @@ export class RegistrationsService {
         attendanceMode: dto.attendanceMode,
         inviteCode,
         referrerId,
+        trackingLinkId,
         phone: displayPhone,
         phoneNormalized,
         email: dto.email?.trim() || null,
