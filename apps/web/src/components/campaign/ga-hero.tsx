@@ -1,141 +1,136 @@
 "use client";
 
 import type { CampaignConfig } from "@gah/types";
+import Image from "next/image";
 import Link from "next/link";
 
 import { useAttribution } from "@/components/attribution";
+import { RegisterAction } from "@/components/campaign/register-actions";
+import { CountdownGrid } from "@/components/stitch/countdown-grid";
 import { MaterialIcon } from "@/components/stitch/icon";
+import { GA_HERO_POSTER_PATH } from "@/config/stitch-assets";
 import type { EventStateContext } from "@/lib/campaign/event-state";
-import { formatEventDateRange } from "@/lib/format";
+import { hasExternalRegistration, resolveRegisterHref } from "@/lib/campaign/resolve-register-href";
+import {
+  formatEventDateRange,
+  formatHeroDaySpan,
+  formatHeroMonthYear,
+  formatVenueLine,
+} from "@/lib/format";
 
 interface GAHeroProps {
   config: CampaignConfig;
   stateContext: EventStateContext;
 }
 
-const ctaClass =
-  "w-full sm:w-auto px-8 py-3.5 rounded-lg bg-gradient-to-r from-primary via-primary-fixed to-primary-container text-on-primary font-label-md text-label-md uppercase tracking-[0.08em] font-bold shadow-lg hover:brightness-110 active:scale-95 transition-all text-center flex items-center justify-center gap-2";
-
 export function GAHero({ config, stateContext }: GAHeroProps) {
   const { withAttribution, trackEvent } = useAttribution();
-  const registerHref = withAttribution(config.registerUrl ?? "#register");
+  const registerHref = resolveRegisterHref(config);
+  const registerExternal = hasExternalRegistration(config);
   const watchHref = withAttribution(config.streamUrl ?? config.watchUrl ?? "/watch");
+  const venueLine = config.venue ? formatVenueLine(config.venue) : null;
+  const cityLine = config.venue?.city ?? "Details forthcoming";
 
   return (
-    <div className="relative w-full overflow-hidden">
-      <div className="from-primary/10 via-primary-container/5 pointer-events-none absolute left-1/2 top-0 -z-10 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-gradient-to-b to-transparent blur-3xl" />
-      <div className="bg-secondary-container/10 pointer-events-none absolute right-10 top-48 -z-10 h-96 w-96 rounded-full blur-3xl" />
+    <section className="relative w-full overflow-hidden bg-[#1a1208] text-white">
+      <div className="absolute inset-0 bg-gradient-to-br from-[#1a1208] via-[#0d0c0a] to-[#1a1208]" />
 
-      <section
-        className="px-gutter-sm lg:px-gutter-lg relative mx-auto flex w-full max-w-7xl flex-col items-center pb-16 pt-4 text-center lg:pb-24"
-        aria-labelledby="hero-theme"
-      >
-        <div className="bg-surface-container-high mb-8 inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 shadow-md">
-          <MaterialIcon name="workspace_premium" className="text-primary text-base" filled />
-          <span className="font-label-caps text-label-caps text-primary uppercase tracking-[0.2em]">
-            Koinonia Global Presents
-          </span>
-          <span className="bg-outline h-1 w-1 rounded-full" />
-          <span className="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">
-            Global Convocation
-          </span>
-        </div>
+      <div className="px-margin-mobile py-space-lg md:px-margin relative z-10 mx-auto w-full max-w-[1440px] lg:py-16">
+        <div className="gap-space-lg lg:gap-gutter grid min-h-[520px] grid-cols-1 items-center lg:grid-cols-12">
+          <div className="space-y-space-md flex flex-col justify-center lg:col-span-6 xl:col-span-5">
+            <div className="border-secondary/40 bg-secondary/20 inline-flex items-center gap-2 self-start rounded-full border px-3.5 py-1.5 backdrop-blur-md">
+              <span className="bg-secondary h-2 w-2 animate-pulse rounded-full" />
+              <span className="font-label-caps text-label-caps text-secondary-fixed font-bold uppercase tracking-widest">
+                Koinonia Global Presents
+              </span>
+            </div>
 
-        <p className="font-label-caps text-label-caps text-outline mb-2 uppercase tracking-[0.3em]">
-          The Apostolic &amp; Prophetic Gathering of the Saints
-        </p>
-        <h2 className="font-headline-sm text-headline-sm text-on-surface-variant mb-3 uppercase tracking-widest">
-          {config.title} 2026
-        </h2>
+            <div className="flex flex-col space-y-1">
+              <span className="font-mono-telemetry text-mono-telemetry text-secondary font-semibold uppercase tracking-[0.25em]">
+                {config.tagline}
+              </span>
+              <span className="select-none text-[72px] font-extrabold leading-none tracking-tighter text-white sm:text-[96px]">
+                {formatHeroDaySpan(config.startsAt, config.endsAt)}
+              </span>
+              <div className="gap-space-sm flex items-center pt-1">
+                <span className="font-headline-sm text-headline-sm font-bold uppercase tracking-wider text-white">
+                  {formatHeroMonthYear(config.startsAt)}
+                </span>
+                <span className="bg-secondary h-1.5 w-1.5 rounded-full" />
+                <span className="font-label-caps text-label-caps text-surface-variant uppercase tracking-widest">
+                  {cityLine.toUpperCase()}
+                </span>
+              </div>
+            </div>
 
-        <h1
-          id="hero-theme"
-          className="font-display-xl text-display-xl from-primary via-primary-fixed to-primary-container mb-6 max-w-5xl bg-gradient-to-r bg-clip-text uppercase tracking-tight text-transparent drop-shadow-sm lg:text-[5rem] lg:leading-[5.25rem]"
-        >
-          {config.tagline}
-        </h1>
+            {stateContext.showCountdown && (
+              <div className="pt-space-sm">
+                <span className="font-label-caps text-secondary mb-2 block text-[11px] font-semibold uppercase tracking-widest">
+                  Countdown to convocation
+                </span>
+                <CountdownGrid targetDate={config.startsAt} variant="hero" />
+              </div>
+            )}
 
-        <div className="mb-8 max-w-3xl px-4">
-          <p className="font-headline-sm text-headline-sm text-on-surface/90 font-normal italic leading-relaxed">
-            &ldquo;Nay, in all these things we are more than conquerors through him that loved
-            us.&rdquo;
-          </p>
-          <span className="font-label-caps text-label-caps text-primary mt-2 block uppercase tracking-[0.25em]">
-            {config.scripture} • Authorized King James Citation
-          </span>
-        </div>
-
-        <div className="bg-surface-container mb-6 flex max-w-3xl flex-wrap items-center justify-center gap-2 rounded-full px-5 py-2.5 shadow-md sm:gap-4">
-          <div className="text-on-surface flex items-center gap-2">
-            <MaterialIcon name="calendar_month" className="text-primary text-lg" />
-            <time
-              dateTime={config.startsAt}
-              className="font-label-md text-label-md font-semibold tracking-wide"
-            >
-              {formatEventDateRange(config.startsAt, config.endsAt)}
-            </time>
-          </div>
-          <span className="text-outline hidden sm:inline">•</span>
-          <div className="text-on-surface-variant flex items-center gap-2">
-            <MaterialIcon name="pin_drop" className="text-outline text-lg" />
-            <span className="font-label-md text-label-md">
-              [Venue to be Confirmed], Abuja &amp; Worldwide
-            </span>
-          </div>
-        </div>
-
-        {config.featuredMinister && (
-          <div className="bg-surface-container-low mb-10 flex items-center gap-3 rounded-lg px-4 py-2 shadow-sm">
-            <span className="bg-primary h-2 w-2 animate-pulse rounded-full" />
-            <p className="font-body-sm text-body-sm text-on-surface">
-              <span className="text-primary font-semibold">Key Minister:</span>{" "}
-              {config.featuredMinister.name} &amp; Anointed Global Ministers
+            <p className="font-mono-telemetry text-mono-telemetry text-surface-variant/90">
+              {config.scripture}
             </p>
-          </div>
-        )}
 
-        <div className="mb-8 flex w-full max-w-xl flex-col items-center justify-center gap-3.5 sm:flex-row">
-          {stateContext.showRegister && (
-            <Link
-              href={registerHref}
-              onClick={() => void trackEvent("register_click")}
-              className={ctaClass}
-            >
-              <MaterialIcon name="badge" className="text-lg" />
-              Register to Attend
-            </Link>
-          )}
-          {stateContext.showWatchDominant ? (
-            <Link
-              href={watchHref}
-              onClick={() => void trackEvent("watch_click")}
-              className={ctaClass}
-            >
-              <MaterialIcon name="play_circle" className="text-lg" />
-              Watch Now
-            </Link>
-          ) : (
-            <>
+            <div className="gap-space-md pt-space-sm flex flex-col sm:flex-row sm:items-center">
+              {stateContext.showWatchDominant ? (
+                <Link
+                  href={watchHref}
+                  onClick={() => void trackEvent("watch_click")}
+                  className="font-label-caps text-label-caps h-13 bg-secondary px-space-xl text-on-secondary hover:bg-secondary-fixed inline-flex items-center justify-center rounded-lg font-bold uppercase tracking-wider shadow-lg"
+                >
+                  Watch Now →
+                </Link>
+              ) : stateContext.showRegister ? (
+                <RegisterAction
+                  href={registerHref}
+                  external={registerExternal}
+                  className="font-label-caps text-label-caps h-13 bg-secondary px-space-xl text-on-secondary hover:bg-secondary-fixed inline-flex items-center justify-center rounded-lg font-bold uppercase tracking-wider shadow-lg"
+                >
+                  Register to Attend →
+                </RegisterAction>
+              ) : null}
               <Link
-                href="#invite"
-                onClick={() => void trackEvent("register_click", { action: "invite" })}
-                className="bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md flex w-full items-center justify-center gap-2 rounded-lg px-6 py-3.5 text-center font-semibold uppercase tracking-wider shadow-sm transition-all sm:w-auto"
+                href="/programme"
+                className="font-label-caps text-label-caps h-13 px-space-lg inline-flex items-center justify-center rounded-lg border border-white/15 bg-white/10 uppercase tracking-wider backdrop-blur-md hover:bg-white/20"
               >
-                <MaterialIcon name="outgoing_mail" className="text-tertiary text-lg" />
-                Invite Someone
+                Explore Schedule ↓
               </Link>
-              <Link
-                href={watchHref}
-                onClick={() => void trackEvent("watch_click")}
-                className="bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary font-label-md text-label-md flex w-full items-center justify-center gap-2 rounded-lg px-6 py-3.5 text-center font-semibold uppercase tracking-wider shadow-sm transition-all sm:w-auto"
-              >
-                <MaterialIcon name="play_circle" className="text-secondary text-lg" />
-                Digital Broadcast
-              </Link>
-            </>
-          )}
+            </div>
+
+            <div className="font-mono-telemetry text-mono-telemetry gap-x-space-md text-surface-variant flex flex-wrap items-center gap-y-2 uppercase tracking-wider">
+              <span className="flex items-center gap-1.5 text-white">
+                <MaterialIcon name="calendar_today" className="text-secondary text-[18px]" />
+                {formatEventDateRange(config.startsAt, config.endsAt)}
+              </span>
+              {venueLine && (
+                <>
+                  <span className="text-secondary">•</span>
+                  <span className="flex items-center gap-1.5 text-white">
+                    <MaterialIcon name="location_on" className="text-secondary text-[18px]" />
+                    {venueLine}
+                  </span>
+                </>
+              )}
+            </div>
+          </div>
+
+          <div className="flex justify-center lg:col-span-6 lg:justify-end xl:col-span-7">
+            <Image
+              src={GA_HERO_POSTER_PATH}
+              alt="The General Assembly 2026 — More Than Conquerors. Romans 8:37. 18–22 November 2026."
+              width={520}
+              height={780}
+              priority
+              className="ring-secondary/20 h-auto max-h-[min(85vh,720px)] w-auto max-w-full rounded-lg shadow-[0_24px_80px_rgba(0,0,0,0.55)] ring-1"
+            />
+          </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }

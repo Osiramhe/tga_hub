@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 
 import { AnalyticsBridge } from "@/components/campaign/analytics-bridge";
 import { AttributionShell } from "@/components/attribution";
-import { campaignConfig2026 } from "@/config/campaign-2026";
 import { getCampaignAttribution } from "@/lib/attribution";
+import { getCampaignConfig } from "@/lib/campaign/get-campaign-config";
 import { getEventStateContext } from "@/lib/campaign/event-state";
 
 import { StitchFooter, StitchMain, StitchMobileDock, StitchShell, type NavPath } from "./shell";
@@ -14,7 +14,7 @@ interface CampaignPageProps {
 }
 
 export async function CampaignPage({ children, activePath }: CampaignPageProps) {
-  const config = campaignConfig2026;
+  const config = await getCampaignConfig();
   const stateContext = getEventStateContext(config);
   const attribution = await getCampaignAttribution();
 

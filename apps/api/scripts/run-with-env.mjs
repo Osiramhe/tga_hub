@@ -18,4 +18,17 @@ if (!command) {
   process.exit(1);
 }
 
-execSync(command, { stdio: "inherit", env: process.env, cwd: root });
+const localBin = join(root, "node_modules", ".bin");
+const pathKey = process.platform === "win32" ? "Path" : "PATH";
+const pathSeparator = process.platform === "win32" ? ";" : ":";
+const env = {
+  ...process.env,
+  [pathKey]: [localBin, process.env[pathKey]].filter(Boolean).join(pathSeparator),
+};
+
+execSync(command, {
+  stdio: "inherit",
+  env,
+  cwd: root,
+  shell: process.platform === "win32",
+});

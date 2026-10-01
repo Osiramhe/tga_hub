@@ -1,18 +1,18 @@
-import { Controller, Get } from "@nestjs/common";
-import { HealthCheck, type HealthCheckService } from "@nestjs/terminus";
+import { Controller, Get, Inject } from "@nestjs/common";
+import { HealthCheck, HealthCheckService } from "@nestjs/terminus";
 import type { HealthCheckResponse } from "@gah/types";
 
 import { validateRuntimeEnv } from "../config/env.validation";
 
-import { type PrismaHealthIndicator } from "./prisma.health";
-import { type RedisHealthIndicator } from "./redis.health";
+import { PrismaHealthIndicator } from "./prisma.health";
+import { RedisHealthIndicator } from "./redis.health";
 
 @Controller("health")
 export class HealthController {
   constructor(
-    private readonly health: HealthCheckService,
-    private readonly prismaHealth: PrismaHealthIndicator,
-    private readonly redisHealth: RedisHealthIndicator,
+    @Inject(HealthCheckService) private readonly health: HealthCheckService,
+    @Inject(PrismaHealthIndicator) private readonly prismaHealth: PrismaHealthIndicator,
+    @Inject(RedisHealthIndicator) private readonly redisHealth: RedisHealthIndicator,
   ) {}
 
   @Get()

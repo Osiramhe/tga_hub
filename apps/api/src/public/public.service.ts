@@ -1,11 +1,47 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
-import type { HomepageEventDto } from "@gah/types";
+import { Inject, Injectable, NotFoundException } from "@nestjs/common";
+import type { CampaignConfig, HomepageEventDto } from "@gah/types";
 
-import { type PrismaService } from "../prisma/prisma.service";
+import { PrismaService } from "../prisma/prisma.service";
+
+import { mapEventToCampaignConfig } from "./map-campaign-config";
 
 @Injectable()
 export class PublicService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
+
+  async getCampaign(slug: string): Promise<CampaignConfig> {
+    const event = await this.prisma.event.findFirst({
+      where: { slug, isPublished: true },
+      include: {
+        guests: {
+          where: { status: "PUBLISHED" },
+          orderBy: { sortOrder: "asc" },
+        },
+        programmeItems: {
+          where: { status: "PUBLISHED" },
+          orderBy: { sortOrder: "asc" },
+        },
+        faqs: {
+          where: { status: "PUBLISHED" },
+          orderBy: { sortOrder: "asc" },
+        },
+        liveUpdates: {
+          where: {
+            status: "PUBLISHED",
+            OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
+          },
+          orderBy: [{ priority: "desc" }, { publishedAt: "desc" }],
+        },
+        logistics: true,
+      },
+    });
+
+    if (!event) {
+      throw new NotFoundException(`Campaign "${slug}" not found`);
+    }
+
+    return mapEventToCampaignConfig(event);
+  }
 
   async getHomepage(slug: string): Promise<HomepageEventDto> {
     const event = await this.prisma.event.findFirst({

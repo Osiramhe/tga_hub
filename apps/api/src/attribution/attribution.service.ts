@@ -1,9 +1,9 @@
-import { Injectable, NotFoundException, UnauthorizedException } from "@nestjs/common";
+import { Inject, Injectable, NotFoundException, UnauthorizedException } from "@nestjs/common";
 import type { AttributionEventType, CampaignAttribution } from "@gah/types";
 import { type Prisma } from "@prisma/client";
 import { randomBytes } from "node:crypto";
 
-import { type PrismaService } from "../prisma/prisma.service";
+import { PrismaService } from "../prisma/prisma.service";
 
 import { ATTRIBUTION_EVENT_TYPES, ATTRIBUTION_SESSION_TTL_DAYS } from "./attribution.constants";
 import type { CaptureSessionDto } from "./dto/capture-session.dto";
@@ -11,7 +11,7 @@ import type { TrackEventDto } from "./dto/track-event.dto";
 
 @Injectable()
 export class AttributionService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
 
   private expiryDate(): Date {
     const expires = new Date();

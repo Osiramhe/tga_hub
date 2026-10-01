@@ -13,6 +13,10 @@ const ATTRIBUTION_MAP: Partial<Record<AnalyticsEvent, AttributionEventType>> = {
   watch_click: "watch_click",
   directions_click: "directions",
   notification_opt_in: "notification_subscription",
+  invite_created: "invite_created",
+  invite_opened: "invite_opened",
+  invite_converted: "invite_converted",
+  invite_click: "invite_created",
 };
 
 export interface AnalyticsMetadata {

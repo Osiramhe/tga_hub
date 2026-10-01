@@ -1,34 +1,26 @@
 "use client";
 
 import type { CampaignConfig } from "@gah/types";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback } from "react";
+import { useState } from "react";
 
 import { useAttribution } from "@/components/attribution";
+import { RegisterAction } from "@/components/campaign/register-actions";
+import { KOINONIA_LOGO_PATH } from "@/config/stitch-assets";
+import { hasExternalRegistration, resolveRegisterHref } from "@/lib/campaign/resolve-register-href";
 import { trackAnalytics } from "@/lib/analytics";
 import type { EventStateContext } from "@/lib/campaign/event-state";
 
-import { MaterialIcon } from "./icon";
-
 export type NavPath =
-  "home" | "event" | "programme" | "ministers" | "logistics" | "live-updates" | "watch";
+  "home" | "event" | "programme" | "ministers" | "logistics" | "live-updates" | "watch" | "invite";
 
-const NAV_ITEMS: { label: string; path: NavPath; href: string; live?: boolean }[] = [
-  { label: "Home", path: "home", href: "/" },
+const NAV_ITEMS: { label: string; path: NavPath; href: string }[] = [
   { label: "Event", path: "event", href: "/event" },
   { label: "Programme", path: "programme", href: "/programme" },
-  { label: "Ministers", path: "ministers", href: "/#ministers" },
-  { label: "Logistics", path: "logistics", href: "/logistics" },
-  { label: "Live Updates", path: "live-updates", href: "/updates", live: true },
-  { label: "Watch", path: "watch", href: "/watch" },
+  { label: "Guests", path: "ministers", href: "/#ministers" },
 ];
-
-interface StitchShellProps {
-  config: CampaignConfig;
-  stateContext: EventStateContext;
-  activePath?: NavPath;
-}
 
 function resolveActivePath(pathname: string): NavPath {
   if (pathname === "/") return "home";
@@ -37,70 +29,49 @@ function resolveActivePath(pathname: string): NavPath {
   if (pathname.startsWith("/logistics")) return "logistics";
   if (pathname.startsWith("/updates")) return "live-updates";
   if (pathname.startsWith("/watch")) return "watch";
+  if (pathname.startsWith("/invite")) return "invite";
   return "home";
+}
+
+interface StitchShellProps {
+  config: CampaignConfig;
+  stateContext: EventStateContext;
+  activePath?: NavPath;
 }
 
 export function StitchShell({ config, stateContext, activePath }: StitchShellProps) {
   const pathname = usePathname();
   const current = activePath ?? resolveActivePath(pathname);
   const { withAttribution } = useAttribution();
-  const registerHref = withAttribution(config.registerUrl ?? "#register");
+  const registerHref = resolveRegisterHref(config);
+  const registerExternal = hasExternalRegistration(config);
   const watchHref = withAttribution(config.streamUrl ?? config.watchUrl ?? "/watch");
-
-  const handleShare = useCallback(async () => {
-    const url = window.location.href.split("?")[0] ?? window.location.href;
-    void trackAnalytics("invite_click");
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: "The General Assembly 2026 | More Than Conquerors",
-          text: `Join ${config.featuredMinister?.name ?? "Apostle Joshua Selman"} at The General Assembly 2026. ${config.tagline}.`,
-          url,
-        });
-      } catch {
-        /* cancelled */
-      }
-    } else {
-      try {
-        await navigator.clipboard.writeText(url);
-      } catch {
-        /* blocked */
-      }
-    }
-  }, [config.featuredMinister?.name, config.tagline]);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <>
-      <aside className="bg-surface-container-lowest fixed inset-x-0 top-0 z-50 flex items-center justify-center gap-2 px-4 py-1.5 text-center shadow-[0_1px_8px_rgba(0,0,0,0.5)]">
-        <span className="bg-primary hidden h-1.5 w-1.5 animate-pulse rounded-full sm:inline-block" />
-        <p className="font-label-caps text-label-caps text-on-surface-variant truncate uppercase tracking-widest">
-          <span className="text-primary font-bold">THE GENERAL ASSEMBLY 2026</span>
-          {" • "}
-          18–22 NOV 2026 • &ldquo;{config.tagline}&rdquo; ({config.scripture}) • APOSTLE JOSHUA
-          SELMAN MINISTERING
-        </p>
-      </aside>
+    <header className="bg-surface/90 fixed inset-x-0 top-0 z-50 shadow-[0_1px_8px_rgba(0,0,0,0.06)] backdrop-blur-xl">
+      <div className="px-margin-mobile md:px-margin mx-auto flex h-20 max-w-[1440px] items-center justify-between">
+        <Link href="/" className="gap-space-md flex items-center">
+          <Image
+            src={KOINONIA_LOGO_PATH}
+            alt="Koinonia — Intimacy, Partnership, Fellowship"
+            width={160}
+            height={48}
+            className="h-10 w-auto object-contain"
+            priority
+          />
+          <div className="hidden flex-col sm:flex">
+            <span className="font-label-caps text-label-caps text-on-surface uppercase tracking-widest">
+              General Assembly 2026
+            </span>
+            <span className="font-mono-telemetry text-mono-telemetry text-on-surface-variant uppercase tracking-wider">
+              Koinonia Global
+            </span>
+          </div>
+        </Link>
 
-      <header className="bg-surface/85 fixed inset-x-0 top-7 z-40 shadow-[0_4px_24px_rgba(0,0,0,0.4)] backdrop-blur-xl">
-        <div className="px-gutter-sm lg:px-gutter-lg flex h-20 w-full items-center justify-between gap-4">
-          <Link href="/" className="group flex shrink-0 items-center gap-3">
-            <div className="bg-surface-container-high group-hover:bg-surface-container-highest flex h-10 w-10 items-center justify-center rounded-lg shadow-inner transition-colors">
-              <MaterialIcon name="workspace_premium" className="text-primary text-2xl" />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary leading-none tracking-tight transition-colors">
-                GENERAL ASSEMBLY &rsquo;26
-              </span>
-              <span className="font-label-caps text-label-caps text-outline mt-1 uppercase tracking-wider">
-                KOINONIA GLOBAL
-              </span>
-            </div>
-          </Link>
-
-          <nav
-            className="bg-surface-container-low hidden items-center gap-1 rounded-full px-2 py-1.5 shadow-inner xl:flex"
-            aria-label="Main"
-          >
+        <div className="gap-space-xl flex items-center">
+          <nav className="gap-space-lg hidden items-center md:flex" aria-label="Main">
             {NAV_ITEMS.map((item) => {
               const isActive = item.path === current;
               return (
@@ -108,58 +79,76 @@ export function StitchShell({ config, stateContext, activePath }: StitchShellPro
                   key={item.path}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`font-label-md text-label-md rounded-full px-3.5 py-1.5 transition-colors ${
+                  className={
                     isActive
-                      ? "bg-surface-container-highest text-primary font-semibold"
-                      : "text-on-surface-variant hover:text-on-surface"
-                  } ${item.live ? "flex items-center gap-2" : ""}`}
+                      ? "font-headline-sm text-headline-sm text-on-surface uppercase tracking-wider transition-colors"
+                      : "font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface uppercase tracking-wider transition-colors"
+                  }
                 >
-                  {item.live && (
-                    <span className="relative flex h-2 w-2">
-                      <span className="bg-tertiary absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" />
-                      <span className="bg-tertiary relative inline-flex h-2 w-2 rounded-full" />
-                    </span>
-                  )}
                   {item.label}
                 </Link>
               );
             })}
+            <Link
+              href="/watch"
+              className="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface uppercase tracking-wider transition-colors"
+            >
+              Watch
+            </Link>
           </nav>
 
-          <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
-            <button
-              type="button"
-              aria-label="Share Assembly"
-              onClick={() => void handleShare()}
-              className="bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface flex h-9 w-9 items-center justify-center rounded-lg transition-colors"
-            >
-              <MaterialIcon name="share" className="text-lg" />
-            </button>
-            {stateContext.showRegister && (
-              <Link
-                href={registerHref}
-                onClick={() => void trackAnalytics("register_click")}
-                className="from-primary via-primary-container to-outline-variant text-on-primary font-label-md text-label-md hidden items-center justify-center rounded-lg bg-gradient-to-br px-4 py-2 uppercase tracking-wider shadow-[0_2px_14px_rgba(212,175,55,0.25)] transition-all hover:brightness-110 active:scale-95 sm:inline-flex"
-              >
-                Register to Attend
-              </Link>
-            )}
-            {stateContext.showWatchDominant && (
+          <div className="gap-space-md flex items-center">
+            {stateContext.showWatchDominant ? (
               <Link
                 href={watchHref}
                 onClick={() => void trackAnalytics("watch_click")}
-                className="from-primary via-primary-container to-outline-variant text-on-primary font-label-md text-label-md hidden items-center justify-center rounded-lg bg-gradient-to-br px-4 py-2 uppercase tracking-wider shadow-[0_2px_14px_rgba(212,175,55,0.25)] transition-all hover:brightness-110 active:scale-95 sm:inline-flex"
+                className="font-label-caps text-label-caps bg-secondary px-space-lg text-on-secondary hover:bg-secondary-fixed inline-flex h-12 items-center justify-center rounded-lg uppercase tracking-wider transition-colors"
               >
                 Watch Now
               </Link>
-            )}
-            <div className="bg-primary flex h-8 w-8 items-center justify-center rounded-full">
-              <MaterialIcon name="person" className="text-on-primary text-[18px]" />
-            </div>
+            ) : stateContext.showRegister ? (
+              <RegisterAction
+                href={registerHref}
+                external={registerExternal}
+                className="font-label-caps text-label-caps bg-primary px-space-lg text-on-primary hover:bg-secondary hover:text-on-secondary inline-flex h-12 items-center justify-center rounded-lg uppercase tracking-wider transition-colors"
+              >
+                Register to Attend
+              </RegisterAction>
+            ) : null}
+            <button
+              type="button"
+              aria-label="Menu"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((o) => !o)}
+              className="bg-surface-container-low text-on-surface hover:bg-surface-container flex h-12 w-12 flex-col items-center justify-center gap-1.5 rounded-lg transition-colors md:hidden"
+            >
+              <span className="bg-on-surface block h-[1.5px] w-5" />
+              <span className="bg-on-surface block h-[1.5px] w-5" />
+            </button>
           </div>
         </div>
-      </header>
-    </>
+      </div>
+
+      {menuOpen && (
+        <nav
+          className="border-outline-variant/30 bg-surface px-margin-mobile py-space-md flex flex-col gap-2 border-t md:hidden"
+          aria-label="Mobile"
+        >
+          {[...NAV_ITEMS, { label: "Watch", path: "watch" as NavPath, href: "/watch" }].map(
+            (item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+                className="font-label-caps text-label-caps text-on-surface py-2 uppercase tracking-wider"
+              >
+                {item.label}
+              </Link>
+            ),
+          )}
+        </nav>
+      )}
+    </header>
   );
 }
 
@@ -171,37 +160,51 @@ export function StitchMobileDock({
   stateContext: EventStateContext;
 }) {
   const { withAttribution } = useAttribution();
-  const registerHref = withAttribution(config.registerUrl ?? "#register");
+  const registerHref = resolveRegisterHref(config);
+  const registerExternal = hasExternalRegistration(config);
   const watchHref = withAttribution(config.streamUrl ?? config.watchUrl ?? "/watch");
 
   return (
     <nav
-      className="bg-surface-container-low/95 fixed inset-x-0 bottom-0 z-50 flex h-16 items-center justify-around px-4 shadow-[0_-4px_20px_rgba(0,0,0,0.6)] backdrop-blur-2xl sm:hidden"
+      className="bg-surface-container-low/95 fixed inset-x-0 bottom-0 z-50 flex h-16 items-center justify-around border-t border-black/5 px-4 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] backdrop-blur-2xl sm:hidden"
       aria-label="Quick actions"
     >
-      <Link
-        href={stateContext.showWatchDominant ? watchHref : registerHref}
-        onClick={() =>
-          void trackAnalytics(stateContext.showWatchDominant ? "watch_click" : "register_click")
-        }
-        className="bg-primary text-on-primary font-label-caps text-label-caps max-w-[100px] flex-1 rounded-lg px-3 py-2 text-center font-bold uppercase tracking-wider"
-      >
-        {stateContext.showWatchDominant ? "Watch" : "Register"}
-      </Link>
+      {stateContext.showWatchDominant ? (
+        <Link
+          href={watchHref}
+          onClick={() => void trackAnalytics("watch_click")}
+          className="font-label-caps text-label-caps bg-secondary text-on-secondary max-w-[110px] flex-1 rounded-lg py-2.5 text-center font-bold uppercase tracking-wider"
+        >
+          Watch
+        </Link>
+      ) : stateContext.showRegister ? (
+        <RegisterAction
+          href={registerHref}
+          external={registerExternal}
+          className="font-label-caps text-label-caps bg-secondary text-on-secondary max-w-[110px] flex-1 rounded-lg py-2.5 text-center font-bold uppercase tracking-wider"
+        >
+          Register
+        </RegisterAction>
+      ) : (
+        <Link
+          href="/updates"
+          className="font-label-caps text-label-caps bg-secondary text-on-secondary max-w-[110px] flex-1 rounded-lg py-2.5 text-center font-bold uppercase tracking-wider"
+        >
+          Updates
+        </Link>
+      )}
       <Link
         href="/#invite"
         onClick={() => void trackAnalytics("invite_click")}
-        className="bg-surface-container-high text-on-surface font-label-caps text-label-caps hover:bg-surface-container-highest max-w-[100px] flex-1 rounded-lg px-3 py-2 text-center font-semibold uppercase tracking-wider"
+        className="font-label-caps text-label-caps text-on-surface bg-surface-container max-w-[110px] flex-1 rounded-lg py-2.5 text-center font-semibold uppercase tracking-wider"
       >
         Invite
       </Link>
       <Link
-        href={watchHref}
-        onClick={() => void trackAnalytics("watch_click")}
-        className="bg-secondary-container text-secondary font-label-caps text-label-caps flex max-w-[100px] flex-1 items-center justify-center gap-1 rounded-lg px-3 py-2 text-center font-bold uppercase tracking-wider"
+        href="/programme"
+        className="font-label-caps text-label-caps text-on-surface-variant max-w-[110px] flex-1 rounded-lg py-2.5 text-center uppercase tracking-wider"
       >
-        <MaterialIcon name="play_arrow" className="text-sm" />
-        Watch
+        Schedule
       </Link>
     </nav>
   );
@@ -209,120 +212,55 @@ export function StitchMobileDock({
 
 export function StitchFooter() {
   return (
-    <footer className="bg-surface-container-low text-on-surface-variant w-full py-16">
-      <div className="px-gutter-sm lg:px-gutter-lg mx-auto flex w-full max-w-7xl flex-col gap-12">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
-          <div className="max-w-md">
-            <div className="mb-4 flex items-center gap-3">
-              <div className="bg-surface-container-high flex h-8 w-8 items-center justify-center rounded-lg">
-                <MaterialIcon name="workspace_premium" className="text-primary text-xl" />
-              </div>
-              <span className="font-headline-sm text-headline-sm text-on-surface">
-                THE GENERAL ASSEMBLY 2026
-              </span>
-            </div>
-            <p className="font-headline-sm text-headline-sm text-primary mb-3 italic">
-              &ldquo;Nay, in all these things we are more than conquerors through him that loved
-              us.&rdquo;
-            </p>
-            <span className="font-label-caps text-label-caps text-outline uppercase tracking-widest">
-              Romans 8:37 • Koinonia Global Convocation
+    <footer className="bg-surface-container-low py-space-xl w-full shadow-[0_-1px_8px_rgba(0,0,0,0.02)]">
+      <div className="px-margin-mobile md:px-margin mx-auto max-w-[1440px]">
+        <div className="gap-space-lg pb-space-lg flex flex-col md:flex-row md:items-center md:justify-between">
+          <div className="gap-space-sm flex flex-wrap items-center">
+            <span className="font-label-caps text-label-caps text-on-surface uppercase tracking-widest">
+              Koinonia Global
+            </span>
+            <span className="font-mono-telemetry text-mono-telemetry text-on-surface-variant">
+              © 2026 The General Assembly. All rights reserved.
             </span>
           </div>
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
-            <div className="flex flex-col gap-2.5">
-              <span className="font-label-caps text-label-caps text-on-surface uppercase tracking-widest">
-                Assembly
-              </span>
-              <Link
-                href="/event"
-                className="font-body-sm text-body-sm hover:text-primary transition-colors"
-              >
-                Event Overview
-              </Link>
-              <Link
-                href="/programme"
-                className="font-body-sm text-body-sm hover:text-primary transition-colors"
-              >
-                Programme Schedule
-              </Link>
-              <Link
-                href="/#ministers"
-                className="font-body-sm text-body-sm hover:text-primary transition-colors"
-              >
-                Ministers &amp; Hosts
-              </Link>
-              <Link
-                href="/logistics"
-                className="font-body-sm text-body-sm hover:text-primary transition-colors"
-              >
-                Accommodations &amp; Travel
-              </Link>
-            </div>
-            <div className="flex flex-col gap-2.5">
-              <span className="font-label-caps text-label-caps text-on-surface uppercase tracking-widest">
-                Engagement
-              </span>
-              <Link
-                href="/watch"
-                className="font-body-sm text-body-sm hover:text-primary transition-colors"
-              >
-                Broadcast &amp; Streaming
-              </Link>
-              <Link
-                href="/updates"
-                className="font-body-sm text-body-sm hover:text-primary transition-colors"
-              >
-                Live Telemetry
-              </Link>
-              <Link
-                href="/#invite"
-                className="font-body-sm text-body-sm hover:text-primary transition-colors"
-              >
-                Official Invitation
-              </Link>
-              <Link
-                href="#register"
-                className="font-body-sm text-body-sm hover:text-primary transition-colors"
-              >
-                Attendee Accreditation
-              </Link>
-            </div>
-            <div className="flex flex-col gap-2.5">
-              <span className="font-label-caps text-label-caps text-on-surface uppercase tracking-widest">
-                Governance
-              </span>
-              <Link
-                href="/faq"
-                className="font-body-sm text-body-sm hover:text-primary transition-colors"
-              >
-                Inquiries &amp; FAQ
-              </Link>
-            </div>
-          </div>
-        </div>
-        <div className="bg-surface-container-low flex flex-col items-center justify-between gap-4 pt-8 sm:flex-row">
-          <p className="font-body-sm text-body-sm text-outline">
-            © 2026 Koinonia Global. All Rights Reserved. Eternal Dominion Mandate.
-          </p>
-          <div className="text-on-surface-variant flex items-center gap-4">
-            <MaterialIcon
-              name="podcasts"
-              className="hover:text-primary cursor-pointer text-lg transition-colors"
-            />
-            <MaterialIcon
-              name="live_tv"
-              className="hover:text-primary cursor-pointer text-lg transition-colors"
-            />
-            <MaterialIcon
-              name="public"
-              className="hover:text-primary cursor-pointer text-lg transition-colors"
-            />
-            <MaterialIcon
-              name="shield"
-              className="hover:text-primary cursor-pointer text-lg transition-colors"
-            />
-          </div>
+          <nav className="gap-x-space-lg gap-y-space-xs flex flex-wrap items-center">
+            <Link
+              href="/event"
+              className="font-mono-telemetry text-mono-telemetry text-on-surface-variant hover:text-on-surface transition-colors"
+            >
+              Event
+            </Link>
+            <Link
+              href="/programme"
+              className="font-mono-telemetry text-mono-telemetry text-on-surface-variant hover:text-on-surface transition-colors"
+            >
+              Programme
+            </Link>
+            <Link
+              href="/logistics"
+              className="font-mono-telemetry text-mono-telemetry text-on-surface-variant hover:text-on-surface transition-colors"
+            >
+              Logistics
+            </Link>
+            <Link
+              href="/watch"
+              className="font-mono-telemetry text-mono-telemetry text-on-surface-variant hover:text-on-surface transition-colors"
+            >
+              Broadcast
+            </Link>
+            <Link
+              href="/register"
+              className="font-mono-telemetry text-mono-telemetry text-on-surface-variant hover:text-on-surface transition-colors"
+            >
+              Register
+            </Link>
+            <Link
+              href="/faq"
+              className="font-mono-telemetry text-mono-telemetry text-on-surface-variant hover:text-on-surface transition-colors"
+            >
+              FAQ
+            </Link>
+          </nav>
         </div>
       </div>
     </footer>
@@ -333,9 +271,11 @@ export function StitchMain({ children }: { children: React.ReactNode }) {
   return (
     <main
       id="main-content"
-      className="bg-surface-container-lowest min-h-screen w-full pb-20 pt-28 sm:pb-12"
+      className="bg-surface min-h-[calc(100vh-280px)] w-full pb-20 pt-20 sm:pb-12"
     >
-      <div className="flex w-full flex-col">{children}</div>
+      <div className="selection:bg-secondary selection:text-on-secondary flex w-full flex-col">
+        {children}
+      </div>
     </main>
   );
 }

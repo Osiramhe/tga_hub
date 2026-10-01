@@ -1,150 +1,127 @@
 @import "tailwindcss";
 
 @theme {
-  /* Stitch Imperial Conquering Editorial palette */
-  --color-on-tertiary-fixed-variant: #005236;
-  --color-on-tertiary-container: #005035;
-  --color-tertiary-container: #33ca90;
-  --color-inverse-surface: #e5e1e4;
-  --color-on-tertiary: #003824;
-  --color-primary-container: #d4af37;
-  --color-inverse-on-surface: #303032;
-  --color-on-surface: #e5e1e4;
-  --color-surface-container-lowest: #0e0e10;
-  --color-primary-fixed: #ffe088;
-  --color-tertiary-fixed: #6ffbbe;
-  --color-on-background: #e5e1e4;
-  --color-surface-bright: #39393b;
-  --color-on-error: #690005;
-  --color-secondary-container: #900c19;
-  --color-secondary: #ffb3ae;
-  --color-tertiary-fixed-dim: #4edea3;
-  --color-outline-variant: #4d4635;
-  --color-surface-container-high: #2a2a2c;
-  --color-on-primary-container: #554300;
-  --color-surface-container-highest: #353437;
-  --color-on-primary-fixed-variant: #574500;
-  --color-surface: #131315;
-  --color-surface-variant: #353437;
-  --color-primary-fixed-dim: #e9c349;
-  --color-on-secondary: #68000c;
-  --color-surface-tint: #e9c349;
-  --color-on-primary-fixed: #241a00;
-  --color-on-primary: #3c2f00;
-  --color-background: #131315;
-  --color-outline: #99907c;
-  --color-on-error-container: #ffdad6;
-  --color-error: #ffb4ab;
-  --color-on-tertiary-fixed: #002113;
-  --color-primary: #f2ca50;
-  --color-on-secondary-fixed-variant: #900c19;
-  --color-surface-dim: #131315;
-  --color-inverse-primary: #735c00;
-  --color-on-secondary-fixed: #410005;
-  --color-surface-container-low: #1b1b1d;
-  --color-surface-container: #1f1f21;
-  --color-on-secondary-container: #ff9994;
-  --color-secondary-fixed-dim: #ffb3ae;
-  --color-tertiary: #58e7aa;
-  --color-secondary-fixed: #ffdad7;
-  --color-on-surface-variant: #d0c5af;
-  --color-error-container: #93000a;
+  /* Koinonia GA Hub — light ivory & gold (Stitch reference) */
+  --color-on-primary-container: #858383;
+  --color-on-tertiary-fixed-variant: #5f4105;
+  --color-primary-container: #1c1b1b;
+  --color-primary: #000000;
+  --color-tertiary-fixed-dim: #ebc07a;
+  --color-on-primary-fixed-variant: #474646;
+  --color-inverse-on-surface: #f4f0ea;
+  --color-surface-dim: #ddd9d3;
+  --color-tertiary: #000000;
+  --color-surface-tint: #5f5e5e;
+  --color-tertiary-fixed: #ffdeac;
+  --color-inverse-primary: #c8c6c5;
+  --color-on-surface: #1c1c18;
+  --color-surface-container-high: #ece8e1;
+  --color-surface-variant: #e6e2db;
+  --color-primary-fixed: #e5e2e1;
+  --color-secondary: #785913;
+  --color-surface-container: #f2ede7;
+  --color-on-secondary: #ffffff;
+  --color-background: #fdf9f2;
+  --color-outline: #747878;
+  --color-on-surface-variant: #444748;
+  --color-on-secondary-fixed: #261900;
+  --color-surface-container-lowest: #ffffff;
+  --color-on-secondary-fixed-variant: #5d4200;
+  --color-surface-container-highest: #e6e2db;
+  --color-error-container: #ffdad6;
+  --color-outline-variant: #c4c7c7;
+  --color-surface-bright: #fdf9f2;
+  --color-primary-fixed-dim: #c8c6c5;
+  --color-on-tertiary-container: #a37e3f;
+  --color-on-error: #ffffff;
+  --color-on-primary-fixed: #1c1b1b;
+  --color-on-error-container: #93000a;
+  --color-on-tertiary: #ffffff;
+  --color-on-background: #1c1c18;
+  --color-on-tertiary-fixed: #281900;
+  --color-inverse-surface: #31302c;
+  --color-secondary-container: #ffd483;
+  --color-on-primary: #ffffff;
+  --color-tertiary-container: #281900;
+  --color-error: #ba1a1a;
+  --color-secondary-fixed: #ffdea4;
+  --color-on-secondary-container: #795a14;
+  --color-surface: #fdf9f2;
+  --color-surface-container-low: #f7f3ec;
+  --color-secondary-fixed-dim: #eac172;
 
-  /* Stitch border radius (overrides default Tailwind scale) */
   --radius-sm: 0.125rem;
   --radius-DEFAULT: 0.125rem;
   --radius-lg: 0.25rem;
   --radius-xl: 0.5rem;
   --radius-full: 0.75rem;
 
-  /* Stitch spacing */
   --spacing-space-xs: 0.25rem;
   --spacing-space-sm: 0.5rem;
   --spacing-space-md: 1rem;
-  --spacing-space-lg: 1.5rem;
-  --spacing-space-xl: 2.5rem;
-  --spacing-margin-sm: 1rem;
-  --spacing-margin: 2rem;
-  --spacing-margin-lg: 4rem;
-  --spacing-gutter-sm: 1rem;
+  --spacing-space-lg: 2rem;
+  --spacing-space-xl: 4rem;
+  --spacing-margin-mobile: 1.25rem;
+  --spacing-margin: 4rem;
+  --spacing-gutter-mobile: 1rem;
   --spacing-gutter: 1.5rem;
-  --spacing-gutter-lg: 2rem;
 
-  /* Typography families */
-  --font-headline-sm: var(--font-display), "Playfair Display", Georgia, serif;
-  --font-headline-md: var(--font-display), "Playfair Display", Georgia, serif;
-  --font-headline-lg: var(--font-display), "Playfair Display", Georgia, serif;
-  --font-headline-lg-mobile: var(--font-display), "Playfair Display", Georgia, serif;
-  --font-display-xl: var(--font-display), "Playfair Display", Georgia, serif;
-  --font-display-xl-mobile: var(--font-display), "Playfair Display", Georgia, serif;
-  --font-title-lg: var(--font-body), "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-label-caps: var(--font-body), "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-label-md: var(--font-body), "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-code-sm: var(--font-body), "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-body-lg: var(--font-body), "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-body-md: var(--font-body), "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-body-sm: var(--font-body), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-headline-xl: var(--font-display), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-headline-lg: var(--font-display), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-headline-md: var(--font-display), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-headline-sm: var(--font-display), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-headline-xl-mobile: var(--font-display), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-headline-lg-mobile: var(--font-display), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display-hero: var(--font-display), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display-hero-mobile: var(--font-display), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body-md: var(--font-body), Inter, system-ui, sans-serif;
+  --font-body-sm: var(--font-body), Inter, system-ui, sans-serif;
+  --font-body-xl: var(--font-body), Inter, system-ui, sans-serif;
+  --font-label-caps: var(--font-body), Inter, system-ui, sans-serif;
+  --font-mono-telemetry: var(--font-body), Inter, system-ui, sans-serif;
 
-  /* Typography sizes */
-  --text-headline-sm: 1.25rem;
+  --text-headline-xl: 5rem;
+  --text-headline-xl--line-height: 5.25rem;
+  --text-headline-xl--letter-spacing: -0.03em;
+  --text-headline-xl--font-weight: 600;
+
+  --text-headline-lg: 3rem;
+  --text-headline-lg--line-height: 3.25rem;
+  --text-headline-lg--letter-spacing: -0.02em;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-md: 2rem;
+  --text-headline-md--line-height: 2.375rem;
+  --text-headline-md--letter-spacing: -0.015em;
+  --text-headline-md--font-weight: 500;
+
+  --text-headline-sm: 1.375rem;
   --text-headline-sm--line-height: 1.75rem;
-  --text-headline-sm--letter-spacing: 0.01em;
-  --text-headline-sm--font-weight: 600;
+  --text-headline-sm--letter-spacing: -0.01em;
+  --text-headline-sm--font-weight: 500;
 
-  --text-title-lg: 1.125rem;
-  --text-title-lg--line-height: 1.625rem;
-  --text-title-lg--letter-spacing: 0.01em;
-  --text-title-lg--font-weight: 600;
+  --text-body-xl: 1.25rem;
+  --text-body-xl--line-height: 2rem;
+  --text-body-xl--letter-spacing: -0.01em;
+  --text-body-xl--font-weight: 400;
+
+  --text-body-md: 1rem;
+  --text-body-md--line-height: 1.625rem;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.375rem;
+  --text-body-sm--font-weight: 400;
 
   --text-label-caps: 0.6875rem;
   --text-label-caps--line-height: 1rem;
-  --text-label-caps--letter-spacing: 0.15em;
-  --text-label-caps--font-weight: 700;
+  --text-label-caps--letter-spacing: 0.1em;
+  --text-label-caps--font-weight: 600;
 
-  --text-headline-lg: 2.5rem;
-  --text-headline-lg--line-height: 3rem;
-  --text-headline-lg--letter-spacing: -0.015em;
-  --text-headline-lg--font-weight: 600;
-
-  --text-display-xl: 2.25rem;
-  --text-display-xl--line-height: 2.75rem;
-  --text-display-xl--letter-spacing: -0.01em;
-  --text-display-xl--font-weight: 700;
-
-  --text-code-sm: 0.75rem;
-  --text-code-sm--line-height: 1rem;
-  --text-code-sm--letter-spacing: 0.05em;
-  --text-code-sm--font-weight: 500;
-
-  --text-body-lg: 1.125rem;
-  --text-body-lg--line-height: 1.75rem;
-  --text-body-lg--font-weight: 400;
-
-  --text-body-sm: 0.8125rem;
-  --text-body-sm--line-height: 1.25rem;
-  --text-body-sm--letter-spacing: 0.01em;
-  --text-body-sm--font-weight: 400;
-
-  --text-label-md: 0.875rem;
-  --text-label-md--line-height: 1.25rem;
-  --text-label-md--letter-spacing: 0.02em;
-  --text-label-md--font-weight: 600;
-
-  --text-headline-md: 1.75rem;
-  --text-headline-md--line-height: 2.25rem;
-  --text-headline-md--font-weight: 600;
-
-  --text-body-md: 0.9375rem;
-  --text-body-md--line-height: 1.5rem;
-  --text-body-md--font-weight: 400;
-}
-
-@media (min-width: 1024px) {
-  @theme {
-    --text-display-xl: 4rem;
-    --text-display-xl--line-height: 4.5rem;
-    --text-display-xl--letter-spacing: -0.02em;
-  }
+  --text-mono-telemetry: 0.75rem;
+  --text-mono-telemetry--line-height: 1rem;
+  --text-mono-telemetry--letter-spacing: 0.04em;
+  --text-mono-telemetry--font-weight: 500;
 }
 
 @layer base {
@@ -158,6 +135,10 @@
 
   main > :last-child {
     margin-bottom: 0 !important;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
   }
 }
 
@@ -183,8 +164,8 @@
   left: 1rem;
   z-index: 1000;
   padding: 0.5rem 1rem;
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--color-secondary);
+  color: var(--color-on-secondary);
   font-weight: 600;
   border-radius: var(--radius-lg);
   text-decoration: none;

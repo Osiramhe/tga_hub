@@ -2,10 +2,14 @@
 
 import { useCallback, useState } from "react";
 
+import Link from "next/link";
+
 import { useAttribution } from "@/components/attribution";
 import { MaterialIcon } from "@/components/stitch/icon";
+import { createInviteViaBff } from "@/lib/invite/api-client";
+import { buildInviteUrlFromRecord } from "@/lib/invite/build-invite-url";
+import { getOrCreateReferrerId } from "@/lib/invite/referrer-id";
 import { trackAnalytics } from "@/lib/analytics";
-import { appendAttributionToUrl } from "@/lib/attribution/append-attribution";
 
 interface InviteSectionProps {
   eventTitle: string;
@@ -14,18 +18,40 @@ interface InviteSectionProps {
 }
 
 export function InviteSection({ eventTitle, tagline, scripture }: InviteSectionProps) {
-  const { attribution, trackEvent } = useAttribution();
+  const { trackEvent } = useAttribution();
   const [copied, setCopied] = useState(false);
+  const [personalUrl, setPersonalUrl] = useState<string | null>(null);
+  const [generating, setGenerating] = useState(false);
+  const campaign = "general-assembly-2026";
 
-  const shareUrl = useCallback(() => {
-    if (typeof window === "undefined") return "";
-    return appendAttributionToUrl(window.location.href.split("?")[0] ?? "", attribution);
-  }, [attribution]);
+  const shareUrl = useCallback(async () => {
+    if (personalUrl) return personalUrl;
+
+    const referrerId = getOrCreateReferrerId();
+    const invite = await createInviteViaBff({
+      referrerId,
+      campaign,
+      source: "direct",
+      landingPath: "/",
+    });
+
+    await trackEvent("invite_created", {
+      invite_id: invite.inviteId,
+      referrer: referrerId,
+      campaign,
+    });
+
+    const url = buildInviteUrlFromRecord(invite, "direct");
+    setPersonalUrl(url);
+    return url;
+  }, [campaign, personalUrl, trackEvent]);
 
   const shareText = `Join me at ${eventTitle} — ${tagline}. ${scripture}`;
 
-  const handleWhatsApp = () => {
-    const url = shareUrl();
+  const handleWhatsApp = async () => {
+    setGenerating(true);
+    const url = await shareUrl();
+    setGenerating(false);
     const text = encodeURIComponent(`${shareText}\n${url}`);
     void trackEvent("whatsapp_share", { url });
     void trackAnalytics("whatsapp_share", { url });
@@ -33,7 +59,9 @@ export function InviteSection({ eventTitle, tagline, scripture }: InviteSectionP
   };
 
   const handleNativeShare = async () => {
-    const url = shareUrl();
+    setGenerating(true);
+    const url = await shareUrl();
+    setGenerating(false);
     void trackAnalytics("invite_click");
     if (navigator.share) {
       try {
@@ -48,7 +76,9 @@ export function InviteSection({ eventTitle, tagline, scripture }: InviteSectionP
   };
 
   const handleCopyLink = async () => {
-    const url = shareUrl();
+    setGenerating(true);
+    const url = await shareUrl();
+    setGenerating(false);
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
@@ -77,10 +107,21 @@ export function InviteSection({ eventTitle, tagline, scripture }: InviteSectionP
             invitation. Do not come alone. Generate your branded digital pass and invite your
             network to The General Assembly 2026.
           </p>
+          <div className="mb-4 flex flex-wrap gap-3">
+            <Link
+              href="/invite"
+              className="from-primary via-primary-fixed to-primary-container text-on-primary font-label-md text-label-md flex items-center gap-2 rounded-lg bg-gradient-to-r px-6 py-3 font-bold uppercase tracking-wider shadow-md transition-all"
+            >
+              <MaterialIcon name="auto_awesome" className="text-lg" />
+              Generate Personal Invite
+            </Link>
+          </div>
+
           <div className="mb-6 flex flex-wrap gap-3">
             <button
               type="button"
-              onClick={handleWhatsApp}
+              disabled={generating}
+              onClick={() => void handleWhatsApp()}
               className="bg-tertiary-container text-on-tertiary font-label-md text-label-md flex items-center gap-2 rounded-lg px-6 py-3 font-bold uppercase tracking-wider shadow-md transition-all hover:brightness-110"
             >
               <MaterialIcon name="chat" className="text-lg" />
@@ -88,6 +129,7 @@ export function InviteSection({ eventTitle, tagline, scripture }: InviteSectionP
             </button>
             <button
               type="button"
+              disabled={generating}
               onClick={() => void handleNativeShare()}
               className="bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md flex items-center gap-2 rounded-lg px-5 py-3 font-semibold uppercase tracking-wider shadow-sm transition-all"
             >
@@ -96,6 +138,7 @@ export function InviteSection({ eventTitle, tagline, scripture }: InviteSectionP
             </button>
             <button
               type="button"
+              disabled={generating}
               onClick={() => void handleCopyLink()}
               className="bg-surface-container-lowest hover:bg-surface-container-high text-on-surface-variant hover:text-primary font-label-md text-label-md flex items-center gap-2 rounded-lg px-5 py-3 font-semibold uppercase tracking-wider shadow-inner transition-all"
             >

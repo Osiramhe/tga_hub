@@ -13,7 +13,7 @@ function parseWebEnv(runtimeEnv: Record<string, string | undefined>): WebEnv {
 }
 
 export const env = parseWebEnv({
-  APP_ENV: process.env.APP_ENV,
+  APP_ENV: process.env.APP_ENV ?? process.env.NODE_ENV ?? "development",
   NODE_ENV: process.env.NODE_ENV,
   NEXT_PUBLIC_APP_NAME: process.env.NEXT_PUBLIC_APP_NAME,
   NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,

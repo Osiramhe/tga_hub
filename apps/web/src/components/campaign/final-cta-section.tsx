@@ -1,16 +1,17 @@
 "use client";
 
-import Link from "next/link";
+import type { CampaignConfig } from "@gah/types";
 
-import { useAttribution } from "@/components/attribution";
+import { RegisterAction } from "@/components/campaign/register-actions";
+import { hasExternalRegistration, resolveRegisterHref } from "@/lib/campaign/resolve-register-href";
 
 interface FinalCtaSectionProps {
-  registerUrl?: string | null;
+  config: Pick<CampaignConfig, "registerUrl">;
 }
 
-export function FinalCtaSection({ registerUrl }: FinalCtaSectionProps) {
-  const { withAttribution, trackEvent } = useAttribution();
-  const href = withAttribution(registerUrl ?? "#register");
+export function FinalCtaSection({ config }: FinalCtaSectionProps) {
+  const href = resolveRegisterHref(config);
+  const external = hasExternalRegistration(config);
 
   return (
     <section id="register" className="px-gutter-sm lg:px-gutter-lg mx-auto w-full max-w-7xl py-12">
@@ -28,13 +29,13 @@ export function FinalCtaSection({ registerUrl }: FinalCtaSectionProps) {
           </p>
         </div>
         <div className="relative z-10 shrink-0">
-          <Link
+          <RegisterAction
             href={href}
-            onClick={() => void trackEvent("register_click")}
+            external={external}
             className="from-primary via-primary-fixed to-primary-container text-on-primary font-label-md text-label-md inline-block rounded-xl bg-gradient-to-r px-8 py-4 font-bold uppercase tracking-[0.1em] shadow-lg transition-all hover:brightness-110 active:scale-95"
           >
             Complete Accreditation
-          </Link>
+          </RegisterAction>
         </div>
       </div>
     </section>

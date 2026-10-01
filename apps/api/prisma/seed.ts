@@ -1,9 +1,13 @@
 import { PrismaClient } from "@prisma/client";
+import * as bcrypt from "bcrypt";
 
 const prisma = new PrismaClient();
 
-const SEED_VERSION = "0.2.0";
+const SEED_VERSION = "0.3.0-dev";
 const EVENT_SLUG = "general-assembly-2026";
+
+const DEV_SEED_NOTE =
+  "Development seed — dates/theme align with GA 2026 campaign config. Venue and programme placeholders until operator publish.";
 
 async function main() {
   console.log("🌱 Seeding General Assembly Hub database...");
@@ -12,191 +16,230 @@ async function main() {
     where: { key: "foundation" },
     update: {
       version: SEED_VERSION,
-      notes: "Homepage event, programme, guests, and FAQ seed data",
+      notes: DEV_SEED_NOTE,
       seededAt: new Date(),
     },
     create: {
       key: "foundation",
       version: SEED_VERSION,
-      notes: "Homepage event, programme, guests, and FAQ seed data",
+      notes: DEV_SEED_NOTE,
     },
   });
 
-  const startsAt = new Date("2026-06-15T09:00:00.000Z");
-  const endsAt = new Date("2026-06-17T18:00:00.000Z");
+  const startsAt = new Date("2026-11-18T09:00:00.000Z");
+  const endsAt = new Date("2026-11-22T18:00:00.000Z");
+
+  const eventPayload = {
+    theme: "More Than Conquerors",
+    title: "THE GENERAL ASSEMBLY",
+    subtitle: "A gathering of believers for worship, word, and wonder",
+    tagline: "MORE THAN CONQUERORS",
+    scripture: "ROMANS 8:37",
+    eventState: "COUNTDOWN",
+    startsAt,
+    endsAt,
+    venueName: "Venue to be announced",
+    venueAddress: "Address to be announced",
+    venueCity: "City to be announced",
+    venueCountry: "Nigeria",
+    latitude: null as number | null,
+    longitude: null as number | null,
+    mapEmbedUrl: null as string | null,
+    directionsUrl: null as string | null,
+    featuredGuestName: "Apostle Joshua Selman",
+    featuredGuestTitle: "Guest Minister",
+    featuredGuestBio: "Apostle Joshua Selman will participate at The General Assembly 2026.",
+    featuredGuestImage: null as string | null,
+    registerUrl: null as string | null,
+    registrationProvider: null as string | null,
+    registrationTrackingEnabled: true,
+    registrationSuccessRedirectUrl: null as string | null,
+    watchUrl: "/watch",
+    streamUrl: null as string | null,
+    watchTitle: "Experience The General Assembly",
+    watchDescription:
+      "Digital participation details will be published here when available. Return for live streaming during the event.",
+    watchStatus: "upcoming",
+    whyTitle: "Why General Assembly",
+    whyBody: {
+      paragraphs: [
+        "The General Assembly is a gathering of believers for worship, word, and wonder — a cinematic moment of encounter and commissioning.",
+        "More Than Conquerors is our declaration for this season. Join believers from across nations as we respond to Romans 8:37 together.",
+      ],
+    },
+    heroImageUrl: null as string | null,
+    isPublished: true,
+  };
 
   const event = await prisma.event.upsert({
     where: { slug: EVENT_SLUG },
-    update: {},
+    update: eventPayload,
     create: {
       slug: EVENT_SLUG,
-      theme: "Kingdom Advancement",
-      title: "General Assembly 2026",
-      subtitle: "A gathering of believers for worship, word, and wonder",
-      startsAt,
-      endsAt,
-      venueName: "Eko Convention Centre",
-      venueAddress: "1 Water Corporation Drive, Victoria Island",
-      venueCity: "Lagos",
-      venueCountry: "Nigeria",
-      latitude: 6.4281,
-      longitude: 3.4219,
-      mapEmbedUrl: "https://maps.google.com/maps?q=Eko+Convention+Centre+Lagos&output=embed",
-      directionsUrl:
-        "https://www.google.com/maps/dir/?api=1&destination=Eko+Convention+Centre+Lagos",
-      featuredGuestName: "Apostle Joshua Selman",
-      featuredGuestTitle: "Convener & Guest Minister",
-      featuredGuestBio:
-        "Apostle Joshua Selman is a Nigerian minister and televangelist known for teaching on the kingdom, prayer, and spiritual growth. He will lead key sessions at General Assembly 2026.",
-      featuredGuestImage: null,
-      registerUrl: "/register",
-      heroImageUrl: null,
-      isPublished: true,
+      ...eventPayload,
     },
   });
 
   await prisma.programmeItem.deleteMany({ where: { eventId: event.id } });
   await prisma.guest.deleteMany({ where: { eventId: event.id } });
   await prisma.faq.deleteMany({ where: { eventId: event.id } });
+  await prisma.liveUpdate.deleteMany({ where: { eventId: event.id } });
 
-  const day1 = new Date("2026-06-15T09:00:00.000Z");
-  const day2 = new Date("2026-06-16T09:00:00.000Z");
-  const day3 = new Date("2026-06-17T09:00:00.000Z");
-
-  await prisma.programmeItem.createMany({
-    data: [
-      {
-        eventId: event.id,
-        startTime: day1,
-        endTime: new Date("2026-06-15T10:30:00.000Z"),
-        title: "Opening Worship & Processional",
-        description: "A cinematic opening of praise setting the atmosphere for the assembly.",
-        speaker: "Worship Team",
-        sortOrder: 1,
-      },
-      {
-        eventId: event.id,
-        startTime: new Date("2026-06-15T10:30:00.000Z"),
-        endTime: new Date("2026-06-15T12:30:00.000Z"),
-        title: "Session I — The Kingdom Mandate",
-        description: "Understanding our collective assignment in this season.",
-        speaker: "Apostle Joshua Selman",
-        sortOrder: 2,
-      },
-      {
-        eventId: event.id,
-        startTime: new Date("2026-06-15T14:00:00.000Z"),
-        endTime: new Date("2026-06-15T16:00:00.000Z"),
-        title: "Breakout: Prayer & Intercession",
-        description: "Guided intercession for nations, families, and the church.",
-        speaker: "Prayer Directorate",
-        sortOrder: 3,
-      },
-      {
-        eventId: event.id,
-        startTime: day2,
-        endTime: new Date("2026-06-16T12:00:00.000Z"),
-        title: "Session II — Spiritual Intelligence",
-        description: "Equipping believers to walk in discernment and wisdom.",
-        speaker: "Apostle Joshua Selman",
-        sortOrder: 4,
-      },
-      {
-        eventId: event.id,
-        startTime: new Date("2026-06-16T14:00:00.000Z"),
-        endTime: new Date("2026-06-16T17:00:00.000Z"),
-        title: "Leadership Roundtable",
-        description: "Stewards and leaders discuss building enduring ministries.",
-        speaker: "Guest Panel",
-        sortOrder: 5,
-      },
-      {
-        eventId: event.id,
-        startTime: day3,
-        endTime: new Date("2026-06-17T13:00:00.000Z"),
-        title: "Closing Convocation",
-        description: "Final impartation, communion, and commissioning.",
-        speaker: "Apostle Joshua Selman",
-        sortOrder: 6,
-      },
-    ],
-  });
-
-  await prisma.guest.createMany({
-    data: [
-      {
-        eventId: event.id,
-        name: "Apostle Joshua Selman",
-        title: "Convener & Guest Minister",
-        bio: "Lead minister and convener of General Assembly 2026.",
-        isFeatured: true,
-        sortOrder: 1,
-      },
-      {
-        eventId: event.id,
-        name: "Pastor Sarah Adeyemi",
-        title: "Worship Director",
-        bio: "Oversees worship and creative arts for the assembly.",
-        sortOrder: 2,
-      },
-      {
-        eventId: event.id,
-        name: "Dr. Emmanuel Okon",
-        title: "Conference Host",
-        bio: "Coordinates logistics and delegate experience.",
-        sortOrder: 3,
-      },
-      {
-        eventId: event.id,
-        name: "Minister Grace Bello",
-        title: "Intercession Lead",
-        bio: "Leads prayer and intercession tracks throughout the event.",
-        sortOrder: 4,
-      },
-    ],
+  await prisma.guest.create({
+    data: {
+      eventId: event.id,
+      name: "Apostle Joshua Selman",
+      title: "Guest Minister",
+      role: "Guest Minister",
+      bio: "Apostle Joshua Selman will participate at The General Assembly 2026.",
+      isFeatured: true,
+      status: "PUBLISHED",
+      sortOrder: 1,
+    },
   });
 
   await prisma.faq.createMany({
     data: [
       {
         eventId: event.id,
-        question: "How do I register for General Assembly 2026?",
+        question: "How do I register for The General Assembly 2026?",
         answer:
-          "Click the Register button on this page to complete your registration. You will receive a confirmation email with your delegate details.",
+          "Registration will open on this page. Select Register to Attend when registration becomes available and follow the steps to secure your place.",
         sortOrder: 1,
+        status: "PUBLISHED",
       },
       {
         eventId: event.id,
-        question: "Is there a dress code?",
-        answer:
-          "Smart casual or modest formal attire is recommended. Comfortable shoes are advised for extended sessions.",
+        question: "When is The General Assembly 2026?",
+        answer: "The General Assembly takes place 18–22 November 2026.",
         sortOrder: 2,
+        status: "PUBLISHED",
       },
       {
         eventId: event.id,
-        question: "Are children welcome?",
+        question: "Can I participate online?",
         answer:
-          "Yes. A supervised children's programme is available for ages 4–12. Please indicate during registration if you require childcare.",
+          "Digital participation details will be published here when available. Select Watch for the latest streaming information.",
         sortOrder: 3,
-      },
-      {
-        eventId: event.id,
-        question: "Where can I stay near the venue?",
-        answer:
-          "Partner hotels near Eko Convention Centre offer delegate rates. Details are shared after registration confirmation.",
-        sortOrder: 4,
-      },
-      {
-        eventId: event.id,
-        question: "Will sessions be live-streamed?",
-        answer:
-          "Selected sessions will be streamed for registered virtual delegates. In-person attendance is encouraged for the full experience.",
-        sortOrder: 5,
+        status: "PUBLISHED",
       },
     ],
   });
 
-  console.log(`✅ Seed completed — event "${EVENT_SLUG}" ready`);
+  await prisma.eventLogistics.upsert({
+    where: { eventId: event.id },
+    update: {
+      arrivalInformation:
+        "Detailed arrival instructions will be published closer to the event. Check Live Updates for the latest venue guidance.",
+      additionalInformation: DEV_SEED_NOTE,
+    },
+    create: {
+      eventId: event.id,
+      arrivalInformation:
+        "Detailed arrival instructions will be published closer to the event. Check Live Updates for the latest venue guidance.",
+      additionalInformation: DEV_SEED_NOTE,
+    },
+  });
+
+  await prisma.liveUpdate.create({
+    data: {
+      eventId: event.id,
+      title: "Welcome",
+      message:
+        "The General Assembly Hub is live. Programme and venue details will be updated here.",
+      type: "GENERAL",
+      priority: 0,
+      status: "PUBLISHED",
+      publishedAt: new Date(),
+    },
+  });
+
+  const roles = [
+    {
+      code: "DASHBOARD_VIEWER",
+      name: "Dashboard Viewer",
+      description: "View analytics and campaign performance only.",
+    },
+    {
+      code: "TECHNICAL_OPERATOR",
+      name: "Technical Operator",
+      description: "Manage event content, campaigns, live updates, and notifications.",
+    },
+    {
+      code: "TECHNICAL_SUPER_ADMIN",
+      name: "Technical Super Admin",
+      description: "Full system access including users and audit logs.",
+    },
+  ];
+
+  const roleRecords: Record<string, string> = {};
+  for (const role of roles) {
+    const record = await prisma.role.upsert({
+      where: { code: role.code },
+      update: { name: role.name, description: role.description },
+      create: role,
+    });
+    roleRecords[role.code] = record.id;
+  }
+
+  const seedPassword = process.env.SEED_DEV_PASSWORD;
+  if (seedPassword && seedPassword.length >= 12) {
+    const passwordHash = await bcrypt.hash(seedPassword, 12);
+    const devUsers = [
+      {
+        email: "viewer@gah.dev",
+        displayName: "Dev Dashboard Viewer",
+        role: "DASHBOARD_VIEWER",
+      },
+      {
+        email: "operator@gah.dev",
+        displayName: "Dev Technical Operator",
+        role: "TECHNICAL_OPERATOR",
+      },
+      {
+        email: "superadmin@gah.dev",
+        displayName: "Dev Super Admin",
+        role: "TECHNICAL_SUPER_ADMIN",
+      },
+    ] as const;
+
+    for (const entry of devUsers) {
+      const user = await prisma.user.upsert({
+        where: { email: entry.email },
+        update: {
+          passwordHash,
+          displayName: entry.displayName,
+          isActive: true,
+        },
+        create: {
+          email: entry.email,
+          passwordHash,
+          displayName: entry.displayName,
+          isActive: true,
+        },
+      });
+
+      await prisma.userRole.upsert({
+        where: {
+          userId_roleId: {
+            userId: user.id,
+            roleId: roleRecords[entry.role],
+          },
+        },
+        update: {},
+        create: {
+          userId: user.id,
+          roleId: roleRecords[entry.role],
+        },
+      });
+    }
+
+    console.log("   Dev admin users seeded (viewer / operator / superadmin @gah.dev).");
+  } else {
+    console.log("   Set SEED_DEV_PASSWORD (12+ chars) in .env.local to seed dev admin users.");
+  }
+
+  console.log(`✅ Seed completed — event "${EVENT_SLUG}" (${SEED_VERSION})`);
 }
 
 main()

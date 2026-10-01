@@ -25,6 +25,27 @@ export function formatEventDateRange(startsAt: string, endsAt: string | null): s
   return `${start.toLocaleDateString("en-GB", dateOpts)} – ${end.toLocaleDateString("en-GB", dateOpts)}`;
 }
 
+/** Hero typography: day span only, e.g. "18–22" */
+export function formatHeroDaySpan(startsAt: string, endsAt: string | null): string {
+  const start = new Date(startsAt);
+  const end = endsAt ? new Date(endsAt) : null;
+  if (!end || start.getDate() === end.getDate()) {
+    return String(start.getDate());
+  }
+  const sameMonth =
+    start.getMonth() === end.getMonth() && start.getFullYear() === end.getFullYear();
+  if (sameMonth) {
+    return `${start.getDate()}–${end.getDate()}`;
+  }
+  return `${start.getDate()} ${start.toLocaleDateString("en-GB", { month: "short" })} – ${end.getDate()} ${end.toLocaleDateString("en-GB", { month: "short" })}`;
+}
+
+export function formatHeroMonthYear(startsAt: string): string {
+  return new Date(startsAt)
+    .toLocaleDateString("en-GB", { month: "long", year: "numeric" })
+    .toUpperCase();
+}
+
 export function formatCampaignDateShort(startsAt: string, endsAt: string | null): string {
   const start = new Date(startsAt);
   const end = endsAt ? new Date(endsAt) : null;

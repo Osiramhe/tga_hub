@@ -1,11 +1,11 @@
-import { Injectable } from "@nestjs/common";
+import { Inject, Injectable } from "@nestjs/common";
 import { HealthIndicator, type HealthIndicatorResult, HealthCheckError } from "@nestjs/terminus";
 
-import { type RedisService } from "../redis/redis.service";
+import { RedisService } from "../redis/redis.service";
 
 @Injectable()
 export class RedisHealthIndicator extends HealthIndicator {
-  constructor(private readonly redis: RedisService) {
+  constructor(@Inject(RedisService) private readonly redis: RedisService) {
     super();
   }
 

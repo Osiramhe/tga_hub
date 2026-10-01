@@ -1,3 +1,5 @@
+import type { ApiResponse } from "./common";
+
 /** Config-driven event lifecycle — UI adapts without separate pages */
 export const EVENT_STATES = [
   "PRE_LAUNCH",
@@ -98,3 +100,5 @@ export interface CampaignConfig {
     description?: string | null;
   } | null;
 }
+
+export type CampaignApiResponse = ApiResponse<CampaignConfig>;

@@ -4,7 +4,8 @@ import Link from "next/link";
 import { FaqSection } from "@/components/campaign/faq-section";
 import { MaterialIcon } from "@/components/stitch/icon";
 import { CampaignPage } from "@/components/stitch/campaign-page";
-import { campaignConfig2026 } from "@/config/campaign-2026";
+import { PageHero } from "@/components/stitch/page-hero";
+import { getCampaignConfig } from "@/lib/campaign/get-campaign-config";
 
 export const metadata: Metadata = {
   title: "FAQ | The General Assembly 2026",
@@ -12,14 +13,15 @@ export const metadata: Metadata = {
 };
 
 export default async function FaqPage() {
-  const config = campaignConfig2026;
+  const config = await getCampaignConfig();
 
   return (
     <CampaignPage activePath="home">
-      <div className="px-gutter-sm lg:px-gutter-lg mx-auto w-full max-w-7xl pb-4 pt-4">
+      <PageHero eyebrow="FAQ" title="Frequently asked questions" />
+      <div className="px-margin-mobile md:px-margin mx-auto max-w-[1440px]">
         <Link
           href="/"
-          className="font-label-md text-label-md text-primary mb-6 inline-flex items-center gap-1 hover:underline"
+          className="font-label-caps text-label-caps text-secondary mb-6 inline-flex items-center gap-1 uppercase tracking-wider hover:underline"
         >
           <MaterialIcon name="arrow_back" className="text-base" />
           Back to Hub

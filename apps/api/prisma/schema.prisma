@@ -23,6 +23,9 @@ model Event {
   theme               String
   title               String
   subtitle            String?
+  tagline             String?
+  scripture           String?
+  eventState          String          @default("COUNTDOWN")
   startsAt            DateTime
   endsAt              DateTime?
   venueName           String
@@ -38,6 +41,16 @@ model Event {
   featuredGuestBio    String?         @db.Text
   featuredGuestImage  String?
   registerUrl         String?
+  registrationProvider String?
+  registrationTrackingEnabled Boolean @default(true)
+  registrationSuccessRedirectUrl String?
+  watchUrl            String?
+  streamUrl           String?
+  watchTitle          String?
+  watchDescription    String?         @db.Text
+  watchStatus         String?         @default("upcoming")
+  whyTitle            String?
+  whyBody             Json?
   heroImageUrl        String?
   isPublished         Boolean         @default(true)
   createdAt           DateTime        @default(now())
@@ -45,7 +58,10 @@ model Event {
   programmeItems      ProgrammeItem[]
   guests              Guest[]
   faqs                Faq[]
+  liveUpdates         LiveUpdate[]
+  logistics           EventLogistics?
 
+  @@index([eventState])
   @@map("events")
 }
 
@@ -58,9 +74,14 @@ model ProgrammeItem {
   title       String
   description String?  @db.Text
   speaker     String?
+  location    String?
+  status      String   @default("PUBLISHED")
   sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   @@index([eventId, sortOrder])
+  @@index([eventId, status])
   @@map("programme_items")
 }
 
@@ -70,12 +91,17 @@ model Guest {
   event      Event   @relation(fields: [eventId], references: [id], onDelete: Cascade)
   name       String
   title      String?
+  role       String?
   bio        String? @db.Text
   imageUrl   String?
   isFeatured Boolean @default(false)
+  status     String  @default("PUBLISHED")
   sortOrder  Int     @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 
   @@index([eventId, sortOrder])
+  @@index([eventId, status])
   @@map("guests")
 }
 
@@ -85,10 +111,99 @@ model Faq {
   event     Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
   question  String
   answer    String @db.Text
+  status    String @default("PUBLISHED")
   sortOrder Int    @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([eventId, sortOrder])
+  @@index([eventId, status])
   @@map("faqs")
+}
+
+model EventLogistics {
+  id                    String  @id @default(cuid())
+  eventId               String  @unique
+  event                 Event   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  parkingInformation    String? @db.Text
+  entranceInformation   String? @db.Text
+  transportInformation  String? @db.Text
+  arrivalInformation    String? @db.Text
+  additionalInformation String? @db.Text
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@map("event_logistics")
+}
+
+model LiveUpdate {
+  id          String    @id @default(cuid())
+  eventId     String
+  event       Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  title       String
+  message     String    @db.Text
+  type        String    @default("GENERAL")
+  priority    Int       @default(0)
+  status      String    @default("DRAFT")
+  publishedAt DateTime?
+  scheduledAt DateTime?
+  expiresAt   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([eventId, status, publishedAt])
+  @@index([createdAt])
+  @@map("live_updates")
+}
+
+model Role {
+  id          String     @id @default(cuid())
+  code        String     @unique
+  name        String
+  description String?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  users       UserRole[]
+
+  @@map("roles")
+}
+
+model User {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  passwordHash String
+  displayName  String?
+  isActive     Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  roles        UserRole[]
+
+  @@map("users")
+}
+
+model UserRole {
+  userId String
+  roleId String
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role   Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([userId, roleId])
+  @@map("user_roles")
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  action     String
+  resource   String
+  resourceId String?
+  metadata   Json?
+  ipHash     String?
+  createdAt  DateTime @default(now())
+
+  @@index([action, createdAt])
+  @@index([resource, resourceId])
+  @@map("audit_logs")
 }
 
 model AttributionSession {
@@ -125,4 +240,38 @@ model AttributionEvent {
   @@index([sessionId, eventType])
   @@index([createdAt])
   @@map("attribution_events")
+}
+
+model Invite {
+  id            String       @id @default(cuid())
+  inviteCode    String       @unique
+  referrerId    String
+  referrerName  String?
+  campaign      String
+  source        String
+  landingPath   String       @default("/")
+  openCount     Int          @default(0)
+  openedAt      DateTime?
+  convertedAt   DateTime?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  events        InviteEvent[]
+
+  @@index([referrerId])
+  @@index([campaign])
+  @@map("invites")
+}
+
+model InviteEvent {
+  id        String   @id @default(cuid())
+  inviteId  String
+  invite    Invite   @relation(fields: [inviteId], references: [id], onDelete: Cascade)
+  eventType String
+  pagePath  String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  @@index([inviteId, eventType])
+  @@index([createdAt])
+  @@map("invite_events")
 }

@@ -4,7 +4,8 @@ import Link from "next/link";
 import { LogisticsSection } from "@/components/campaign/logistics-section";
 import { MaterialIcon } from "@/components/stitch/icon";
 import { CampaignPage } from "@/components/stitch/campaign-page";
-import { campaignConfig2026 } from "@/config/campaign-2026";
+import { PageHero } from "@/components/stitch/page-hero";
+import { getCampaignConfig } from "@/lib/campaign/get-campaign-config";
 
 export const metadata: Metadata = {
   title: "Logistics | The General Assembly 2026",
@@ -12,21 +13,11 @@ export const metadata: Metadata = {
 };
 
 export default async function LogisticsPage() {
-  const config = campaignConfig2026;
+  const config = await getCampaignConfig();
 
   return (
     <CampaignPage activePath="logistics">
-      <div className="px-gutter-sm lg:px-gutter-lg mx-auto w-full max-w-7xl pt-4">
-        <div className="mb-3 flex items-center gap-2">
-          <MaterialIcon name="map" className="text-primary" />
-          <span className="font-label-caps text-label-caps text-primary uppercase tracking-widest">
-            Convocation Readiness
-          </span>
-        </div>
-        <h1 className="font-headline-lg text-headline-lg text-on-surface">
-          Logistics &amp; Travel Planning
-        </h1>
-      </div>
+      <PageHero eyebrow="Logistics" title="Logistics & travel planning" />
       <LogisticsSection items={config.logistics} />
       <div className="px-gutter-sm lg:px-gutter-lg mx-auto w-full max-w-7xl pb-12">
         <Link

@@ -4,7 +4,8 @@ import Link from "next/link";
 import { WatchSection } from "@/components/campaign/watch-section";
 import { MaterialIcon } from "@/components/stitch/icon";
 import { CampaignPage } from "@/components/stitch/campaign-page";
-import { campaignConfig2026 } from "@/config/campaign-2026";
+import { PageHero } from "@/components/stitch/page-hero";
+import { getCampaignConfig } from "@/lib/campaign/get-campaign-config";
 import { getEventStateContext } from "@/lib/campaign/event-state";
 
 export const metadata: Metadata = {
@@ -13,36 +14,30 @@ export const metadata: Metadata = {
 };
 
 export default async function WatchPage() {
-  const config = campaignConfig2026;
+  const config = await getCampaignConfig();
   const stateContext = getEventStateContext(config);
 
   return (
     <CampaignPage activePath="watch">
-      <div className="px-gutter-sm lg:px-gutter-lg mx-auto w-full max-w-7xl pb-8 pt-4">
-        <div className="mb-3 flex items-center gap-2">
-          <MaterialIcon name="live_tv" className="text-primary" />
-          <span className="font-label-caps text-label-caps text-primary uppercase tracking-widest">
-            Broadcast Portal
-          </span>
-        </div>
-        <h1 className="font-headline-lg text-headline-lg text-on-surface">
-          Watch The General Assembly
-        </h1>
-        <p className="font-body-md text-body-md text-on-surface-variant mt-2 max-w-2xl">
-          Digital participation and live stream details will be published here when available.
-        </p>
-      </div>
-      <WatchSection
-        stateContext={stateContext}
-        headline={config.watch?.headline}
-        description={config.watch?.description}
-        streamUrl={config.streamUrl}
-        watchUrl={config.watchUrl}
+      <PageHero
+        eyebrow="Broadcast"
+        title="Watch The General Assembly"
+        description={
+          config.watch?.description ??
+          "Digital participation and live stream details will be published here when available."
+        }
       />
-      <div className="px-gutter-sm lg:px-gutter-lg mx-auto w-full max-w-7xl pb-12">
+      <div className="px-margin-mobile md:px-margin mx-auto w-full max-w-[1440px] pb-12">
+        <WatchSection
+          stateContext={stateContext}
+          headline={config.watch?.headline}
+          description={config.watch?.description}
+          streamUrl={config.streamUrl}
+          watchUrl={config.watchUrl}
+        />
         <Link
           href="/"
-          className="font-label-md text-label-md text-primary inline-flex items-center gap-1 hover:underline"
+          className="font-label-caps text-label-caps text-secondary mt-8 inline-flex items-center gap-1 uppercase tracking-wider hover:underline"
         >
           <MaterialIcon name="arrow_back" className="text-base" />
           Back to Hub

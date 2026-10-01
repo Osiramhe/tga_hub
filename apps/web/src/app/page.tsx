@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 
 import { AttributionShell } from "@/components/attribution";
 import { AnalyticsBridge } from "@/components/campaign/analytics-bridge";
-import { AtAGlanceSection } from "@/components/campaign/at-a-glance-section";
-import { CountdownBand } from "@/components/campaign/countdown-band";
+import { EventInfoStrip } from "@/components/campaign/event-info-strip";
 import { FaqSection } from "@/components/campaign/faq-section";
 import { FinalCtaSection } from "@/components/campaign/final-cta-section";
 import { GAHero } from "@/components/campaign/ga-hero";
@@ -15,8 +14,8 @@ import { MinistersSection } from "@/components/campaign/ministers-section";
 import { ProgrammePreviewSection } from "@/components/campaign/programme-preview-section";
 import { WhySection } from "@/components/campaign/why-section";
 import { StitchFooter, StitchMain, StitchMobileDock, StitchShell } from "@/components/stitch/shell";
-import { campaignConfig2026 } from "@/config/campaign-2026";
 import { getCampaignAttribution } from "@/lib/attribution";
+import { getCampaignConfig } from "@/lib/campaign/get-campaign-config";
 import { getEventStateContext } from "@/lib/campaign/event-state";
 
 export const metadata: Metadata = {
@@ -26,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const config = campaignConfig2026;
+  const config = await getCampaignConfig();
   const stateContext = getEventStateContext(config);
   const attribution = await getCampaignAttribution();
 
@@ -41,8 +40,7 @@ export default async function HomePage() {
 
       <StitchMain>
         <GAHero config={config} stateContext={stateContext} />
-        <CountdownBand targetDate={config.startsAt} prominent={stateContext.showCountdown} />
-        <AtAGlanceSection />
+        <EventInfoStrip config={config} />
         <LiveStatusSection state={config.state} watchUrl={config.watchUrl} />
         {config.why && <WhySection title={config.why.title} paragraphs={config.why.paragraphs} />}
         <MinistersSection ministers={config.ministers} />
@@ -55,7 +53,7 @@ export default async function HomePage() {
         />
         <LogisticsSection items={config.logistics} />
         <FaqSection faqs={config.faqs} />
-        <FinalCtaSection registerUrl={config.registerUrl} />
+        <FinalCtaSection config={config} />
       </StitchMain>
 
       <StitchFooter />
